@@ -25,16 +25,8 @@ from django.utils import timezone
 from django.utils.dateparse import parse_date
 from django.views.decorators.http import require_POST
 
-from .forms import SignUpForm, QRCodeForm
-from .models import (
-    QRCode,
-    QRScan,
-    UserLoginActivity,
-    SubscriptionPayment,
-    UserSubscription,
-    SubscriptionSetting,
-    LandingFontFamily,
-)
+from .forms import *
+from .models import *
 from .subscription_utils import (
     get_user_subscription,
     extend_subscription,
@@ -1625,3 +1617,142 @@ def admin_subscription_management(request):
     }
 
     return render(request, "testapp/admin_subscription_management.html", context)
+
+
+
+
+# Add these imports in testapp/views.py
+# import csv
+# from django.http import HttpResponse
+# from .forms import SignUpForm, QRCodeForm, ContactQueryForm
+# from .models import ContactQuery
+
+
+def contact_page(request):
+    if request.method == "POST":
+        form = ContactQueryForm(request.POST)
+
+        if form.is_valid():
+            query = form.save(commit=False)
+
+            if request.user.is_authenticated:
+                query.user = request.user
+
+            query.ip_address = get_client_ip(request)
+            query.user_agent = request.META.get("HTTP_USER_AGENT", "")[:1000]
+            query.save()
+
+            messages.success(request, "Your query submitted successfully. We will contact you soon.")
+            return redirect("contact_page")
+    else:
+        form = ContactQueryForm()
+
+    return render(request, "testapp/contact.html", {"form": form})
+
+
+@user_passes_test(is_admin_user, login_url="login")
+def admin_queries(request):
+    search_query = request.GET.get("q", "").strip()
+    status_filter = request.GET.get("status", "ALL")
+
+    queries = ContactQuery.objects.select_related("user").all()
+
+    if search_query:
+        queries = queries.filter(
+            Q(name__icontains=search_query) |
+            Q(mobile_number__icontains=search_query) |
+            Q(email__icontains=search_query) |
+            Q(reason__icontains=search_query) |
+            Q(user__username__icontains=search_query) |
+            Q(user__email__icontains=search_query)
+        )
+
+    if status_filter != "ALL":
+        queries = queries.filter(status=status_filter)
+
+    total_queries = ContactQuery.objects.count()
+    new_queries = ContactQuery.objects.filter(status="NEW").count()
+    contacted_queries = ContactQuery.objects.filter(status="CONTACTED").count()
+    closed_queries = ContactQuery.objects.filter(status="CLOSED").count()
+    registered_queries = ContactQuery.objects.filter(user__isnull=False).count()
+    guest_queries = ContactQuery.objects.filter(user__isnull=True).count()
+
+    return render(request, "testapp/admin_queries.html", {
+        "queries": queries,
+        "search_query": search_query,
+        "status_filter": status_filter,
+        "total_queries": total_queries,
+        "new_queries": new_queries,
+        "contacted_queries": contacted_queries,
+        "closed_queries": closed_queries,
+        "registered_queries": registered_queries,
+        "guest_queries": guest_queries,
+        "status_choices": ContactQuery.STATUS_CHOICES,
+    })
+
+
+@user_passes_test(is_admin_user, login_url="login")
+def admin_query_detail(request, pk):
+    query = get_object_or_404(ContactQuery, pk=pk)
+
+    if request.method == "POST":
+        query.status = request.POST.get("status", query.status)
+        query.admin_note = request.POST.get("admin_note", "")
+        query.save()
+        messages.success(request, "Query updated successfully.")
+        return redirect("admin_query_detail", pk=query.pk)
+
+    return render(request, "testapp/admin_query_detail.html", {"query": query})
+
+
+@user_passes_test(is_admin_user, login_url="login")
+def export_contact_queries_excel(request):
+    response = HttpResponse(content_type="text/csv")
+    response["Content-Disposition"] = 'attachment; filename="contact_queries.csv"'
+
+    writer = csv.writer(response)
+    writer.writerow(["Name", "Mobile Number", "Email", "Reason", "Status", "Admin Note", "Created At"])
+
+    for query in ContactQuery.objects.all().order_by("-created_at"):
+        writer.writerow([
+            query.name,
+            query.mobile_number,
+            query.email,
+            query.reason,
+            query.get_status_display(),
+            query.admin_note,
+            query.created_at.strftime("%d-%m-%Y %I:%M %p"),
+        ])
+
+    return response
+
+
+@user_passes_test(is_admin_user, login_url="login")
+def admin_user_detail(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+
+    subscription = get_user_subscription(user)
+
+    qr_count = QRCode.objects.filter(user=user).count()
+
+    total_scans = (
+        QRCode.objects
+        .filter(user=user)
+        .aggregate(total=Sum("scans"))
+        .get("total")
+        or 0
+    )
+
+    queries_count = ContactQuery.objects.filter(user=user).count()
+
+    return render(
+        request,
+        "testapp/admin_user_detail.html",
+        {
+            "selected_user": user,
+            "subscription": subscription,
+            "qr_count": qr_count,
+            "total_scans": total_scans,
+            "queries_count": queries_count,
+        },
+    )

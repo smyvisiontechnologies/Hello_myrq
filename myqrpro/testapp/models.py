@@ -1005,3 +1005,51 @@ class SubscriptionPayment(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.plan} - {self.status}"
+
+
+
+# Add this in testapp/models.py
+
+from django.contrib.auth.models import User
+
+class ContactQuery(models.Model):
+    STATUS_CHOICES = (
+        ("NEW", "New"),
+        ("CONTACTED", "Contacted"),
+        ("CLOSED", "Closed"),
+    )
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="contact_queries"
+    )
+
+    name = models.CharField(max_length=120)
+    country_code = models.CharField(max_length=10, default="+91")
+    mobile_number = models.CharField(max_length=20)
+    email = models.EmailField()
+    reason = models.TextField()
+
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="NEW")
+    admin_note = models.TextField(blank=True)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.TextField(blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Contact Query"
+        verbose_name_plural = "Contact Queries"
+
+    def account_label(self):
+        if self.user:
+            return self.user.get_full_name() or self.user.username
+        return "Guest"
+
+    def __str__(self):
+        return f"{self.account_label()} - {self.name} - {self.country_code} {self.mobile_number}"

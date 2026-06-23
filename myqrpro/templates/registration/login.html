@@ -519,6 +519,11 @@ ul.errorlist {
 
                     {{ form.password.errors }}
                 </div>
+                <div style="text-align:right;margin:-8px 0 14px;">
+    <a href="{% url 'password_reset' %}" style="color:#2563eb;font-weight:950;text-decoration:none;">
+        Forgot Password?
+    </a>
+</div>
 
                 <button class="login-btn" type="submit">
                     <i class="fa-solid fa-right-to-bracket"></i>

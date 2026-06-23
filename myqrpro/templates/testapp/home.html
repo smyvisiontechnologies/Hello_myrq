@@ -570,6 +570,222 @@
         color: white;
     }
 
+
+
+    .premium-showcase {
+        margin-top: 34px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+    }
+
+    .premium-panel {
+        position: relative;
+        overflow: hidden;
+        border-radius: 34px;
+        padding: 30px;
+        color: white;
+        background:
+            radial-gradient(circle at top right, rgba(96,165,250,.28), transparent 35%),
+            linear-gradient(135deg, #020617, #172554, #312e81);
+        box-shadow: 0 24px 60px rgba(15,23,42,.20);
+    }
+
+    .premium-panel::after {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        right: -100px;
+        bottom: -100px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.08);
+    }
+
+    .premium-panel-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .premium-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.16);
+        color: #bfdbfe;
+        font-size: 12px;
+        font-weight: 950;
+        margin-bottom: 14px;
+    }
+
+    .premium-panel h2 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.05;
+        letter-spacing: -1.3px;
+        font-weight: 950;
+    }
+
+    .premium-panel p {
+        margin: 14px 0 0;
+        color: #dbeafe;
+        line-height: 1.75;
+        font-weight: 750;
+    }
+
+    .premium-list {
+        margin-top: 22px;
+        display: grid;
+        gap: 11px;
+    }
+
+    .premium-list div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #f8fafc;
+        font-weight: 900;
+    }
+
+    .premium-list i {
+        color: #86efac;
+    }
+
+    .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .benefit-card {
+        border-radius: 28px;
+        padding: 22px;
+        background: rgba(255,255,255,.86);
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 16px 38px rgba(15,23,42,.07);
+    }
+
+    .benefit-card i {
+        width: 48px;
+        height: 48px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        color: white;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        font-size: 20px;
+        margin-bottom: 13px;
+    }
+
+    .benefit-card h3 {
+        margin: 0 0 8px;
+        color: #0f172a;
+        font-size: 18px;
+        font-weight: 950;
+    }
+
+    .benefit-card p {
+        margin: 0;
+        color: #64748b;
+        line-height: 1.6;
+        font-size: 13px;
+        font-weight: 750;
+    }
+
+    .workflow-grid {
+        margin-top: 34px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .workflow-card {
+        position: relative;
+        padding: 22px;
+        border-radius: 28px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 16px 38px rgba(15,23,42,.07);
+    }
+
+    .workflow-number {
+        width: 42px;
+        height: 42px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        color: white;
+        background: linear-gradient(135deg, #020617, #2563eb);
+        font-weight: 950;
+        margin-bottom: 14px;
+    }
+
+    .workflow-card h3 {
+        margin: 0 0 8px;
+        color: #0f172a;
+        font-size: 18px;
+        font-weight: 950;
+    }
+
+    .workflow-card p {
+        margin: 0;
+        color: #64748b;
+        line-height: 1.6;
+        font-size: 13px;
+        font-weight: 750;
+    }
+
+    .trust-banner {
+        margin-top: 34px;
+        padding: 24px;
+        border-radius: 32px;
+        background: linear-gradient(135deg, #eff6ff, #f5f3ff, #ffffff);
+        border: 1px solid #dbeafe;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        box-shadow: 0 18px 45px rgba(15,23,42,.08);
+    }
+
+    .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 22px;
+        background: white;
+        border: 1px solid #e2e8f0;
+    }
+
+    .trust-item i {
+        width: 44px;
+        height: 44px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        color: #1d4ed8;
+        background: #dbeafe;
+        flex-shrink: 0;
+    }
+
+    .trust-item strong {
+        display: block;
+        color: #0f172a;
+        font-weight: 950;
+    }
+
+    .trust-item span {
+        display: block;
+        margin-top: 2px;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
     @media(max-width: 1080px) {
         .hero-grid {
             grid-template-columns: 1fr;
@@ -584,8 +800,14 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .feature-strip {
+        .feature-strip,
+        .premium-showcase {
             grid-template-columns: 1fr;
+        }
+
+        .workflow-grid,
+        .trust-banner {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
@@ -608,7 +830,10 @@
         }
 
         .quick-metrics,
-        .option-grid {
+        .option-grid,
+        .benefit-grid,
+        .workflow-grid,
+        .trust-banner {
             grid-template-columns: 1fr;
         }
 
@@ -627,6 +852,133 @@
             border-radius: 28px;
         }
     }
+
+
+    /* PREMIUM SMOOTH ANIMATIONS */
+    .hero-wrap,
+    .quick-metrics,
+    .section-head,
+    .premium-showcase,
+    .option-card,
+    .feature-item,
+    .final-card {
+        opacity: 0;
+        will-change: transform, opacity;
+        transition:
+            opacity .55s ease,
+            transform .55s cubic-bezier(.22, 1, .36, 1),
+            box-shadow .25s ease,
+            border-color .25s ease;
+    }
+
+    .animate-left {
+        transform: translateX(-48px) scale(.96);
+    }
+
+    .animate-right {
+        transform: translateX(48px) scale(.96);
+    }
+
+    .animate-zoom {
+        transform: translateY(34px) scale(.92);
+    }
+
+    .animate-up {
+        transform: translateY(38px) scale(.98);
+    }
+
+    .is-visible {
+        opacity: 1 !important;
+        transform: translateX(0) translateY(0) scale(1) !important;
+    }
+
+    .option-card:nth-child(odd),
+    .feature-item:nth-child(odd) {
+        transform: translateX(-45px) scale(.94);
+    }
+
+    .option-card:nth-child(even),
+    .feature-item:nth-child(even) {
+        transform: translateX(45px) scale(.94);
+    }
+
+    .option-card.is-visible,
+    .feature-item.is-visible {
+        transform: translateX(0) scale(1) !important;
+    }
+
+    .option-card:hover,
+    .feature-item:hover,
+    .metric-card:hover,
+    .premium-panel:hover {
+        transform: translateY(-8px) scale(1.025) !important;
+    }
+
+    .home-btn:hover {
+        transform: translateY(-4px) scale(1.03);
+    }
+
+    .real-qr-frame {
+        animation: qrSmoothZoom 2.4s ease-in-out infinite;
+    }
+
+    .brand-pill,
+    .hero-point,
+    .metric-card,
+    .premium-list div {
+        animation: softFloat 3.4s ease-in-out infinite;
+    }
+
+    .hero-point:nth-child(2),
+    .metric-card:nth-child(2),
+    .premium-list div:nth-child(2) {
+        animation-delay: .25s;
+    }
+
+    .hero-point:nth-child(3),
+    .metric-card:nth-child(3),
+    .premium-list div:nth-child(3) {
+        animation-delay: .5s;
+    }
+
+    @keyframes qrSmoothZoom {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.045);
+        }
+    }
+
+    @keyframes softFloat {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-6px);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-wrap,
+        .quick-metrics,
+        .section-head,
+        .premium-showcase,
+        .option-card,
+        .feature-item,
+        .final-card,
+        .real-qr-frame,
+        .brand-pill,
+        .hero-point,
+        .metric-card,
+        .premium-list div {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+    }
+
 </style>
 
 <div class="home-shell">
@@ -640,12 +992,12 @@
                 </div>
 
                 <h1 class="hero-title">
-                    Create smart <span>dynamic QR pages</span> for every need.
+                    Build premium <span>dynamic QR experiences</span> for your business.
                 </h1>
 
                 <p class="hero-text">
-                    Build QR codes for websites, text, images, multiple links, products, events,
-                    ID cards and full landing pages with clean mobile-friendly designs.
+                    Create smart, editable and professional QR pages for websites, products, events,
+                    menus, profiles, business cards and marketing campaigns — all from one clean dashboard.
                 </p>
 
                 <div class="hero-actions">
@@ -673,15 +1025,15 @@
                 <div class="hero-points">
                     <div class="hero-point">
                         <i class="fa-solid fa-circle-check"></i>
-                        Editable QR
+                        Editable Anytime
                     </div>
                     <div class="hero-point">
                         <i class="fa-solid fa-circle-check"></i>
-                        Real QR Preview
+                        Premium Preview
                     </div>
                     <div class="hero-point">
                         <i class="fa-solid fa-circle-check"></i>
-                        Scan Tracking
+                        Business Analytics
                     </div>
                 </div>
             </div>
@@ -695,8 +1047,8 @@
                         </div>
 
                         <div class="qr-screen-title">
-                            <strong>Real scannable QR</strong>
-                            <small>Clean preview card with no extra demo button.</small>
+                            <strong>Premium QR Preview</strong>
+                            <small>Professional mobile-first QR landing experience.</small>
                         </div>
                     </div>
                 </div>
@@ -707,18 +1059,18 @@
     <div class="quick-metrics">
         <div class="metric-card">
             <i class="fa-solid fa-layer-group"></i>
-            <span>QR Types</span>
-            <strong>8</strong>
+            <span>QR Solutions</span>
+            <strong>8+</strong>
         </div>
         <div class="metric-card">
             <i class="fa-solid fa-pen-to-square"></i>
-            <span>Dynamic</span>
-            <strong>Edit</strong>
+            <span>Dynamic QR</span>
+            <strong>Live</strong>
         </div>
         <div class="metric-card">
             <i class="fa-solid fa-palette"></i>
             <span>Design</span>
-            <strong>Custom</strong>
+            <strong>Premium</strong>
         </div>
     </div>
 
@@ -727,9 +1079,9 @@
             <i class="fa-solid fa-wand-magic-sparkles"></i>
             QR Options Preview
         </div>
-        <h2>See how every QR option can look</h2>
+        <h2>Professional QR pages for every business use case</h2>
         <p>
-            Each QR type gets a simple mobile-ready view. Users can create, customize and update content anytime.
+            Every QR type is designed with a clean mobile layout, fast scanning experience and simple management tools for business users.
         </p>
     </div>
 
@@ -820,28 +1172,131 @@
         </div>
     </div>
 
+
+    <section class="premium-showcase">
+        <div class="premium-panel">
+            <div class="premium-panel-content">
+                <div class="premium-kicker">
+                    <i class="fa-solid fa-gem"></i>
+                    Premium Business Experience
+                </div>
+                <h2>Turn every scan into a clean digital experience.</h2>
+                <p>
+                    Your QR code should not look basic. It should open a professional page that builds trust,
+                    shares the right information and helps customers take action instantly.
+                </p>
+                <div class="premium-list">
+                    <div><i class="fa-solid fa-circle-check"></i> Beautiful mobile-first landing pages</div>
+                    <div><i class="fa-solid fa-circle-check"></i> Easy QR management after sharing or printing</div>
+                    <div><i class="fa-solid fa-circle-check"></i> Designed for shops, events, products and teams</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="benefit-grid">
+            <div class="benefit-card">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Fast to Create</h3>
+                <p>Select a QR type, add your details, customize the design and generate instantly.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-pen-nib"></i>
+                <h3>Premium Design</h3>
+                <p>Modern layouts, clean spacing and professional preview cards for better brand quality.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-chart-simple"></i>
+                <h3>Smart Analytics</h3>
+                <p>Understand your QR performance with scan tracking and saved QR management.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Business Ready</h3>
+                <p>Useful for menus, products, events, ID cards, profile pages and marketing campaigns.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-head">
+        <div class="mini">
+            <i class="fa-solid fa-list-check"></i>
+            Simple Workflow
+        </div>
+        <h2>Create, customize, share and manage in one place</h2>
+        <p>
+            A smooth QR creation flow made for business owners, creators, teams and professionals.
+        </p>
+    </div>
+
+    <div class="workflow-grid">
+        <div class="workflow-card">
+            <div class="workflow-number">01</div>
+            <h3>Choose Type</h3>
+            <p>Pick website, text, image, links, product, event, ID card or landing page QR.</p>
+        </div>
+        <div class="workflow-card">
+            <div class="workflow-number">02</div>
+            <h3>Add Content</h3>
+            <p>Enter business details, links, product info, event data or profile information.</p>
+        </div>
+        <div class="workflow-card">
+            <div class="workflow-number">03</div>
+            <h3>Design QR</h3>
+            <p>Customize colors, preview style and layout to match your brand look.</p>
+        </div>
+        <div class="workflow-card">
+            <div class="workflow-number">04</div>
+            <h3>Share & Track</h3>
+            <p>Download, print, share and monitor scans from your dashboard.</p>
+        </div>
+    </div>
+
+    <div class="trust-banner">
+        <div class="trust-item">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <div>
+                <strong>Mobile Optimized</strong>
+                <span>Clean pages for every screen</span>
+            </div>
+        </div>
+        <div class="trust-item">
+            <i class="fa-solid fa-rotate"></i>
+            <div>
+                <strong>Editable Content</strong>
+                <span>Update without changing QR</span>
+            </div>
+        </div>
+        <div class="trust-item">
+            <i class="fa-solid fa-qrcode"></i>
+            <div>
+                <strong>Professional QR</strong>
+                <span>Ready for business use</span>
+            </div>
+        </div>
+    </div>
+
     <div class="feature-strip">
         <div class="feature-item">
             <i class="fa-solid fa-rotate"></i>
-            <h3>Update Anytime</h3>
-            <p>Edit QR content without changing the already printed or shared QR code.</p>
+            <h3>Dynamic Updates</h3>
+            <p>Change QR content anytime without reprinting the same QR code again.</p>
         </div>
         <div class="feature-item">
             <i class="fa-solid fa-chart-line"></i>
-            <h3>Track Scans</h3>
-            <p>Monitor QR scan activity and manage all saved QR codes from one place.</p>
+            <h3>Scan Insights</h3>
+            <p>Track scan activity and understand how users interact with your QR codes.</p>
         </div>
         <div class="feature-item">
             <i class="fa-solid fa-mobile-screen-button"></i>
-            <h3>Mobile Friendly</h3>
-            <p>Every QR landing page is designed to look clean and fast on mobile screens.</p>
+            <h3>Clean Mobile UI</h3>
+            <p>Every QR landing page is designed to look polished, fast and professional on mobile.</p>
         </div>
     </div>
 
     <section class="final-card">
-        <h2>Start creating clean QR pages</h2>
+        <h2>Start building professional QR experiences</h2>
         <p>
-            Choose a QR type, add content, select design and save your dynamic QR code.
+            Create premium dynamic QR codes that look professional, work smoothly and help your business connect faster.
         </p>
 
         {% if user.is_authenticated %}
@@ -858,4 +1313,46 @@
     </section>
 
 </div>
+
+<script>
+(function () {
+    const animatedItems = document.querySelectorAll(
+        ".hero-wrap, .quick-metrics, .section-head, .premium-showcase, .option-card, .feature-item, .final-card"
+    );
+
+    animatedItems.forEach(function (item, index) {
+        if (item.classList.contains("option-card") || item.classList.contains("feature-item")) {
+            item.style.transitionDelay = Math.min(index * 0.035, 0.22) + "s";
+            return;
+        }
+
+        if (index % 3 === 0) {
+            item.classList.add("animate-left");
+        } else if (index % 3 === 1) {
+            item.classList.add("animate-right");
+        } else {
+            item.classList.add("animate-zoom");
+        }
+    });
+
+    const showItem = function (entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+        }
+    };
+
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(showItem);
+    }, {
+        threshold: 0.14,
+        rootMargin: "0px 0px -40px 0px"
+    });
+
+    animatedItems.forEach(function (item) {
+        observer.observe(item);
+    });
+})();
+</script>
+
 {% endblock %}

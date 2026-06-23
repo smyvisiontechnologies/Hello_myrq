@@ -1,0 +1,104 @@
+{% extends "testapp/base.html" %}
+{% block content %}
+<style>
+.detail{max-width:950px;margin:0 auto;background:white;border:1px solid #e2e8f0;border-radius:30px;padding:28px;box-shadow:0 24px 70px rgba(15,23,42,.10)}
+.detail h1{margin:0 0 18px;color:#0f172a;font-weight:950}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.row{padding:14px;border-radius:16px;background:#f8fafc;margin-bottom:12px}
+.row.full{grid-column:1/-1}
+.row span{display:block;color:#64748b;font-size:12px;font-weight:950;text-transform:uppercase;margin-bottom:5px}
+.row strong,.row p{color:#0f172a;font-weight:800;margin:0;line-height:1.6;word-break:break-word}
+.form-control{width:100%;border:1px solid #cbd5e1;border-radius:15px;padding:13px;background:#f8fafc}
+.save{border:none;border-radius:16px;padding:14px 18px;background:#2563eb;color:white;font-weight:950;margin-top:12px}
+.back{display:inline-block;margin-bottom:16px;color:#2563eb;font-weight:950;text-decoration:none}
+.account-link{display:inline-grid;gap:4px;color:#1d4ed8;font-weight:950;text-decoration:none}
+.account-link small{color:#64748b;font-size:12px}
+.guest{display:inline-flex;padding:8px 12px;border-radius:999px;background:#f1f5f9;color:#475569;font-weight:950}
+@media(max-width:700px){.detail-grid{grid-template-columns:1fr}.detail{padding:20px;border-radius:24px}}
+</style>
+
+<div class="detail">
+    <a class="back" href="{% url 'admin_queries' %}">← Back to Queries</a>
+
+    <h1>{{ query.name }}</h1>
+
+    <div class="detail-grid">
+        <div class="row">
+            <span>Account</span>
+
+            {% if query.user %}
+                <a href="{% url 'admin_subscription_management' %}?q={{ query.user.email }}" class="account-link">
+                    <strong>
+                        {% if query.user.get_full_name %}
+                            {{ query.user.get_full_name }}
+                        {% else %}
+                            {{ query.user.username }}
+                        {% endif %}
+                    </strong>
+                    <small>{{ query.user.email }}</small>
+                </a>
+            {% else %}
+                <strong class="guest">
+                    <i class="fa-solid fa-user"></i>&nbsp; Guest
+                </strong>
+            {% endif %}
+        </div>
+
+        <div class="row">
+            <span>Submitted Name</span>
+            <strong>{{ query.name }}</strong>
+        </div>
+
+        <div class="row">
+            <span>Mobile</span>
+            <strong>{{ query.country_code }} {{ query.mobile_number }}</strong>
+        </div>
+
+        <div class="row">
+            <span>Email</span>
+            <strong>{{ query.email }}</strong>
+        </div>
+
+        <div class="row">
+            <span>Submitted</span>
+            <strong>{{ query.created_at|date:"d M Y, h:i A" }}</strong>
+        </div>
+
+        <div class="row">
+            <span>IP Address</span>
+            <strong>{{ query.ip_address|default:"Not available" }}</strong>
+        </div>
+
+        <div class="row full">
+            <span>Device / Browser</span>
+            <p>{{ query.user_agent|default:"Not available" }}</p>
+        </div>
+
+        <div class="row full">
+            <span>Reason</span>
+            <p>{{ query.reason|linebreaksbr }}</p>
+        </div>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="row">
+            <span>Status</span>
+
+            <select name="status" class="form-control">
+                <option value="NEW" {% if query.status == 'NEW' %}selected{% endif %}>New</option>
+                <option value="CONTACTED" {% if query.status == 'CONTACTED' %}selected{% endif %}>Contacted</option>
+                <option value="CLOSED" {% if query.status == 'CLOSED' %}selected{% endif %}>Closed</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <span>Admin Note</span>
+            <textarea name="admin_note" class="form-control" rows="5">{{ query.admin_note }}</textarea>
+        </div>
+
+        <button class="save" type="submit">Update Query</button>
+    </form>
+</div>
+{% endblock %}

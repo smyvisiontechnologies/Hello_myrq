@@ -41,4 +41,63 @@ urlpatterns = [
     views.qr_live_image_preview,
     name="qr_live_image_preview",
 ),
+ path("contact/", views.contact_page, name="contact_page"),
+
+    path(
+        "admin-queries/",
+        views.admin_queries,
+        name="admin_queries"
+    ),
+
+    path(
+        "admin-query/<int:pk>/",
+        views.admin_query_detail,
+        name="admin_query_detail"
+    ),
+
+    path(
+        "export-contact-queries/",
+        views.export_contact_queries_excel,
+        name="export_contact_queries_excel"
+    ),
+    path(
+    "admin-user/<int:user_id>/",
+    views.admin_user_detail,
+    name="admin_user_detail"
+),
+path(
+        "password-reset/",
+        auth_views.PasswordResetView.as_view(
+            template_name="testapp/password_reset.html",
+            email_template_name="testapp/password_reset_email.html",
+            subject_template_name="testapp/password_reset_subject.txt",
+            success_url="/password-reset/done/",
+        ),
+        name="password_reset",
+    ),
+
+    path(
+        "password-reset/done/",
+        auth_views.PasswordResetDoneView.as_view(
+            template_name="testapp/password_reset_done.html"
+        ),
+        name="password_reset_done",
+    ),
+
+    path(
+        "reset/<uidb64>/<token>/",
+        auth_views.PasswordResetConfirmView.as_view(
+            template_name="testapp/password_reset_confirm.html",
+            success_url="/reset/done/",
+        ),
+        name="password_reset_confirm",
+    ),
+
+    path(
+        "reset/done/",
+        auth_views.PasswordResetCompleteView.as_view(
+            template_name="testapp/password_reset_complete.html"
+        ),
+        name="password_reset_complete",
+    ),
 ]

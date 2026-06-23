@@ -4,7 +4,7 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 
-from .models import QRCode, get_active_landing_font_choices
+from .models import *
 
 
 class SignUpForm(UserCreationForm):
@@ -420,4 +420,70 @@ class QRCodeForm(forms.ModelForm):
         for key, value in initial_map.items():
             if key in self.fields:
                 self.fields[key].initial = value
-                
+            
+
+
+
+
+
+
+# Add this in testapp/forms.py
+# Also update import: from .models import QRCode, ContactQuery
+import re
+from django import forms
+from .models import ContactQuery
+
+
+class ContactQueryForm(forms.ModelForm):
+    country_code = forms.ChoiceField(
+        choices=(
+            ("+91", "🇮🇳 India (+91)"),
+        ),
+        initial="+91",
+        widget=forms.Select(attrs={
+            "class": "form-control",
+        })
+    )
+
+    class Meta:
+        model = ContactQuery
+        fields = ["name", "country_code", "mobile_number", "email", "reason"]
+
+        widgets = {
+            "name": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "Enter your full name",
+                "autocomplete": "name",
+            }),
+            "mobile_number": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "Enter 10 digit Indian mobile number",
+                "autocomplete": "tel",
+                "maxlength": "10",
+                "inputmode": "numeric",
+                "pattern": "[6-9][0-9]{9}",
+            }),
+            "email": forms.EmailInput(attrs={
+                "class": "form-control",
+                "placeholder": "Enter your email address",
+                "autocomplete": "email",
+            }),
+            "reason": forms.Textarea(attrs={
+                "class": "form-control",
+                "placeholder": "Tell us your reason or requirement",
+                "rows": 5,
+            }),
+        }
+
+    def clean_mobile_number(self):
+        mobile = self.cleaned_data.get("mobile_number", "").strip()
+        digits = re.sub(r"\D", "", mobile)
+
+        if len(digits) != 10:
+            raise forms.ValidationError("Please enter exactly 10 digits Indian mobile number.")
+
+        if not re.match(r"^[6-9]\d{9}$", digits):
+            raise forms.ValidationError("Indian mobile number must start with 6, 7, 8, or 9.")
+
+        return digits
+        

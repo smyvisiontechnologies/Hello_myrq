@@ -1,0 +1,128 @@
+{% extends "testapp/base.html" %}
+{% block content %}
+
+<style>
+.user-detail{
+    max-width:1000px;
+    margin:0 auto;
+}
+.hero{
+    background:linear-gradient(135deg,#0f172a,#1e1b4b);
+    color:white;
+    padding:30px;
+    border-radius:24px;
+    margin-bottom:20px;
+}
+.hero h1{
+    margin:0;
+    font-size:36px;
+    font-weight:900;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+.card{
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:20px;
+    padding:20px;
+}
+.card span{
+    color:#64748b;
+    font-size:12px;
+    text-transform:uppercase;
+    font-weight:900;
+}
+.card h2{
+    margin-top:10px;
+    font-size:28px;
+}
+.info{
+    margin-top:20px;
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:20px;
+    padding:25px;
+}
+.row{
+    margin-bottom:15px;
+}
+.row label{
+    display:block;
+    font-size:12px;
+    font-weight:900;
+    color:#64748b;
+    text-transform:uppercase;
+}
+.row strong{
+    color:#0f172a;
+}
+@media(max-width:768px){
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+}
+</style>
+
+<div class="user-detail">
+
+    <div class="hero">
+        <h1>{{ selected_user.username }}</h1>
+        <p>{{ selected_user.email }}</p>
+    </div>
+
+    <div class="stats">
+        <div class="card">
+            <span>Total QR Codes</span>
+            <h2>{{ qr_count }}</h2>
+        </div>
+
+        <div class="card">
+            <span>Total Scans</span>
+            <h2>{{ total_scans }}</h2>
+        </div>
+
+        <div class="card">
+            <span>Total Queries</span>
+            <h2>{{ queries_count }}</h2>
+        </div>
+
+        <div class="card">
+            <span>Days Remaining</span>
+            <h2>{{ subscription.days_remaining }}</h2>
+        </div>
+    </div>
+
+    <div class="info">
+        <div class="row">
+            <label>Username</label>
+            <strong>{{ selected_user.username }}</strong>
+        </div>
+
+        <div class="row">
+            <label>Email</label>
+            <strong>{{ selected_user.email }}</strong>
+        </div>
+
+        <div class="row">
+            <label>Joined Date</label>
+            <strong>{{ selected_user.date_joined }}</strong>
+        </div>
+
+        <div class="row">
+            <label>Subscription Status</label>
+            <strong>
+                {% if subscription.has_active_access %}
+                    Active
+                {% else %}
+                    Expired
+                {% endif %}
+            </strong>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "testapp/base.html" %}
+{% block content %}
+<style>
+.contact-page{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:stretch}
+.contact-info,.contact-card{border-radius:34px;padding:34px;border:1px solid #e2e8f0;box-shadow:0 26px 70px rgba(15,23,42,.10)}
+.contact-info{color:white;background:radial-gradient(circle at 10% 10%,rgba(37,99,235,.48),transparent 30%),linear-gradient(135deg,#020617,#111827 55%,#312e81)}
+.contact-info h1{margin:0 0 14px;font-size:clamp(34px,4vw,54px);line-height:1;font-weight:950}
+.contact-info p{color:#dbeafe;line-height:1.8;font-weight:750}
+.contact-list{display:grid;gap:14px;margin-top:28px}
+.contact-list div{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14)}
+.contact-list i{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.16)}
+.contact-card{background:white}
+.contact-card h2{margin:0 0 6px;color:#0f172a;font-size:30px;font-weight:950}
+.contact-card .help{margin:0 0 22px;color:#64748b;font-weight:750;line-height:1.6}
+.field{margin-bottom:16px}
+label{display:block;margin-bottom:7px;font-weight:900;color:#334155}
+.form-control{width:100%;border:1px solid #cbd5e1;border-radius:16px;padding:14px 15px;font-size:15px;outline:none;background:#f8fafc}
+.form-control:focus{background:white;border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}
+.mobile-row{display:grid;grid-template-columns:170px 1fr;gap:10px}
+.submit-btn{width:100%;border:none;border-radius:18px;padding:16px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;font-weight:950;font-size:16px;cursor:pointer;box-shadow:0 18px 38px rgba(37,99,235,.25)}
+.errorlist{color:#991b1b;font-weight:800;margin:7px 0 0;padding-left:18px}
+.mobile-note{margin-top:7px;color:#64748b;font-size:12px;font-weight:800}
+@media(max-width:850px){.contact-page{grid-template-columns:1fr}.contact-info,.contact-card{padding:24px;border-radius:26px}}
+@media(max-width:520px){.mobile-row{grid-template-columns:1fr}}
+</style>
+
+<div class="contact-page">
+    <section class="contact-info">
+        <h1>Contact Us</h1>
+        <p>Have questions about QR codes, landing pages, subscriptions, business use, or support? Submit your query and our team will contact you soon.</p>
+
+        <div class="contact-list">
+            <div><i class="fa-solid fa-headset"></i><strong>Quick Support</strong></div>
+            <div><i class="fa-solid fa-qrcode"></i><strong>QR & Landing Page Help</strong></div>
+            <div><i class="fa-solid fa-shield-halved"></i><strong>Secure Query Submission</strong></div>
+        </div>
+    </section>
+
+    <section class="contact-card">
+        <h2>Send Query</h2>
+        <p class="help">Fill the details below. Admin can see and export all submitted queries.</p>
+
+        <form method="POST" id="contactForm">
+            {% csrf_token %}
+
+            <div class="field">
+                <label>Name</label>
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+
+            <div class="field">
+                <label>Country & Mobile Number</label>
+
+                <div class="mobile-row">
+                    {{ form.country_code }}
+                    {{ form.mobile_number }}
+                </div>
+
+                {{ form.country_code.errors }}
+                {{ form.mobile_number.errors }}
+
+                <div class="mobile-note">
+                    Only Indian 10-digit mobile numbers accepted. Example: 8500352005
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="field">
+                <label>Reason</label>
+                {{ form.reason }}
+                {{ form.reason.errors }}
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fa-solid fa-paper-plane"></i> Submit Query
+            </button>
+        </form>
+    </section>
+</div>
+
+<script>
+(function () {
+    const mobileInput = document.querySelector('[name="mobile_number"]');
+
+    if (!mobileInput) return;
+
+    mobileInput.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
+    });
+})();
+</script>
+{% endblock %}

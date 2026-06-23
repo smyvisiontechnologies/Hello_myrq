@@ -186,6 +186,16 @@ SITE_URL = "https://78a4-2409-4091-8055-de08-d4d0-4412-dc6-53f9.ngrok-free.app"
 USE_X_FORWARDED_HOST = True
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'smyvisiontechnologies@gmail.com'  # Your Gmail address
+EMAIL_HOST_PASSWORD = 'ahlh rmqt vlqb yhkn'  # Your password or app password
+DEFAULT_FROM_EMAIL = 'smyvisiontechnologies@gmail.com'
+
+ADMIN_EMAIL = 'smyvisiontechnologies@gmail.com'
 
 
 

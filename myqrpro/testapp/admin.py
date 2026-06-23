@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import QRCode
+from .models import *
 
 
 @admin.register(QRCode)
@@ -95,3 +95,12 @@ class LandingFontFamilyAdmin(admin.ModelAdmin):
 
 # If you already have an admin.py with other models, keep that code and add only
 # the LandingFontFamily registration above.
+# Add this in testapp/admin.py
+# from .models import ContactQuery
+
+@admin.register(ContactQuery)
+class ContactQueryAdmin(admin.ModelAdmin):
+    list_display = ("name", "mobile_number", "email", "status", "created_at")
+    list_filter = ("status", "created_at")
+    search_fields = ("name", "mobile_number", "email", "reason")
+    readonly_fields = ("ip_address", "user_agent", "created_at", "updated_at")

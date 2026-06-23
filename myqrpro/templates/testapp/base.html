@@ -651,27 +651,202 @@
             border-color: #bfdbfe;
         }
 
-        .footer {
-            text-align: center;
-            padding: 30px 18px;
-            color: #64748b;
-            font-weight: 700;
+        /* PREMIUM FOOTER */
+        .site-footer {
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(37,99,235,.28), transparent 30%),
+                radial-gradient(circle at 88% 22%, rgba(124,58,237,.24), transparent 32%),
+                linear-gradient(135deg, #020617, #0f172a 48%, #111827);
         }
 
-        .footer-inner {
+        .site-footer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+            background-size: 38px 38px;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,.7), transparent);
+            pointer-events: none;
+        }
+
+        .footer-container {
+            position: relative;
+            max-width: 1400px;
+            margin: auto;
+            padding: 70px 26px 38px;
+            display: grid;
+            grid-template-columns: 1.7fr 1fr 1.25fr;
+            gap: 46px;
+        }
+
+        .footer-column h3 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 950;
+            margin-bottom: 20px;
+            letter-spacing: -.02em;
+        }
+
+        .footer-logo {
+            height: 70px;
+            max-width: 290px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 18px 28px rgba(0,0,0,.28));
+        }
+
+        .footer-desc {
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.85;
+            max-width: 500px;
+        }
+
+        .footer-badge {
+            margin-top: 20px;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 9px;
+            padding: 10px 15px;
+            border-radius: 999px;
+            color: #bfdbfe;
+            font-size: 12px;
+            font-weight: 900;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.12);
+            backdrop-filter: blur(16px);
         }
 
-        .footer-logo-img {
-            height: 42px;
-            object-fit: contain;
+        .footer-links,
+        .footer-contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
         }
 
-        .footer i {
-            color: #2563eb;
+        .footer-links a,
+        .footer-contact-list a {
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 750;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: .25s ease;
+        }
+
+        .footer-links a i,
+        .footer-contact-list a i {
+            color: #60a5fa;
+            width: 18px;
+        }
+
+        .footer-links a:hover,
+        .footer-contact-list a:hover {
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        .footer-social {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .footer-social a {
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            color: #ffffff;
+            font-size: 18px;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.12);
+            transition: .25s ease;
+            backdrop-filter: blur(16px);
+        }
+
+        .footer-social a:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            box-shadow: 0 18px 38px rgba(37,99,235,.32);
+        }
+
+        .footer-bottom {
+            position: relative;
+            max-width: 1400px;
+            margin: auto;
+            padding: 22px 26px;
+            border-top: 1px solid rgba(255,255,255,.10);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-links a {
+            color: #94a3b8;
+            transition: .25s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #60a5fa;
+        }
+
+
+        @media(max-width: 900px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 55px 20px 30px;
+            }
+
+            .footer-logo,
+            .footer-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .footer-links a,
+            .footer-contact-list a {
+                justify-content: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .footer-bottom-links {
+                justify-content: center;
+            }
         }
 
         ::-webkit-scrollbar {
@@ -793,6 +968,10 @@
                     <a href="{% url 'admin_subscription_management' %}" class="admin-link">
                         <i class="fa-solid fa-user-gear"></i> User Plans
                     </a>
+
+                    <a href="{% url 'admin_queries' %}" class="admin-link">
+                        <i class="fa-solid fa-address-book"></i> Contact Queries
+                    </a>
                 {% endif %}
 
                 <a href="{% url 'create_qr' %}">
@@ -801,6 +980,10 @@
 
                 <a href="{% url 'saved_qr_codes' %}">
                     <i class="fa-solid fa-qrcode"></i> Saved QR Codes
+                </a>
+
+                <a href="{% url 'contact_page' %}">
+                    <i class="fa-solid fa-envelope"></i> Contact
                 </a>
 
                 <a href="{% url 'logout_view' %}" class="logout-link">
@@ -813,6 +996,10 @@
 
                 <a href="{% url 'signup' %}" class="btn-primary">
                     <i class="fa-solid fa-user-plus"></i> Signup
+                </a>
+
+                <a href="{% url 'contact_page' %}">
+                    <i class="fa-solid fa-envelope"></i> Contact
                 </a>
             {% endif %}
         </div>
@@ -889,6 +1076,14 @@
                         </span>
                     </a>
 
+                    <a href="{% url 'contact_page' %}" class="drawer-link">
+                        <span class="drawer-link-icon"><i class="fa-solid fa-envelope"></i></span>
+                        <span class="drawer-link-text">
+                            <span class="link-label">Contact</span>
+                            <span class="link-sub">Send us your query</span>
+                        </span>
+                    </a>
+
                     <a href="{% url 'subscription_plans' %}" class="drawer-link">
                         <span class="drawer-link-icon"><i class="fa-solid fa-crown"></i></span>
                         <span class="drawer-link-text">
@@ -937,6 +1132,14 @@
                                 <span class="link-sub">Manage subscriptions</span>
                             </span>
                         </a>
+
+                        <a href="{% url 'admin_queries' %}" class="drawer-link admin-drawer">
+                            <span class="drawer-link-icon"><i class="fa-solid fa-address-book"></i></span>
+                            <span class="drawer-link-text">
+                                <span class="link-label">Contact Queries</span>
+                                <span class="link-sub">View all submissions</span>
+                            </span>
+                        </a>
                     </div>
                 </div>
             {% endif %}
@@ -977,6 +1180,14 @@
                             <span class="link-sub">Join SMYVISION QR Codes</span>
                         </span>
                     </a>
+
+                    <a href="{% url 'contact_page' %}" class="drawer-link">
+                        <span class="drawer-link-icon"><i class="fa-solid fa-envelope"></i></span>
+                        <span class="drawer-link-text">
+                            <span class="link-label">Contact</span>
+                            <span class="link-sub">Send us your query</span>
+                        </span>
+                    </a>
                 </div>
             </div>
         {% endif %}
@@ -1010,12 +1221,147 @@
     {% block content %}{% endblock %}
 </div>
 
-<div class="footer">
-    <div class="footer-inner">
-        <i class="fa-solid fa-code"></i>
-        <img src="{% static 'images/logo.png' %}" alt="Hello My QR Codes logo" class="footer-logo-img">
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column footer-about">
+            <img src="{% static 'images/logo.png' %}" alt="Hello My QR Codes" class="footer-logo">
+
+            <p class="footer-desc">
+                Hello My QR Codes helps businesses, professionals and organizations create premium,
+                dynamic and trackable QR codes for websites, products, events, business cards,
+                menus, WhatsApp, PDFs and digital campaigns.
+            </p>
+
+            <div class="footer-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                Trusted QR Platform
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+
+            <ul class="footer-links">
+                <li>
+                    <a href="{% url 'home' %}">
+                        <i class="fa-solid fa-angle-right"></i> Home
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+                    <li>
+                        <a href="{% url 'dashboard' %}">
+                            <i class="fa-solid fa-angle-right"></i> Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'create_qr' %}">
+                            <i class="fa-solid fa-angle-right"></i> Create QR
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'saved_qr_codes' %}">
+                            <i class="fa-solid fa-angle-right"></i> Saved QR Codes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'subscription_plans' %}">
+                            <i class="fa-solid fa-angle-right"></i> Pricing Plans
+                        </a>
+                    </li>
+                {% else %}
+                    <li>
+                        <a href="{% url 'login' %}">
+                            <i class="fa-solid fa-angle-right"></i> Login
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'signup' %}">
+                            <i class="fa-solid fa-angle-right"></i> Signup
+                        </a>
+                    </li>
+                {% endif %}
+
+                <li>
+                    <a href="{% url 'contact_page' %}">
+                        <i class="fa-solid fa-angle-right"></i> Contact
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact Us</h3>
+
+            <ul class="footer-contact-list">
+                <li>
+                    <a href="mailto:support@hellomyqrcodes.com">
+                        <i class="fa-solid fa-envelope"></i>
+                        support@hellomyqrcodes.com
+                    </a>
+                </li>
+
+                <li>
+                    <a href="tel:+918500352005">
+                        <i class="fa-solid fa-phone"></i>
+                        +91 8500352005
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'contact_page' %}">
+                        <i class="fa-solid fa-location-dot"></i>
+                        India
+                    </a>
+                </li>
+            </ul>
+
+            <div class="footer-social">
+                <a href="https://facebook.com/hellomyqrcodes" target="_blank" rel="noopener" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://instagram.com/hellomyqrcodes" target="_blank" rel="noopener" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/company/hellomyqrcodes" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+                <a href="https://youtube.com/@hellomyqrcodes" target="_blank" rel="noopener" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+                <a href="https://x.com/hellomyqrcodes" target="_blank" rel="noopener" aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a href="https://wa.me/919999999999" target="_blank" rel="noopener" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+
     </div>
-</div>
+
+    <div class="footer-bottom">
+        <div>
+            &copy; <span id="currentYear"></span> Hello My QR Codes. All Rights Reserved.
+        </div>
+
+        <div class="footer-bottom-links">
+            <a href="/privacy-policy/">Privacy Policy</a>
+            <a href="/terms-and-conditions/">Terms &amp; Conditions</a>
+            <a href="{% url 'contact_page' %}">Contact</a>
+        </div>
+    </div>
+</footer>
 
 <script>
 (function () {
@@ -1090,6 +1436,11 @@
             closeMenu();
         }
     });
+
+    const currentYear = document.getElementById("currentYear");
+    if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+    }
 })();
 </script>
 
