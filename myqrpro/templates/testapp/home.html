@@ -1,0 +1,861 @@
+{% extends "testapp/base.html" %}
+
+{% block content %}
+<style>
+    .home-shell {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding-bottom: 48px;
+    }
+
+    .hero-wrap {
+        position: relative;
+        overflow: hidden;
+        border-radius: 42px;
+        padding: 38px;
+        margin: 18px 0 26px;
+        color: white;
+        background:
+            radial-gradient(circle at 12% 10%, rgba(59,130,246,.34), transparent 30%),
+            radial-gradient(circle at 86% 12%, rgba(168,85,247,.30), transparent 34%),
+            radial-gradient(circle at 55% 100%, rgba(34,197,94,.16), transparent 32%),
+            linear-gradient(135deg, #020617, #0f172a 58%, #172554);
+        box-shadow: 0 34px 90px rgba(15,23,42,.28);
+    }
+
+    .hero-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+        background-size: 36px 36px;
+        opacity: .65;
+    }
+
+    .hero-wrap::after {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        right: -125px;
+        bottom: -150px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.08);
+    }
+
+    .hero-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.05fr .95fr;
+        gap: 34px;
+        align-items: center;
+    }
+
+    .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.16);
+        color: #bfdbfe;
+        font-size: 13px;
+        font-weight: 950;
+        margin-bottom: 16px;
+        backdrop-filter: blur(14px);
+    }
+
+    .hero-title {
+        margin: 0;
+        font-size: clamp(38px, 6vw, 72px);
+        line-height: .96;
+        letter-spacing: -2.8px;
+        font-weight: 950;
+    }
+
+    .hero-title span {
+        background: linear-gradient(135deg, #93c5fd, #c4b5fd, #67e8f9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text {
+        margin: 20px 0 0;
+        max-width: 660px;
+        color: #dbeafe;
+        font-size: 17px;
+        line-height: 1.75;
+        font-weight: 750;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+    }
+
+    .home-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 18px;
+        padding: 14px 19px;
+        font-weight: 950;
+        text-decoration: none;
+        transition: .22s ease;
+        min-height: 49px;
+    }
+
+    .home-btn:hover {
+        transform: translateY(-3px);
+    }
+
+    .home-btn.primary {
+        background: white;
+        color: #1d4ed8;
+        box-shadow: 0 16px 34px rgba(0,0,0,.18);
+    }
+
+    .home-btn.soft {
+        color: white;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.16);
+    }
+
+    .hero-points {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .hero-point {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 13px;
+        border-radius: 999px;
+        background: rgba(255,255,255,.10);
+        border: 1px solid rgba(255,255,255,.13);
+        color: #e0f2fe;
+        font-size: 13px;
+        font-weight: 950;
+    }
+
+    .hero-point i {
+        color: #86efac;
+    }
+
+    .qr-showcase-card {
+        max-width: 420px;
+        margin-left: auto;
+        border-radius: 38px;
+        padding: 20px;
+        background: rgba(255,255,255,.13);
+        border: 1px solid rgba(255,255,255,.20);
+        backdrop-filter: blur(22px);
+        box-shadow: 0 30px 70px rgba(0,0,0,.24);
+    }
+
+    .qr-phone {
+        border-radius: 34px;
+        padding: 14px;
+        background: #020617;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+
+    .phone-bar {
+        height: 26px;
+        display: grid;
+        place-items: center;
+    }
+
+    .phone-bar span {
+        width: 78px;
+        height: 7px;
+        border-radius: 999px;
+        background: #334155;
+    }
+
+    .qr-screen {
+        border-radius: 28px;
+        background:
+            radial-gradient(circle at top right, rgba(37,99,235,.14), transparent 34%),
+            linear-gradient(135deg, #ffffff, #f8fafc);
+        padding: 22px;
+        color: #0f172a;
+        min-height: 450px;
+        display: grid;
+        align-content: center;
+        gap: 18px;
+    }
+
+    .real-qr-frame {
+        width: 260px;
+        height: 260px;
+        margin: 0 auto;
+        display: grid;
+        place-items: center;
+        border-radius: 34px;
+        padding: 16px;
+        background: white;
+        border: 1px solid #dbeafe;
+        box-shadow: 0 24px 48px rgba(15,23,42,.14);
+    }
+
+    .real-qr-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        image-rendering: crisp-edges;
+    }
+
+    .qr-screen-title {
+        text-align: center;
+    }
+
+    .qr-screen-title strong {
+        display: block;
+        font-size: 22px;
+        color: #0f172a;
+        font-weight: 950;
+    }
+
+    .qr-screen-title small {
+        display: block;
+        margin-top: 6px;
+        color: #64748b;
+        font-weight: 850;
+        line-height: 1.5;
+    }
+
+    .quick-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .metric-card {
+        padding: 14px;
+        border-radius: 22px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 12px 28px rgba(15,23,42,.05);
+    }
+
+    .metric-card i {
+        width: 38px;
+        height: 38px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        color: #1d4ed8;
+        background: #dbeafe;
+        margin-bottom: 10px;
+    }
+
+    .metric-card span {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 950;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+    }
+
+    .metric-card strong {
+        display: block;
+        margin-top: 4px;
+        color: #0f172a;
+        font-size: 22px;
+        font-weight: 950;
+    }
+
+    .section-head {
+        text-align: center;
+        max-width: 760px;
+        margin: 34px auto 20px;
+    }
+
+    .section-head .mini {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 13px;
+        font-weight: 950;
+        margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 46px);
+        letter-spacing: -1.4px;
+        color: #020617;
+        font-weight: 950;
+    }
+
+    .section-head p {
+        margin: 12px 0 0;
+        color: #64748b;
+        line-height: 1.7;
+        font-weight: 750;
+    }
+
+    .option-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .option-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 30px;
+        padding: 18px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 16px 38px rgba(15,23,42,.07);
+        transition: .24s ease;
+        min-height: 260px;
+    }
+
+    .option-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 26px 60px rgba(15,23,42,.13);
+        border-color: #bfdbfe;
+    }
+
+    .option-card::after {
+        content: "";
+        position: absolute;
+        width: 145px;
+        height: 145px;
+        border-radius: 50%;
+        top: -70px;
+        right: -70px;
+        background: var(--soft, #eff6ff);
+    }
+
+    .option-icon {
+        position: relative;
+        z-index: 2;
+        width: 54px;
+        height: 54px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        color: white;
+        background: var(--main, linear-gradient(135deg, #2563eb, #7c3aed));
+        font-size: 22px;
+        box-shadow: 0 14px 28px rgba(37,99,235,.22);
+        margin-bottom: 15px;
+    }
+
+    .option-card h3 {
+        position: relative;
+        z-index: 2;
+        margin: 0 0 8px;
+        color: #0f172a;
+        font-size: 20px;
+        font-weight: 950;
+    }
+
+    .option-card p {
+        position: relative;
+        z-index: 2;
+        margin: 0 0 15px;
+        color: #64748b;
+        line-height: 1.6;
+        font-weight: 750;
+        font-size: 13px;
+    }
+
+    .mini-preview {
+        position: relative;
+        z-index: 2;
+        border-radius: 22px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 12px;
+        min-height: 82px;
+    }
+
+    .mini-url {
+        height: 13px;
+        border-radius: 999px;
+        background: #dbeafe;
+        margin-bottom: 9px;
+    }
+
+    .mini-line {
+        height: 10px;
+        border-radius: 999px;
+        background: #cbd5e1;
+        margin-bottom: 8px;
+    }
+
+    .mini-line.short { width: 62%; }
+    .mini-line.mid { width: 78%; }
+
+    .mini-image {
+        height: 54px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #dbeafe, #ede9fe);
+        display: grid;
+        place-items: center;
+        color: #2563eb;
+        font-size: 22px;
+    }
+
+    .mini-buttons {
+        display: grid;
+        gap: 8px;
+    }
+
+    .mini-button {
+        min-height: 27px;
+        border-radius: 999px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 10px;
+        color: #334155;
+        font-size: 11px;
+        font-weight: 900;
+    }
+
+    .mini-product {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .mini-product-img {
+        height: 52px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #dcfce7, #dbeafe);
+        display: grid;
+        place-items: center;
+        color: #16a34a;
+    }
+
+    .mini-map {
+        height: 58px;
+        border-radius: 16px;
+        background:
+            linear-gradient(45deg, #dbeafe 25%, transparent 25%),
+            linear-gradient(-45deg, #dbeafe 25%, transparent 25%),
+            #f8fafc;
+        background-size: 22px 22px;
+        display: grid;
+        place-items: center;
+        color: #ef4444;
+        font-size: 24px;
+    }
+
+    .mini-id {
+        display: grid;
+        grid-template-columns: 46px 1fr;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .mini-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #dbeafe;
+        color: #2563eb;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+    }
+
+    .mini-landing {
+        height: 58px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #020617, #1d4ed8);
+        color: white;
+        display: grid;
+        place-items: center;
+        font-weight: 950;
+        font-size: 12px;
+    }
+
+    .feature-strip {
+        margin-top: 34px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .feature-item {
+        padding: 22px;
+        border-radius: 28px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 16px 38px rgba(15,23,42,.07);
+    }
+
+    .feature-item i {
+        width: 52px;
+        height: 52px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        color: white;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        font-size: 22px;
+        margin-bottom: 14px;
+    }
+
+    .feature-item h3 {
+        margin: 0 0 8px;
+        color: #0f172a;
+        font-size: 20px;
+        font-weight: 950;
+    }
+
+    .feature-item p {
+        margin: 0;
+        color: #64748b;
+        line-height: 1.6;
+        font-weight: 750;
+    }
+
+    .final-card {
+        margin-top: 34px;
+        padding: 34px;
+        border-radius: 36px;
+        text-align: center;
+        background:
+            radial-gradient(circle at top, rgba(37,99,235,.14), transparent 34%),
+            white;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 18px 45px rgba(15,23,42,.08);
+    }
+
+    .final-card h2 {
+        margin: 0;
+        color: #020617;
+        font-size: clamp(30px, 4vw, 46px);
+        letter-spacing: -1.4px;
+        font-weight: 950;
+    }
+
+    .final-card p {
+        max-width: 650px;
+        margin: 12px auto 22px;
+        color: #64748b;
+        font-weight: 750;
+        line-height: 1.7;
+    }
+
+    .final-card .home-btn.primary {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+    }
+
+    @media(max-width: 1080px) {
+        .hero-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .qr-showcase-card {
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .option-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .feature-strip {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 640px) {
+        .hero-wrap {
+            padding: 24px;
+            border-radius: 28px;
+        }
+
+        .hero-title {
+            letter-spacing: -1.7px;
+        }
+
+        .hero-actions {
+            flex-direction: column;
+        }
+
+        .home-btn {
+            width: 100%;
+        }
+
+        .quick-metrics,
+        .option-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .real-qr-frame {
+            width: 230px;
+            height: 230px;
+        }
+
+        .qr-screen {
+            min-height: 400px;
+            padding: 18px;
+        }
+
+        .final-card {
+            padding: 24px;
+            border-radius: 28px;
+        }
+    }
+</style>
+
+<div class="home-shell">
+
+    <section class="hero-wrap">
+        <div class="hero-grid">
+            <div>
+                <div class="brand-pill">
+                    <i class="fa-solid fa-qrcode"></i>
+                    Dynamic QR Codes
+                </div>
+
+                <h1 class="hero-title">
+                    Create smart <span>dynamic QR pages</span> for every need.
+                </h1>
+
+                <p class="hero-text">
+                    Build QR codes for websites, text, images, multiple links, products, events,
+                    ID cards and full landing pages with clean mobile-friendly designs.
+                </p>
+
+                <div class="hero-actions">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'create_qr' %}" class="home-btn primary">
+                            <i class="fa-solid fa-square-plus"></i>
+                            Create QR Code
+                        </a>
+                        <a href="{% url 'saved_qr_codes' %}" class="home-btn soft">
+                            <i class="fa-solid fa-folder-open"></i>
+                            My QR Codes
+                        </a>
+                    {% else %}
+                        <a href="{% url 'signup' %}" class="home-btn primary">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Start Free
+                        </a>
+                        <a href="{% url 'login' %}" class="home-btn soft">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Login
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="hero-points">
+                    <div class="hero-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Editable QR
+                    </div>
+                    <div class="hero-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Real QR Preview
+                    </div>
+                    <div class="hero-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Scan Tracking
+                    </div>
+                </div>
+            </div>
+
+            <div class="qr-showcase-card">
+                <div class="qr-phone">
+                    <div class="phone-bar"><span></span></div>
+                    <div class="qr-screen">
+                        <div class="real-qr-frame">
+                            <img src="data:image/png;base64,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" alt="QR Code">
+                        </div>
+
+                        <div class="qr-screen-title">
+                            <strong>Real scannable QR</strong>
+                            <small>Clean preview card with no extra demo button.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="quick-metrics">
+        <div class="metric-card">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>QR Types</span>
+            <strong>8</strong>
+        </div>
+        <div class="metric-card">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>Dynamic</span>
+            <strong>Edit</strong>
+        </div>
+        <div class="metric-card">
+            <i class="fa-solid fa-palette"></i>
+            <span>Design</span>
+            <strong>Custom</strong>
+        </div>
+    </div>
+
+    <div class="section-head">
+        <div class="mini">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            QR Options Preview
+        </div>
+        <h2>See how every QR option can look</h2>
+        <p>
+            Each QR type gets a simple mobile-ready view. Users can create, customize and update content anytime.
+        </p>
+    </div>
+
+    <div class="option-grid">
+        <div class="option-card" style="--soft:#dbeafe;--main:linear-gradient(135deg,#2563eb,#06b6d4);">
+            <div class="option-icon"><i class="fa-solid fa-globe"></i></div>
+            <h3>Website QR</h3>
+            <p>Open any website link directly from scan.</p>
+            <div class="mini-preview">
+                <div class="mini-url"></div>
+                <div class="mini-line mid"></div>
+                <div class="mini-line short"></div>
+            </div>
+        </div>
+
+        <div class="option-card" style="--soft:#fef3c7;--main:linear-gradient(135deg,#f59e0b,#ef4444);">
+            <div class="option-icon"><i class="fa-solid fa-align-left"></i></div>
+            <h3>Text QR</h3>
+            <p>Show message, notes, instructions or details.</p>
+            <div class="mini-preview">
+                <div class="mini-line"></div>
+                <div class="mini-line mid"></div>
+                <div class="mini-line short"></div>
+            </div>
+        </div>
+
+        <div class="option-card" style="--soft:#ede9fe;--main:linear-gradient(135deg,#7c3aed,#db2777);">
+            <div class="option-icon"><i class="fa-solid fa-image"></i></div>
+            <h3>Image QR</h3>
+            <p>Display uploaded image in clean layout.</p>
+            <div class="mini-preview">
+                <div class="mini-image"><i class="fa-solid fa-image"></i></div>
+            </div>
+        </div>
+
+        <div class="option-card" style="--soft:#dcfce7;--main:linear-gradient(135deg,#16a34a,#0f766e);">
+            <div class="option-icon"><i class="fa-solid fa-link"></i></div>
+            <h3>Links QR</h3>
+            <p>Create one page with multiple link buttons.</p>
+            <div class="mini-preview mini-buttons">
+                <div class="mini-button"><i class="fa-solid fa-link"></i> Link One</div>
+                <div class="mini-button"><i class="fa-solid fa-link"></i> Link Two</div>
+            </div>
+        </div>
+
+        <div class="option-card" style="--soft:#ffedd5;--main:linear-gradient(135deg,#ea580c,#f59e0b);">
+            <div class="option-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <h3>Product QR</h3>
+            <p>Show product photo, price and button.</p>
+            <div class="mini-preview mini-product">
+                <div class="mini-product-img"><i class="fa-solid fa-box"></i></div>
+                <div>
+                    <div class="mini-line mid"></div>
+                    <div class="mini-line short"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="option-card" style="--soft:#fee2e2;--main:linear-gradient(135deg,#ef4444,#f97316);">
+            <div class="option-icon"><i class="fa-solid fa-calendar-days"></i></div>
+            <h3>Event QR</h3>
+            <p>Add event details and location map.</p>
+            <div class="mini-preview">
+                <div class="mini-map"><i class="fa-solid fa-location-dot"></i></div>
+            </div>
+        </div>
+
+        <div class="option-card" style="--soft:#e0f2fe;--main:linear-gradient(135deg,#0284c7,#2563eb);">
+            <div class="option-icon"><i class="fa-solid fa-id-card"></i></div>
+            <h3>ID Card QR</h3>
+            <p>Create digital ID profile with contact info.</p>
+            <div class="mini-preview mini-id">
+                <div class="mini-avatar"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <div class="mini-line mid"></div>
+                    <div class="mini-line short"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="option-card" style="--soft:#e2e8f0;--main:linear-gradient(135deg,#020617,#334155);">
+            <div class="option-icon"><i class="fa-solid fa-window-maximize"></i></div>
+            <h3>Landing Page</h3>
+            <p>Build a full mobile landing page from QR.</p>
+            <div class="mini-preview">
+                <div class="mini-landing">Landing Preview</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="feature-strip">
+        <div class="feature-item">
+            <i class="fa-solid fa-rotate"></i>
+            <h3>Update Anytime</h3>
+            <p>Edit QR content without changing the already printed or shared QR code.</p>
+        </div>
+        <div class="feature-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Track Scans</h3>
+            <p>Monitor QR scan activity and manage all saved QR codes from one place.</p>
+        </div>
+        <div class="feature-item">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <h3>Mobile Friendly</h3>
+            <p>Every QR landing page is designed to look clean and fast on mobile screens.</p>
+        </div>
+    </div>
+
+    <section class="final-card">
+        <h2>Start creating clean QR pages</h2>
+        <p>
+            Choose a QR type, add content, select design and save your dynamic QR code.
+        </p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'create_qr' %}" class="home-btn primary">
+                <i class="fa-solid fa-square-plus"></i>
+                Create QR Code
+            </a>
+        {% else %}
+            <a href="{% url 'signup' %}" class="home-btn primary">
+                <i class="fa-solid fa-user-plus"></i>
+                Start Free
+            </a>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

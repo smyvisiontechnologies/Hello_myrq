@@ -1,0 +1,1411 @@
+{% extends "testapp/base.html" %}
+
+{% block content %}
+<style>
+    .sub-admin-page {
+        padding: 20px 0 50px;
+    }
+
+    .sub-hero {
+        border-radius: 34px;
+        padding: 30px;
+        color: white;
+        background:
+            radial-gradient(circle at 20% 15%, rgba(34,197,94,.22), transparent 28%),
+            radial-gradient(circle at 85% 20%, rgba(124,58,237,.20), transparent 30%),
+            linear-gradient(135deg, #020617, #0f172a 55%, #172554);
+        box-shadow: 0 28px 70px rgba(15,23,42,.24);
+        margin-bottom: 22px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sub-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+        background-size: 34px 34px;
+        opacity: .65;
+    }
+
+    .hero-inner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .hero-title h1 {
+        margin: 0;
+        font-size: 34px;
+        font-weight: 950;
+        letter-spacing: -1.3px;
+    }
+
+    .hero-title p {
+        margin: 10px 0 0;
+        color: #dbeafe;
+        font-weight: 750;
+        line-height: 1.6;
+        max-width: 760px;
+    }
+
+    .hero-count {
+        padding: 16px 18px;
+        border-radius: 22px;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.16);
+        backdrop-filter: blur(14px);
+        min-width: 190px;
+        text-align: center;
+    }
+
+    .hero-count small {
+        color: #bfdbfe;
+        font-weight: 900;
+    }
+
+    .hero-count h2 {
+        margin: 5px 0 0;
+        font-size: 32px;
+        font-weight: 950;
+    }
+
+    .filter-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 26px;
+        padding: 18px;
+        box-shadow: 0 16px 34px rgba(15,23,42,.07);
+        margin-bottom: 22px;
+    }
+
+    .filter-form {
+        display: grid;
+        grid-template-columns: 1fr 210px auto;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .filter-form input,
+    .filter-form select {
+        width: 100%;
+        height: 48px;
+        border: 1px solid #cbd5e1;
+        border-radius: 16px;
+        padding: 0 14px;
+        font-weight: 800;
+        outline: none;
+        background: #f8fafc;
+    }
+
+    .filter-form input:focus,
+    .filter-form select:focus {
+        background: white;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px #dbeafe;
+    }
+
+    .users-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(315px, 1fr));
+        gap: 18px;
+    }
+
+    .user-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 28px;
+        padding: 18px;
+        box-shadow: 0 16px 34px rgba(15,23,42,.07);
+        position: relative;
+        overflow: visible;
+        transition: .2s ease;
+    }
+
+    .user-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 24px 52px rgba(15,23,42,.12);
+        border-color: #bfdbfe;
+    }
+
+    .card-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .user-profile {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .avatar {
+        width: 54px;
+        height: 54px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 950;
+        font-size: 20px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        box-shadow: 0 12px 24px rgba(37,99,235,.22);
+        flex: 0 0 auto;
+        text-transform: uppercase;
+    }
+
+    .user-name {
+        min-width: 0;
+    }
+
+    .user-name strong {
+        display: block;
+        color: #0f172a;
+        font-weight: 950;
+        font-size: 17px;
+        line-height: 1.2;
+        word-break: break-word;
+    }
+
+    .user-name small {
+        display: block;
+        margin-top: 5px;
+        color: #64748b;
+        font-weight: 800;
+        font-size: 12px;
+        word-break: break-word;
+    }
+
+    .more-wrap {
+        position: relative;
+        flex: 0 0 auto;
+    }
+
+    .more-btn {
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 15px;
+        background: #f8fafc;
+        color: #334155;
+        cursor: pointer;
+        font-size: 18px;
+        display: grid;
+        place-items: center;
+        transition: .2s ease;
+    }
+
+    .more-btn:hover {
+        background: #e0f2fe;
+        color: #0369a1;
+    }
+
+    .more-menu {
+        position: absolute;
+        top: 48px;
+        right: 0;
+        width: 210px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        box-shadow: 0 22px 50px rgba(15,23,42,.18);
+        padding: 8px;
+        display: none;
+        z-index: 30;
+    }
+
+    .more-menu.show {
+        display: block;
+        animation: popMenu .18s ease both;
+    }
+
+    @keyframes popMenu {
+        from {
+            opacity: 0;
+            transform: translateY(-6px) scale(.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .menu-item {
+        width: 100%;
+        border: none;
+        background: transparent;
+        text-align: left;
+        padding: 11px 12px;
+        border-radius: 13px;
+        color: #334155;
+        font-weight: 900;
+        cursor: pointer;
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        font-family: inherit;
+    }
+
+    .menu-item:hover {
+        background: #f1f5f9;
+        color: #1d4ed8;
+    }
+
+    .card-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 950;
+        white-space: nowrap;
+    }
+
+    .status-badge.active {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .status-badge.expired {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .status-badge.blocked {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-badge.login-disabled {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .status-badge.lifetime {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+    .card-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .stat-box {
+        border-radius: 18px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 13px;
+    }
+
+    .stat-box span {
+        display: block;
+        font-size: 12px;
+        color: #64748b;
+        font-weight: 900;
+        margin-bottom: 5px;
+    }
+
+    .stat-box strong {
+        color: #0f172a;
+        font-weight: 950;
+        font-size: 15px;
+        word-break: break-word;
+    }
+
+    .allowed-types {
+        margin-top: 15px;
+        border-radius: 18px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 13px;
+    }
+
+    .allowed-types span {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 900;
+        margin-bottom: 7px;
+    }
+
+    .type-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .type-chip {
+        background: white;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        border-radius: 999px;
+        padding: 6px 9px;
+        font-size: 11px;
+        font-weight: 900;
+    }
+
+    .quick-edit-btn {
+        margin-top: 16px;
+        width: 100%;
+        border: none;
+        border-radius: 16px;
+        background: #0f172a;
+        color: white;
+        font-weight: 950;
+        min-height: 46px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        font-family: inherit;
+        transition: .2s ease;
+    }
+
+    .quick-edit-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 28px rgba(15,23,42,.18);
+    }
+
+    .empty-box {
+        padding: 34px;
+        text-align: center;
+        color: #64748b;
+        font-weight: 850;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 26px;
+        box-shadow: 0 16px 34px rgba(15,23,42,.07);
+    }
+
+    /* Modal */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(2,6,23,.64);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        z-index: 9999;
+    }
+
+    .modal-overlay.show {
+        display: flex;
+    }
+
+    .modal-card {
+        width: min(760px, 100%);
+        max-height: 92vh;
+        overflow-y: auto;
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 40px 100px rgba(0,0,0,.38);
+        border: 1px solid rgba(255,255,255,.2);
+        animation: modalIn .22s ease both;
+    }
+
+    @keyframes modalIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .modal-head {
+        padding: 20px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 4;
+        border-radius: 30px 30px 0 0;
+    }
+
+    .modal-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .modal-user h2 {
+        margin: 0;
+        color: #0f172a;
+        font-size: 22px;
+        font-weight: 950;
+        word-break: break-word;
+    }
+
+    .modal-user p {
+        margin: 4px 0 0;
+        color: #64748b;
+        font-weight: 800;
+        word-break: break-word;
+    }
+
+    .close-modal {
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 15px;
+        background: #f1f5f9;
+        color: #334155;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    .modal-body {
+        padding: 20px;
+        display: grid;
+        gap: 16px;
+    }
+
+    .manage-section {
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        border-radius: 22px;
+        padding: 16px;
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 12px;
+        color: #0f172a;
+        font-size: 16px;
+        font-weight: 950;
+    }
+
+    .days-form {
+        display: grid;
+        grid-template-columns: 120px repeat(3, 1fr);
+        gap: 9px;
+    }
+
+    .days-form input {
+        height: 44px;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        padding: 0 12px;
+        font-weight: 900;
+        outline: none;
+        background: white;
+    }
+
+    .tiny-btn {
+        border: none;
+        border-radius: 14px;
+        min-height: 44px;
+        padding: 0 13px;
+        font-weight: 950;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        white-space: nowrap;
+        transition: .2s ease;
+        font-family: inherit;
+    }
+
+    .tiny-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .set-btn {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .add-btn {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .reduce-btn {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .block-btn {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .unblock-btn {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .login-off-btn {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .login-on-btn {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .life-on-btn {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+    .life-off-btn {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .action-row {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .qr-type-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 10px;
+    }
+
+    .qr-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 15px;
+        font-size: 13px;
+        font-weight: 900;
+        color: #334155;
+        cursor: pointer;
+    }
+
+    .qr-check input {
+        width: 17px;
+        height: 17px;
+        accent-color: #2563eb;
+    }
+
+    .save-type-btn {
+        background: #0f172a;
+        color: white;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+
+    /* ================= GLOBAL FREE TRIAL CONTROL ================= */
+    .global-trial-card {
+        background: white;
+        border: 1px solid #dbeafe;
+        border-radius: 30px;
+        padding: 20px;
+        box-shadow: 0 18px 42px rgba(15,23,42,.08);
+        margin-bottom: 22px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .global-trial-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 7px;
+        background: linear-gradient(90deg, #2563eb, #7c3aed, #22c55e);
+    }
+
+    .trial-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .trial-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+    }
+
+    .trial-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 22px;
+        display: grid;
+        place-items: center;
+        color: white;
+        font-size: 24px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        box-shadow: 0 14px 28px rgba(37,99,235,.22);
+        flex: 0 0 auto;
+    }
+
+    .trial-title h2 {
+        margin: 0;
+        color: #0f172a;
+        font-size: 24px;
+        line-height: 1.1;
+        font-weight: 950;
+        letter-spacing: -.6px;
+    }
+
+    .trial-title p {
+        margin: 6px 0 0;
+        color: #64748b;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+    .trial-current-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 15px;
+        border-radius: 999px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1d4ed8;
+        font-weight: 950;
+        white-space: nowrap;
+    }
+
+    .trial-current-pill strong {
+        font-size: 18px;
+        color: #0f172a;
+    }
+
+    .trial-actions-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .trial-action-box {
+        padding: 14px;
+        border-radius: 20px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+
+    .trial-action-box.save-default {
+        background: linear-gradient(135deg, #eff6ff, #f8fafc);
+        border-color: #bfdbfe;
+    }
+
+    .trial-action-box.apply-all {
+        background: linear-gradient(135deg, #f5f3ff, #f8fafc);
+        border-color: #ddd6fe;
+    }
+
+    .trial-action-box.add-all {
+        background: linear-gradient(135deg, #ecfdf5, #f8fafc);
+        border-color: #bbf7d0;
+    }
+
+    .trial-action-box.reduce-all {
+        background: linear-gradient(135deg, #fff7ed, #f8fafc);
+        border-color: #fed7aa;
+    }
+
+    .trial-action-box label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 950;
+        margin-bottom: 9px;
+    }
+
+    .trial-action-box input {
+        width: 100%;
+        height: 46px;
+        border: 1px solid #cbd5e1;
+        border-radius: 15px;
+        padding: 0 12px;
+        font-weight: 900;
+        outline: none;
+        background: white;
+        margin-bottom: 10px;
+    }
+
+    .trial-action-box input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px #dbeafe;
+    }
+
+    .trial-action-box button {
+        width: 100%;
+        min-height: 44px;
+        border: none;
+        border-radius: 15px;
+        color: white;
+        font-weight: 950;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: inherit;
+        transition: .18s ease;
+    }
+
+    .trial-action-box button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 24px rgba(15,23,42,.14);
+    }
+
+    .trial-action-box.save-default button {
+        background: #2563eb;
+    }
+
+    .trial-action-box.apply-all button {
+        background: #7c3aed;
+    }
+
+    .trial-action-box.add-all button {
+        background: #16a34a;
+    }
+
+    .trial-action-box.reduce-all button {
+        background: #ea580c;
+    }
+
+    .trial-note {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: 18px;
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 850;
+        line-height: 1.5;
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+    }
+
+    .trial-note i {
+        color: #2563eb;
+        margin-top: 2px;
+    }
+
+    @media(max-width: 1040px) {
+        .trial-actions-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 760px) {
+        .sub-hero {
+            padding: 24px;
+            border-radius: 26px;
+        }
+
+        .hero-title h1 {
+            font-size: 28px;
+        }
+
+        .filter-form {
+            grid-template-columns: 1fr;
+        }
+
+        .users-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .days-form {
+            grid-template-columns: 1fr;
+        }
+
+        .modal-card {
+            border-radius: 24px;
+        }
+
+        .modal-head {
+            border-radius: 24px 24px 0 0;
+        }
+
+        .global-trial-card {
+            border-radius: 24px;
+            padding: 18px;
+        }
+
+        .trial-actions-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .trial-title-wrap {
+            align-items: flex-start;
+        }
+
+        .trial-current-pill {
+            width: 100%;
+            justify-content: center;
+            white-space: normal;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="sub-admin-page">
+
+    <div class="sub-hero">
+        <div class="hero-inner">
+            <div class="hero-title">
+                <h1>
+                    <i class="fa-solid fa-user-gear"></i>
+                    User Subscription Control
+                </h1>
+                <p>
+                    Manage default trial days, user access, lifetime access, QR permissions, block status, and login access from one professional admin panel.
+                </p>
+            </div>
+
+            <div class="hero-count">
+                <small>Total Users Showing</small>
+                <h2>{{ total_rows }}</h2>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="global-trial-card">
+        <div class="trial-head">
+            <div class="trial-title-wrap">
+                <div class="trial-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div class="trial-title">
+                    <h2>Global Free Trial Control</h2>
+                    <p>Change default trial days anytime and apply trial changes to all normal users.</p>
+                </div>
+            </div>
+
+            <div class="trial-current-pill">
+                <i class="fa-solid fa-gift"></i>
+                Current Default:
+                <strong>{{ subscription_setting.free_trial_days }} Days</strong>
+            </div>
+        </div>
+
+        <div class="trial-actions-grid">
+            <form method="POST" class="trial-action-box save-default">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_default_trial_days">
+
+                <label>
+                    <i class="fa-solid fa-sliders"></i>
+                    Default for New Users
+                </label>
+
+                <input type="number" name="days" min="0" value="{{ subscription_setting.free_trial_days }}">
+
+                <button type="submit">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Default
+                </button>
+            </form>
+
+            <form method="POST" class="trial-action-box apply-all">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="set_trial_days_all">
+
+                <label>
+                    <i class="fa-solid fa-users-gear"></i>
+                    Set Days for All
+                </label>
+
+                <input type="number" name="days" min="0" value="{{ subscription_setting.free_trial_days }}">
+
+                <button type="submit" onclick="return confirm('Set trial days for all normal users?');">
+                    <i class="fa-solid fa-check-double"></i>
+                    Apply All
+                </button>
+            </form>
+
+            <form method="POST" class="trial-action-box add-all">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="add_trial_days_all">
+
+                <label>
+                    <i class="fa-solid fa-circle-plus"></i>
+                    Add Days to All
+                </label>
+
+                <input type="number" name="days" min="1" value="5">
+
+                <button type="submit" onclick="return confirm('Add these days to all normal users?');">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Days
+                </button>
+            </form>
+
+            <form method="POST" class="trial-action-box reduce-all">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="reduce_trial_days_all">
+
+                <label>
+                    <i class="fa-solid fa-circle-minus"></i>
+                    Reduce Days from All
+                </label>
+
+                <input type="number" name="days" min="1" value="5">
+
+                <button type="submit" onclick="return confirm('Reduce these days from all normal users?');">
+                    <i class="fa-solid fa-minus"></i>
+                    Reduce Days
+                </button>
+            </form>
+        </div>
+
+        <div class="trial-note">
+            <i class="fa-solid fa-circle-info"></i>
+            <span><strong>Save Default</strong> changes only the default trial for new users. <strong>Apply/Add/Reduce All</strong> changes existing users, then each user card shows that user's actual remaining days.</span>
+        </div>
+    </div>
+
+    <div class="filter-card">
+        <form method="GET" class="filter-form">
+            <input
+                type="text"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search by username, email or name..."
+            >
+
+            <select name="status">
+                <option value="all" {% if status_filter == "all" %}selected{% endif %}>All Users</option>
+                <option value="active" {% if status_filter == "active" %}selected{% endif %}>Active Access</option>
+                <option value="expired" {% if status_filter == "expired" %}selected{% endif %}>Expired</option>
+                <option value="blocked" {% if status_filter == "blocked" %}selected{% endif %}>Operations Blocked</option>
+                <option value="login_disabled" {% if status_filter == "login_disabled" %}selected{% endif %}>Login Disabled</option>
+            </select>
+
+            <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search
+            </button>
+        </form>
+    </div>
+
+    {% if rows %}
+        <div class="users-grid">
+            {% for row in rows %}
+                <div class="user-card">
+                    <div class="card-top">
+                        <div class="user-profile">
+                            <div class="avatar">
+                                {% if row.user.first_name %}
+                                    {{ row.user.first_name|slice:":1" }}
+                                {% else %}
+                                    {{ row.user.username|slice:":1" }}
+                                {% endif %}
+                            </div>
+
+                            <div class="user-name">
+                                <strong>
+                                    {% if row.user.get_full_name %}
+                                        {{ row.user.get_full_name }}
+                                    {% else %}
+                                        {{ row.user.username }}
+                                    {% endif %}
+                                </strong>
+                                <small>{{ row.user.email|default:"No email" }}</small>
+                            </div>
+                        </div>
+
+                        <div class="more-wrap">
+                            <button type="button" class="more-btn" onclick="toggleMoreMenu('menu-{{ row.user.id }}')">
+                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                            </button>
+
+                            <div class="more-menu" id="menu-{{ row.user.id }}">
+                                <button type="button" class="menu-item" onclick="openUserModal('modal-{{ row.user.id }}')">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    Edit Access
+                                </button>
+
+                                <button type="button" class="menu-item" onclick="openUserModal('modal-{{ row.user.id }}')">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                    QR Permissions
+                                </button>
+
+                                <button type="button" class="menu-item" onclick="openUserModal('modal-{{ row.user.id }}')">
+                                    <i class="fa-solid fa-user-lock"></i>
+                                    Login / Block
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-badges">
+                        <span class="status-badge {% if row.is_lifetime_access %}lifetime{% else %}{{ row.status_class }}{% endif %}">
+                            {% if row.is_lifetime_access %}
+                                <i class="fa-solid fa-infinity"></i>
+                            {% elif row.status_class == "active" %}
+                                <i class="fa-solid fa-circle-check"></i>
+                            {% elif row.status_class == "expired" %}
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            {% elif row.status_class == "blocked" %}
+                                <i class="fa-solid fa-ban"></i>
+                            {% else %}
+                                <i class="fa-solid fa-user-lock"></i>
+                            {% endif %}
+                            {{ row.status_label }}
+                        </span>
+
+                        {% if row.user.is_active %}
+                            <span class="status-badge active">
+                                <i class="fa-solid fa-unlock"></i>
+                                Login Active
+                            </span>
+                        {% else %}
+                            <span class="status-badge login-disabled">
+                                <i class="fa-solid fa-lock"></i>
+                                Login Disabled
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-stats">
+                        <div class="stat-box">
+                            <span>Plan</span>
+                            <strong>
+                                {% if row.is_lifetime_access %}
+                                    Lifetime
+                                {% else %}
+                                    {{ row.subscription.get_current_plan_display }}
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                        <div class="stat-box">
+                            <span>Actual User Days</span>
+                            <strong>
+                                {% if row.is_lifetime_access %}
+                                    Lifetime
+                                {% else %}
+                                    {{ row.days_remaining }} days
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                        <div class="stat-box">
+                            <span>End Date</span>
+                            <strong>
+                                {% if row.is_lifetime_access %}
+                                    Lifetime
+                                {% elif row.access_end_at %}
+                                    {{ row.access_end_at|date:"d M Y" }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                        <div class="stat-box">
+                            <span>QR Status</span>
+                            <strong>
+                                {% if row.subscription.is_blocked %}
+                                    Blocked
+                                {% else %}
+                                    Allowed
+                                {% endif %}
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="allowed-types">
+                        <span>Allowed QR Types</span>
+                        <div class="type-chips">
+                            {% if row.allowed_qr_type_labels %}
+                                {% for label in row.allowed_qr_type_labels %}
+                                    <div class="type-chip">{{ label }}</div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="type-chip">No QR type enabled</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <button type="button" class="quick-edit-btn" onclick="openUserModal('modal-{{ row.user.id }}')">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Edit User Access
+                    </button>
+                </div>
+
+                <div class="modal-overlay" id="modal-{{ row.user.id }}">
+                    <div class="modal-card">
+                        <div class="modal-head">
+                            <div class="modal-user">
+                                <div class="avatar">
+                                    {% if row.user.first_name %}
+                                        {{ row.user.first_name|slice:":1" }}
+                                    {% else %}
+                                        {{ row.user.username|slice:":1" }}
+                                    {% endif %}
+                                </div>
+
+                                <div>
+                                    <h2>
+                                        {% if row.user.get_full_name %}
+                                            {{ row.user.get_full_name }}
+                                        {% else %}
+                                            {{ row.user.username }}
+                                        {% endif %}
+                                    </h2>
+                                    <p>{{ row.user.email|default:"No email" }}</p>
+                                </div>
+                            </div>
+
+                            <button type="button" class="close-modal" onclick="closeUserModal('modal-{{ row.user.id }}')">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <div class="modal-body">
+
+                            <div class="manage-section">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                    Days Access
+                                </h3>
+
+                                <form method="POST" class="days-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_id" value="{{ row.user.id }}">
+                                    <input type="number" name="days" min="0" placeholder="Days" value="{% if row.is_lifetime_access %}{% else %}{{ row.days_remaining }}{% endif %}">
+
+                                    <button type="submit" name="action" value="set_days" class="tiny-btn set-btn">
+                                        Set
+                                    </button>
+
+                                    <button type="submit" name="action" value="add_days" class="tiny-btn add-btn">
+                                        + Add
+                                    </button>
+
+                                    <button type="submit" name="action" value="reduce_days" class="tiny-btn reduce-btn">
+                                        - Reduce
+                                    </button>
+                                </form>
+
+                                <div class="trial-note" style="margin-top:12px;">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>This value is this particular user's actual access days. Default trial days change existing users only when you use Apply/Add/Reduce All.</span>
+                                </div>
+                            </div>
+
+                            <div class="manage-section">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-infinity"></i>
+                                    Lifetime / Block / Login
+                                </h3>
+
+                                <div class="action-row">
+                                    <form method="POST">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="user_id" value="{{ row.user.id }}">
+
+                                        {% if row.is_lifetime_access %}
+                                            <button type="submit" name="action" value="disable_lifetime" class="tiny-btn life-off-btn">
+                                                <i class="fa-solid fa-infinity"></i>
+                                                Disable Lifetime
+                                            </button>
+                                        {% else %}
+                                            <button type="submit" name="action" value="enable_lifetime" class="tiny-btn life-on-btn">
+                                                <i class="fa-solid fa-infinity"></i>
+                                                Lifetime Access
+                                            </button>
+                                        {% endif %}
+                                    </form>
+
+                                    <form method="POST">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="user_id" value="{{ row.user.id }}">
+
+                                        {% if row.subscription.is_blocked %}
+                                            <button type="submit" name="action" value="unblock_operations" class="tiny-btn unblock-btn">
+                                                <i class="fa-solid fa-unlock"></i>
+                                                Unblock QR
+                                            </button>
+                                        {% else %}
+                                            <button type="submit" name="action" value="block_operations" class="tiny-btn block-btn">
+                                                <i class="fa-solid fa-ban"></i>
+                                                Block QR
+                                            </button>
+                                        {% endif %}
+                                    </form>
+
+                                    <form method="POST">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="user_id" value="{{ row.user.id }}">
+
+                                        {% if row.user.is_active %}
+                                            <button type="submit" name="action" value="disable_login" class="tiny-btn login-off-btn">
+                                                <i class="fa-solid fa-user-lock"></i>
+                                                Disable Login
+                                            </button>
+                                        {% else %}
+                                            <button type="submit" name="action" value="enable_login" class="tiny-btn login-on-btn">
+                                                <i class="fa-solid fa-user-check"></i>
+                                                Enable Login
+                                            </button>
+                                        {% endif %}
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="manage-section">
+                                <h3 class="section-title">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                    QR Types Allowed
+                                </h3>
+
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="user_id" value="{{ row.user.id }}">
+
+                                    <div class="qr-type-grid">
+                                        {% for value, label in qr_type_choices %}
+                                            <label class="qr-check">
+                                                <input
+                                                    type="checkbox"
+                                                    name="allowed_qr_types"
+                                                    value="{{ value }}"
+                                                    {% if value in row.allowed_qr_type_values %}checked{% endif %}
+                                                >
+                                                {{ label }}
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+
+                                    <button type="submit" name="action" value="update_qr_types" class="tiny-btn save-type-btn">
+                                        <i class="fa-solid fa-floppy-disk"></i>
+                                        Save QR Types
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-box">
+            No users found.
+        </div>
+    {% endif %}
+
+</div>
+
+<script>
+    function closeAllMenus() {
+        document.querySelectorAll(".more-menu").forEach(menu => {
+            menu.classList.remove("show");
+        });
+    }
+
+    function toggleMoreMenu(menuId) {
+        const menu = document.getElementById(menuId);
+
+        if (!menu) return;
+
+        const isOpen = menu.classList.contains("show");
+
+        closeAllMenus();
+
+        if (!isOpen) {
+            menu.classList.add("show");
+        }
+    }
+
+    function openUserModal(modalId) {
+        closeAllMenus();
+
+        const modal = document.getElementById(modalId);
+
+        if (modal) {
+            modal.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+    }
+
+    function closeUserModal(modalId) {
+        const modal = document.getElementById(modalId);
+
+        if (modal) {
+            modal.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+    }
+
+    document.addEventListener("click", function(event) {
+        if (!event.target.closest(".more-wrap")) {
+            closeAllMenus();
+        }
+
+        if (event.target.classList.contains("modal-overlay")) {
+            event.target.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeAllMenus();
+
+            document.querySelectorAll(".modal-overlay.show").forEach(modal => {
+                modal.classList.remove("show");
+            });
+
+            document.body.style.overflow = "";
+        }
+    });
+</script>
+{% endblock %}

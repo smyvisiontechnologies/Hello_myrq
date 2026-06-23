@@ -1,0 +1,528 @@
+{% extends "testapp/base.html" %}
+
+{% block content %}
+<style>
+    .admin-wrap {
+        max-width: 1450px;
+        margin: 0 auto;
+        padding: 24px;
+    }
+
+    .admin-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .admin-head h1 {
+        margin: 0;
+        color: #0f172a;
+        font-size: 34px;
+        font-weight: 900;
+        letter-spacing: -1px;
+    }
+
+    .admin-head p {
+        margin: 6px 0 0;
+        color: #64748b;
+        font-weight: 700;
+    }
+
+    .filter-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        padding: 16px;
+        box-shadow: 0 14px 35px rgba(15,23,42,.06);
+        margin-bottom: 20px;
+    }
+
+    .filter-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: end;
+    }
+
+    .filter-form label {
+        font-size: 12px;
+        color: #64748b;
+        font-weight: 900;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .filter-form select,
+    .filter-form input {
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 11px 12px;
+        font-weight: 800;
+        outline: none;
+    }
+
+    .filter-form button {
+        border: none;
+        border-radius: 12px;
+        padding: 12px 18px;
+        background: #2563eb;
+        color: white;
+        font-weight: 900;
+        cursor: pointer;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 14px 35px rgba(15,23,42,.06);
+    }
+
+    .stat-card span {
+        color: #64748b;
+        font-weight: 900;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+    }
+
+    .stat-card h2 {
+        margin: 10px 0 0;
+        font-size: 34px;
+        color: #0f172a;
+        font-weight: 900;
+    }
+
+    .stat-card p {
+        margin: 6px 0 0;
+        color: #64748b;
+        font-weight: 700;
+    }
+
+    .analytics-grid {
+        display: grid;
+        grid-template-columns: 1.4fr .9fr;
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+
+    .panel {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 14px 35px rgba(15,23,42,.06);
+        overflow: hidden;
+    }
+
+    .panel h3 {
+        margin: 0 0 14px;
+        font-size: 20px;
+        color: #0f172a;
+        font-weight: 900;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 680px;
+    }
+
+    th {
+        text-align: left;
+        color: #64748b;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        padding: 12px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    td {
+        padding: 13px 12px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #0f172a;
+        font-weight: 700;
+    }
+
+    .badge {
+        display: inline-flex;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 12px;
+        font-weight: 900;
+    }
+
+    .badge-green {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .badge-red {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .two-col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-bottom: 20px;
+    }
+
+    canvas {
+        width: 100% !important;
+        max-height: 360px;
+    }
+
+    @media(max-width: 1000px) {
+        .admin-head,
+        .analytics-grid,
+        .two-col {
+            grid-template-columns: 1fr;
+            flex-direction: column;
+        }
+
+        .admin-wrap {
+            padding: 14px;
+        }
+    }
+</style>
+
+<div class="admin-wrap">
+    <div class="admin-head">
+        <div>
+            <h1>Admin Analytics Dashboard</h1>
+            <p>Users, QR codes, scans, best performers, and QR type usage.</p>
+        </div>
+    </div>
+
+    <div class="filter-card">
+        <form method="get" class="filter-form">
+            <div>
+                <label>Time Range</label>
+                <select name="range" id="rangeSelect">
+                    <option value="60m" {% if selected_range == "60m" %}selected{% endif %}>Last 60 Minutes</option>
+                    <option value="3h" {% if selected_range == "3h" %}selected{% endif %}>Last 3 Hours</option>
+                    <option value="6h" {% if selected_range == "6h" %}selected{% endif %}>Last 6 Hours</option>
+                    <option value="12h" {% if selected_range == "12h" %}selected{% endif %}>Last 12 Hours</option>
+                    <option value="24h" {% if selected_range == "24h" %}selected{% endif %}>Last 24 Hours</option>
+                    <option value="month" {% if selected_range == "month" %}selected{% endif %}>Last Month</option>
+                    <option value="year" {% if selected_range == "year" %}selected{% endif %}>Last Year</option>
+                    <option value="custom" {% if selected_range == "custom" %}selected{% endif %}>Custom Dates</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Start Date</label>
+                <input type="date" name="start_date" value="{{ request.GET.start_date }}">
+            </div>
+
+            <div>
+                <label>End Date</label>
+                <input type="date" name="end_date" value="{{ request.GET.end_date }}">
+            </div>
+
+            <button type="submit">Apply Filter</button>
+        </form>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span>Total Users</span>
+            <h2>{{ total_users }}</h2>
+            <p>Registered accounts</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Active Users</span>
+            <h2>{{ active_users }}</h2>
+            <p>Enabled user accounts</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Inactive Users</span>
+            <h2>{{ inactive_users }}</h2>
+            <p>Disabled user accounts</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Total QRs</span>
+            <h2>{{ total_qrs }}</h2>
+            <p>Created by all users</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Active QRs</span>
+            <h2>{{ active_qrs }}</h2>
+            <p>Currently active QR codes</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Inactive QRs</span>
+            <h2>{{ inactive_qrs }}</h2>
+            <p>Disabled QR codes</p>
+        </div>
+
+        <div class="stat-card">
+            <span>All Time Scans</span>
+            <h2>{{ all_time_scans }}</h2>
+            <p>Total scans till now</p>
+        </div>
+
+        <div class="stat-card">
+            <span>Selected Period Scans</span>
+            <h2>{{ period_scans }}</h2>
+            <p>{{ start_dt|date:"d M Y h:i A" }} - {{ end_dt|date:"d M Y h:i A" }}</p>
+        </div>
+    </div>
+
+    <div class="analytics-grid">
+        <div class="panel">
+            <h3>Scan Trend - {{ selected_range|upper }} / {{ bucket|title }} Wise</h3>
+            <canvas id="scanTrendChart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h3>Scans By QR Type</h3>
+            <canvas id="typeChart"></canvas>
+        </div>
+    </div>
+
+    <div class="two-col">
+        <div class="panel">
+            <h3>Best Performers - Highest Scans</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Total QRs</th>
+                            <th>Total Scans</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in top_scan_users %}
+                            <tr>
+                                <td>{{ user.user__username }}</td>
+                                <td>{{ user.user__email|default:"-" }}</td>
+                                <td>{{ user.total_qrs }}</td>
+                                <td><span class="badge">{{ user.total_scans|default:0 }}</span></td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">No data yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Best Creators - Highest QR Created</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Total QRs</th>
+                            <th>Total Scans</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in top_qr_creator_users %}
+                            <tr>
+                                <td>{{ user.user__username }}</td>
+                                <td>{{ user.user__email|default:"-" }}</td>
+                                <td><span class="badge">{{ user.total_qrs }}</span></td>
+                                <td>{{ user.total_scans|default:0 }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">No data yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px;">
+        <h3>QR Type Usage</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>QR Section</th>
+                        <th>Total QRs</th>
+                        <th>Active QRs</th>
+                        <th>Total Scans</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in qr_type_stats %}
+                        <tr>
+                            <td>{{ row.label }}</td>
+                            <td>{{ row.total_qrs }}</td>
+                            <td><span class="badge badge-green">{{ row.active_qrs }}</span></td>
+                            <td><span class="badge">{{ row.total_scans }}</span></td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">No QR codes created yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="two-col">
+        <div class="panel">
+            <h3>Top QR Codes By Scans</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>QR Title</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Scans</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for qr in top_qrs %}
+                            <tr>
+                                <td>{{ qr.title }}</td>
+                                <td>{{ qr.user.username }}</td>
+                                <td>{{ qr.get_qr_type_display }}</td>
+                                <td>
+                                    {% if qr.is_active %}
+                                        <span class="badge badge-green">Active</span>
+                                    {% else %}
+                                        <span class="badge badge-red">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td><span class="badge">{{ qr.scans }}</span></td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">No QR codes yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Recent Scan Activity</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>QR</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for scan in recent_scans %}
+                            <tr>
+                                <td>{{ scan.qr.title }}</td>
+                                <td>{{ scan.qr.user.username }}</td>
+                                <td>{{ scan.qr.get_qr_type_display }}</td>
+                                <td>{{ scan.scanned_at|date:"d M Y h:i A" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">No scans yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{ chart_labels|json_script:"chartLabels" }}
+{{ chart_data|json_script:"chartData" }}
+{{ type_chart_labels|json_script:"typeChartLabels" }}
+{{ type_chart_data|json_script:"typeChartData" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const chartLabels = JSON.parse(document.getElementById("chartLabels").textContent);
+    const chartData = JSON.parse(document.getElementById("chartData").textContent);
+
+    const typeChartLabels = JSON.parse(document.getElementById("typeChartLabels").textContent);
+    const typeChartData = JSON.parse(document.getElementById("typeChartData").textContent);
+
+    new Chart(document.getElementById("scanTrendChart"), {
+        type: "line",
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                label: "Scans",
+                data: chartData,
+                tension: 0.35,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById("typeChart"), {
+        type: "doughnut",
+        data: {
+            labels: typeChartLabels,
+            datasets: [{
+                label: "Scans",
+                data: typeChartData
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+{% endblock %}

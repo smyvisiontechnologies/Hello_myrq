@@ -1,0 +1,978 @@
+{% extends "testapp/base.html" %}
+
+{% block title %}QR Code Subscription Plans India | Premium QR Generator Pricing | Hello My QR Codes{% endblock %}
+{% block meta_description %}Choose Hello My QR Codes premium QR subscription plans for India. Create unlimited dynamic QR codes, edit QR content anytime, track scans, manage QR campaigns, and get premium support.{% endblock %}
+{% block meta_keywords %}QR code subscription India, premium QR code generator, dynamic QR code plans, QR code pricing India, QR code scan tracking, QR generator for business, editable QR codes, hellomyqrcodes{% endblock %}
+{% block canonical_url %}https://hellomyqrcodes.com/subscription-plans/{% endblock %}
+{% block og_title %}Premium QR Code Plans in India | Hello My QR Codes{% endblock %}
+{% block og_description %}Upgrade to premium QR tools for unlimited QR creation, editable dynamic QR codes, scan analytics, and secure subscription access across India.{% endblock %}
+{% block og_url %}https://hellomyqrcodes.com/subscription-plans/{% endblock %}
+{% block twitter_title %}Premium QR Code Plans India | Hello My QR Codes{% endblock %}
+{% block twitter_description %}Unlimited dynamic QR codes, editable content, scan analytics, and premium QR dashboard access for businesses in India.{% endblock %}
+{% block content %}
+<style>
+    /* ========== PREMIUM SEO SUBSCRIPTION UI ========== */
+    :root {
+        --primary: #4f46e5;
+        --primary-dark: #312e81;
+        --primary-soft: #eef2ff;
+        --accent: #06b6d4;
+        --accent-2: #a855f7;
+        --success: #16a34a;
+        --success-soft: #ecfdf5;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --dark: #020617;
+        --text: #0f172a;
+        --muted: #64748b;
+        --line: rgba(148, 163, 184, .22);
+        --card: rgba(255, 255, 255, .86);
+        --glass: rgba(255, 255, 255, .12);
+        --glass-border: rgba(255, 255, 255, .20);
+        --gradient-primary: linear-gradient(135deg, #020617 0%, #312e81 42%, #4f46e5 72%, #06b6d4 100%);
+        --gradient-premium: linear-gradient(135deg, #16a34a 0%, #06b6d4 45%, #4f46e5 100%);
+        --gradient-gold: linear-gradient(135deg, #f59e0b, #facc15);
+        --shadow-card: 0 24px 70px rgba(15, 23, 42, .10);
+        --shadow-hover: 0 34px 95px rgba(79, 70, 229, .22);
+        --radius-xl: 32px;
+        --radius-lg: 24px;
+        --radius-md: 18px;
+        --transition: all .35s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .plans-page,
+    .plans-page * {
+        box-sizing: border-box;
+    }
+
+    .plans-page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px 24px 64px;
+        position: relative;
+    }
+
+    .plans-page::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background:
+            radial-gradient(circle at 12% 16%, rgba(79, 70, 229, .18), transparent 32%),
+            radial-gradient(circle at 88% 8%, rgba(6, 182, 212, .16), transparent 30%),
+            radial-gradient(circle at 50% 90%, rgba(168, 85, 247, .13), transparent 34%);
+    }
+
+    @media (max-width: 768px) {
+        .plans-page {
+            padding: 14px 14px 44px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .plans-page {
+            padding: 10px 10px 34px;
+        }
+    }
+
+    /* ========== HERO SECTION ========== */
+    .plans-hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-xl);
+        padding: 2px;
+        margin-bottom: 30px;
+        background: linear-gradient(135deg, rgba(255,255,255,.38), rgba(255,255,255,.06));
+        box-shadow: 0 34px 110px rgba(15, 23, 42, .22);
+        isolation: isolate;
+    }
+
+    .plans-hero::before,
+    .plans-hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(18px);
+        opacity: .76;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .plans-hero::before {
+        width: 340px;
+        height: 340px;
+        top: -150px;
+        right: -90px;
+        background: rgba(6, 182, 212, .38);
+        animation: floatGlow 9s ease-in-out infinite;
+    }
+
+    .plans-hero::after {
+        width: 300px;
+        height: 300px;
+        bottom: -155px;
+        left: -88px;
+        background: rgba(168, 85, 247, .34);
+        animation: floatGlow 11s ease-in-out infinite reverse;
+    }
+
+    @keyframes floatGlow {
+        0%, 100% { transform: translate3d(0,0,0) scale(1); }
+        50% { transform: translate3d(22px,-18px,0) scale(1.08); }
+    }
+
+    .plans-hero-inner {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 34px;
+        align-items: stretch;
+        padding: 44px 50px;
+        border-radius: calc(var(--radius-xl) - 2px);
+        background:
+            linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+            var(--gradient-primary);
+        background-size: 38px 38px, 38px 38px, auto;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .plans-hero-inner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 25% 15%, rgba(255,255,255,.16), transparent 34%),
+            radial-gradient(circle at 75% 85%, rgba(255,255,255,.11), transparent 30%);
+        pointer-events: none;
+    }
+
+    @media (max-width: 1024px) {
+        .plans-hero-inner {
+            grid-template-columns: 1fr;
+            padding: 36px 30px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .plans-hero {
+            border-radius: 24px;
+            margin-bottom: 22px;
+        }
+        .plans-hero-inner {
+            padding: 24px 18px;
+            border-radius: 22px;
+            gap: 22px;
+        }
+    }
+
+    .plans-title {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .plans-kicker {
+        width: fit-content;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .12);
+        border: 1px solid rgba(255, 255, 255, .18);
+        color: rgba(255, 255, 255, .92);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: .10em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+        backdrop-filter: blur(18px);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+    }
+
+    .plans-kicker i {
+        color: #facc15;
+        filter: drop-shadow(0 0 14px rgba(250, 204, 21, .5));
+    }
+
+    .plans-title h1 {
+        margin: 0 0 14px;
+        font-size: clamp(34px, 5vw, 58px);
+        font-weight: 950;
+        line-height: .98;
+        letter-spacing: -1.7px;
+        max-width: 680px;
+    }
+
+    .plans-title h1 span {
+        background: linear-gradient(135deg, #facc15, #fff7ad, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .plans-title p {
+        margin: 0 0 22px;
+        color: rgba(255, 255, 255, .84);
+        font-size: 16px;
+        line-height: 1.75;
+        max-width: 590px;
+        font-weight: 650;
+    }
+
+    .hero-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .hero-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .10);
+        border: 1px solid rgba(255, 255, 255, .14);
+        color: rgba(255, 255, 255, .88);
+        font-size: 12px;
+        font-weight: 800;
+        backdrop-filter: blur(16px);
+    }
+
+    .hero-chip i {
+        color: #86efac;
+    }
+
+    /* ========== ACCESS CARD ========== */
+    .access-card {
+        position: relative;
+        z-index: 2;
+        min-height: 230px;
+        padding: 26px;
+        border-radius: 26px;
+        background:
+            linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.08));
+        backdrop-filter: blur(28px);
+        border: 1px solid rgba(255, 255, 255, .22);
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.22),
+            0 24px 65px rgba(2, 6, 23, .20);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .access-card::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        background: radial-gradient(circle at top right, rgba(255,255,255,.24), transparent 45%);
+        pointer-events: none;
+    }
+
+    .access-label {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .10em;
+        color: rgba(255, 255, 255, .68);
+        font-weight: 900;
+        margin-bottom: 10px;
+    }
+
+    .access-status {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 21px;
+        font-weight: 950;
+        margin-bottom: 8px;
+    }
+
+    .access-status.active { color: #86efac; }
+    .access-status.expired { color: #fca5a5; }
+    .access-status.lifetime { color: #fde68a; }
+
+    .access-days {
+        position: relative;
+        z-index: 1;
+        font-size: clamp(42px, 5vw, 62px);
+        font-weight: 950;
+        color: #fff;
+        line-height: .95;
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        margin: 4px 0 8px;
+        letter-spacing: -1px;
+    }
+
+    .access-days span {
+        font-size: 15px;
+        font-weight: 800;
+        color: rgba(255, 255, 255, .62);
+    }
+
+    .access-meta {
+        position: relative;
+        z-index: 1;
+        font-size: 13px;
+        color: rgba(255, 255, 255, .72);
+        font-weight: 700;
+        line-height: 1.55;
+    }
+
+    /* ========== QUICK STATS ========== */
+    .quick-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    @media (max-width: 820px) {
+        .quick-strip {
+            grid-template-columns: 1fr;
+            gap: 13px;
+        }
+    }
+
+    .quick-item {
+        position: relative;
+        overflow: hidden;
+        background: var(--card);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .72);
+        border-radius: 22px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: var(--transition);
+        box-shadow: var(--shadow-card);
+    }
+
+    .quick-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(79,70,229,.08), transparent 45%);
+        opacity: 0;
+        transition: var(--transition);
+        pointer-events: none;
+    }
+
+    .quick-item:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+        border-color: rgba(79, 70, 229, .24);
+    }
+
+    .quick-item:hover::after {
+        opacity: 1;
+    }
+
+    .quick-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        font-size: 19px;
+        flex-shrink: 0;
+        background: var(--primary-soft);
+        color: var(--primary);
+        box-shadow: inset 0 0 0 1px rgba(79, 70, 229, .08);
+    }
+
+    .quick-icon.green {
+        background: var(--success-soft);
+        color: var(--success);
+    }
+
+    .quick-icon.purple {
+        background: #faf5ff;
+        color: var(--accent-2);
+    }
+
+    .quick-item strong {
+        display: block;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 900;
+    }
+
+    .quick-item span {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 650;
+        line-height: 1.45;
+    }
+
+    /* ========== PLANS GRID ========== */
+    .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+        margin-bottom: 24px;
+    }
+
+    @media (max-width: 840px) {
+        .plans-grid {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+    }
+
+    .plan-card {
+        position: relative;
+        overflow: hidden;
+        padding: 32px 28px 28px;
+        border-radius: var(--radius-xl);
+        background:
+            linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.84));
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, .82);
+        box-shadow: var(--shadow-card);
+        transition: var(--transition);
+        isolation: isolate;
+    }
+
+    .plan-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, rgba(79,70,229,.44), rgba(6,182,212,.18), rgba(255,255,255,.5));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    .plan-card::after {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 999px;
+        top: -130px;
+        right: -110px;
+        background: rgba(79, 70, 229, .13);
+        z-index: -1;
+        transition: var(--transition);
+    }
+
+    .plan-card.yearly::after {
+        background: rgba(22, 163, 74, .15);
+    }
+
+    .plan-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    .plan-card:hover::after {
+        transform: scale(1.22);
+        opacity: .9;
+    }
+
+    @media (max-width: 480px) {
+        .plan-card {
+            padding: 24px 20px;
+            border-radius: 24px;
+        }
+    }
+
+    .plan-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 18px;
+        gap: 12px;
+    }
+
+    .plan-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        font-size: 25px;
+        color: #fff;
+        background: var(--gradient-primary);
+        box-shadow: 0 15px 34px rgba(79, 70, 229, .28);
+    }
+
+    .plan-card.yearly .plan-icon {
+        background: var(--gradient-premium);
+        box-shadow: 0 15px 34px rgba(22, 163, 74, .22);
+    }
+
+    .save-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: #ecfdf5;
+        color: #15803d;
+        font-size: 11px;
+        font-weight: 900;
+        border: 1px solid #bbf7d0;
+        box-shadow: 0 8px 22px rgba(22, 163, 74, .12);
+    }
+
+    .plan-card h2 {
+        margin: 0 0 8px;
+        font-size: 29px;
+        font-weight: 950;
+        color: var(--text);
+        letter-spacing: -.8px;
+    }
+
+    .plan-desc {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.68;
+        margin: 0 0 20px;
+        font-weight: 650;
+    }
+
+    .price {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        margin-bottom: 18px;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .price .amount {
+        font-size: clamp(40px, 5vw, 54px);
+        font-weight: 950;
+        color: var(--text);
+        letter-spacing: -1.8px;
+        line-height: .96;
+    }
+
+    .price .period {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 800;
+    }
+
+    .features {
+        display: grid;
+        gap: 12px;
+        margin: 20px 0 26px;
+    }
+
+    .feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        font-size: 14px;
+        color: #334155;
+        font-weight: 700;
+        line-height: 1.55;
+    }
+
+    .feature i {
+        color: var(--primary);
+        margin-top: 3px;
+        flex-shrink: 0;
+        filter: drop-shadow(0 4px 10px rgba(79,70,229,.18));
+    }
+
+    .plan-card.yearly .feature i {
+        color: var(--success);
+        filter: drop-shadow(0 4px 10px rgba(22,163,74,.18));
+    }
+
+    .btn-plan {
+        width: 100%;
+        min-height: 56px;
+        border: none;
+        border-radius: 18px;
+        font-size: 15px;
+        font-weight: 950;
+        color: white;
+        background: var(--gradient-primary);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 16px 36px rgba(79, 70, 229, .28);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-plan::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-120%);
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,.30), transparent);
+        transition: .65s ease;
+    }
+
+    .btn-plan:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 44px rgba(79, 70, 229, .36);
+    }
+
+    .btn-plan:hover::before {
+        transform: translateX(120%);
+    }
+
+    .plan-card.yearly .btn-plan {
+        background: var(--gradient-premium);
+        box-shadow: 0 16px 36px rgba(22, 163, 74, .24);
+    }
+
+    .plan-card.yearly .btn-plan:hover {
+        box-shadow: 0 20px 44px rgba(22, 163, 74, .34);
+    }
+
+    /* ========== SECURE NOTE ========== */
+    .secure-note {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 20px 24px;
+        background:
+            linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+        border: 1px solid rgba(255,255,255,.82);
+        border-radius: 24px;
+        color: #475569;
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 1.65;
+        box-shadow: var(--shadow-card);
+        backdrop-filter: blur(18px);
+    }
+
+    .secure-note::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top left, rgba(79,70,229,.09), transparent 40%);
+        pointer-events: none;
+    }
+
+    .secure-note i {
+        position: relative;
+        z-index: 1;
+        width: 44px;
+        height: 44px;
+        border-radius: 15px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        display: grid;
+        place-items: center;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .secure-note div {
+        position: relative;
+        z-index: 1;
+    }
+
+    .secure-note strong {
+        color: var(--text);
+        font-weight: 950;
+    }
+
+    @media (max-width: 480px) {
+        .secure-note {
+            padding: 16px;
+            font-size: 13px;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-radius: 20px;
+        }
+    }
+
+    /* ========== RESPONSIVE POLISH ========== */
+    @media (max-width: 520px) {
+        .plans-title h1 {
+            font-size: 34px;
+        }
+
+        .plans-title p {
+            font-size: 14px;
+        }
+
+        .hero-chips {
+            gap: 8px;
+        }
+
+        .hero-chip {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .access-card {
+            min-height: 180px;
+            padding: 22px;
+            border-radius: 22px;
+        }
+
+        .quick-item {
+            padding: 16px;
+            border-radius: 18px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
+    }
+</style>
+
+<div class="plans-page">
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="plans-hero">
+        <div class="plans-hero-inner">
+            <div class="plans-title">
+                <div class="plans-kicker">
+                    <i class="fa-solid fa-crown"></i>
+                    Premium Access
+                </div>
+
+                <h1>
+                    Unlock <span>full QR</span> capabilities
+                </h1>
+
+                <p>
+                    Choose a plan that fits your needs. Get unlimited QR creation,
+                    real-time tracking, and premium features.
+                </p>
+
+                <div class="hero-chips">
+                    <span class="hero-chip">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Dynamic QR
+                    </span>
+                    <span class="hero-chip">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Scan Tracking
+                    </span>
+                    <span class="hero-chip">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Premium Support
+                    </span>
+                </div>
+            </div>
+
+            <div class="access-card">
+                <span class="access-label">
+                    <i class="fa-regular fa-clock"></i>
+                    Account Status
+                </span>
+
+                {% if is_lifetime_access %}
+                    <div class="access-status lifetime">
+                        <i class="fa-solid fa-infinity"></i>
+                        Lifetime Access
+                    </div>
+                    <div class="access-days">∞ <span>unlimited</span></div>
+                    <div class="access-meta">Your account has lifetime premium access.</div>
+
+                {% elif has_access %}
+                    <div class="access-status active">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Active
+                    </div>
+                    <div class="access-days">{{ days_remaining }} <span>days left</span></div>
+                    <div class="access-meta">
+                        {% if is_paid_active %}
+                            Premium subscription active.
+                        {% elif is_trial_active %}
+                            Free trial active.
+                        {% else %}
+                            Account access active.
+                        {% endif %}
+                    </div>
+
+                {% else %}
+                    <div class="access-status expired">
+                        <i class="fa-solid fa-lock"></i>
+                        Expired
+                    </div>
+                    <div class="access-days">0 <span>days left</span></div>
+                    <div class="access-meta">Recharge now to continue using QR features.</div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== QUICK STATS ========== -->
+    <div class="quick-strip">
+        <div class="quick-item">
+            <div class="quick-icon"><i class="fa-solid fa-qrcode"></i></div>
+            <div>
+                <strong>Unlimited QR Codes</strong>
+                <span>Create as many dynamic QR codes as you need</span>
+            </div>
+        </div>
+
+        <div class="quick-item">
+            <div class="quick-icon green"><i class="fa-solid fa-pen-to-square"></i></div>
+            <div>
+                <strong>Editable Content</strong>
+                <span>Update QR content anytime without changing the code</span>
+            </div>
+        </div>
+
+        <div class="quick-item">
+            <div class="quick-icon purple"><i class="fa-solid fa-chart-line"></i></div>
+            <div>
+                <strong>Scan Analytics</strong>
+                <span>Track performance and monitor scan activity</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== PLANS GRID ========== -->
+    <div class="plans-grid">
+
+        <!-- Monthly Plan -->
+        <div class="plan-card">
+            <div class="plan-top">
+                <div class="plan-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+            </div>
+
+            <h2>Monthly Plan</h2>
+            <p class="plan-desc">Perfect for individuals and small businesses getting started with QR codes.</p>
+
+            <div class="price">
+                <span class="amount">₹500</span>
+                <span class="period">/ month</span>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Unlimited QR code creation</span>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>All QR types (Website, Text, Image, etc.)</span>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Custom designs and branding</span>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Scan tracking dashboard</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'create_subscription_order' %}">
+                {% csrf_token %}
+                <input type="hidden" name="plan" value="MONTHLY">
+                <button type="submit" class="btn-plan">
+                    <i class="fa-solid fa-bolt"></i>
+                    Subscribe Now
+                </button>
+            </form>
+        </div>
+
+        <!-- Yearly Plan -->
+        <div class="plan-card yearly">
+            <div class="plan-top">
+                <div class="plan-icon">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <span class="save-badge">
+                    <i class="fa-solid fa-tag"></i>
+                    Save ₹500
+                </span>
+            </div>
+
+            <h2>Yearly Plan</h2>
+            <p class="plan-desc">Best value for professionals and businesses who need uninterrupted access.</p>
+
+            <div class="price">
+                <span class="amount">₹5500</span>
+                <span class="period">/ year</span>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Everything in Monthly Plan</span>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>12 months of uninterrupted access</span>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Priority customer support</span>
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>2 months free compared to monthly</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'create_subscription_order' %}">
+                {% csrf_token %}
+                <input type="hidden" name="plan" value="YEARLY">
+                <button type="submit" class="btn-plan">
+                    <i class="fa-solid fa-crown"></i>
+                    Subscribe Yearly
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- ========== SECURE NOTE ========== -->
+    <div class="secure-note">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+            <strong>Secure & Reliable</strong> — All payments are processed securely. Your subscription activates instantly
+            and the remaining days will be reflected in your account status above.
+        </div>
+    </div>
+
+</div>
+{% endblock %}

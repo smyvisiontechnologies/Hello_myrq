@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ qr.title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    {% for font in landing_font_families %}
+        {% if font.google_import_url %}
+            <link href="{{ font.google_import_url }}" rel="stylesheet">
+        {% endif %}
+    {% endfor %}
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "{{ qr.landing_font_family }}", 'Inter', Arial, sans-serif;
+            background: #f8fafc;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            color: {{ qr.card_text_color }};
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0;
+            }
+        }
+
+        /* ========== LOADER ========== */
+        .scan-loader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #6C63FF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: loaderHide 0.8s ease forwards;
+            animation-delay: 1.2s;
+        }
+
+        .loader-content {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loader-image {
+            width: min({{ qr.landing_loader_image_size }}px, 76vw);
+            height: min({{ qr.landing_loader_image_size }}px, 76vw);
+            border-radius: 30px;
+            object-fit: contain;
+            object-position: center;
+            background: rgba(255, 255, 255, 0.12);
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: loaderPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loaderPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        @keyframes loaderHide {
+            to {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        .loader-fade-up { animation: fadeUp 0.8s ease both; }
+        .loader-zoom-in { animation: zoomIn 0.8s ease both; }
+        .loader-slide-left { animation: slideLeft 0.8s ease both; }
+        .loader-slide-down { animation: slideDown 0.8s ease both; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== MAIN CARD ========== */
+        .qr-card {
+            width: 100%;
+            max-width: 540px;
+            min-height: calc(100vh - 40px);
+
+            {% if qr.background_style == "SOLID" %}
+                background: {{ qr.card_bg_color }};
+            {% else %}
+                background: linear-gradient({{ qr.landing_gradient_direction }}, {{ qr.card_gradient_start }}, {{ qr.card_gradient_end }});
+            {% endif %}
+
+            color: {{ qr.card_text_color }};
+            border-radius: {{ qr.card_radius }}px;
+            padding: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            border: 2px solid {{ qr.card_border_color }};
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (max-width: 600px) {
+            .qr-card {
+                min-height: 100vh;
+                border-radius: 0;
+                border: none;
+                padding: 20px;
+            }
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(12px, {{ qr.landing_heading_font_size }}px, 9vw);
+            letter-spacing: -0.5px;
+            color: {{ qr.heading_color }};
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        h2 {
+            font-size: clamp(12px, {{ qr.landing_heading_font_size|add:"-4" }}px, 9vw);
+            font-weight: 800;
+            color: {{ qr.heading_color }};
+            margin: 0 0 6px;
+            line-height: 1.2;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: clamp(12px, {{ qr.landing_body_font_size }}px, 9vw);
+            margin: 0 0 12px;
+        }
+
+        .text-muted {
+            color: {{ qr.muted_text_color }};
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .text-small {
+            font-size: 13px;
+            font-weight: 600;
+            color: {{ qr.muted_text_color }};
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: block;
+            width: 100%;
+            background: {{ qr.button_color }};
+            color: {{ qr.button_text_color }};
+            padding: 14px 20px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 800;
+            text-decoration: none;
+            margin-top: 10px;
+            font-size: clamp(12px, {{ qr.landing_button_font_size }}px, 9vw);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline {
+            background: transparent !important;
+            border: 2px solid {{ qr.button_color }};
+            color: {{ qr.button_color }} !important;
+        }
+
+        .btn-outline:hover {
+            background: {{ qr.button_color }} !important;
+            color: {{ qr.button_text_color }} !important;
+        }
+
+        /* ========== IMAGES ========== */
+        .image-full {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 82vh;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 20px;
+            margin: 12px 0;
+            background: rgba(248, 250, 252, 0.82);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            display: block;
+        }
+
+        .image-top {
+            width: calc(100% + 56px);
+            margin: -28px -28px 20px;
+            height: clamp(220px, 52vw, 360px);
+            object-fit: contain;
+            object-position: center;
+            background: rgba(248, 250, 252, 0.92);
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .image-top {
+                width: calc(100% + 40px);
+                margin: -20px -20px 16px;
+                height: auto;
+                max-height: 70vh;
+                min-height: 220px;
+                object-fit: contain;
+            }
+        }
+
+        /* ========== PRODUCT SPECIFIC ========== */
+        .product-section {
+            width: 100%;
+            min-height: calc(100vh - 96px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            padding: 8px 0 18px;
+        }
+
+        .product-image-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .product-section .image-top {
+            width: 100%;
+            max-width: 430px;
+            height: auto;
+            max-height: 440px;
+            object-fit: contain;
+            object-position: center;
+            margin: 0 auto;
+            border-radius: 24px;
+            background: rgba(248, 250, 252, 0.92);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
+            display: block;
+        }
+
+        .product-brand {
+            margin: 0 0 2px;
+            color: {{ qr.muted_text_color }};
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .product-section h1 {
+            width: 100%;
+            text-align: center;
+            margin: 4px 0 4px;
+        }
+
+        .product-price {
+            color: {{ qr.price_color }};
+            font-size: 32px;
+            font-weight: 900;
+            margin: 6px 0 10px;
+            text-align: center;
+        }
+
+        .product-description {
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            margin: 0 auto 8px;
+            color: {{ qr.card_text_color }};
+        }
+
+        .product-section .btn {
+            width: min(100%, 300px);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 600px) {
+            .product-section {
+                min-height: calc(100vh - 40px);
+                padding: 12px 0 22px;
+                justify-content: flex-start;
+            }
+
+            .product-section .image-top {
+                max-width: 100%;
+                max-height: 360px;
+                border-radius: 20px;
+            }
+
+            .product-section .btn {
+                width: 100%;
+            }
+        }
+
+        /* ========== MAP IFRAME ========== */
+        iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 18px;
+            margin: 12px 0;
+        }
+
+        /* ========== ID CARD ========== */
+        .id-card-page {
+            width: 100%;
+            min-height: calc(100vh - 40px);
+            display: grid;
+            place-items: center;
+            padding: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .id-card-page {
+                min-height: 100vh;
+                padding: 12px;
+            }
+        }
+
+        .id-card {
+            --id-primary: {{ payload.id_primary_color|default:"#6C63FF" }};
+            --id-secondary: {{ payload.id_secondary_color|default:"#8B83FF" }};
+            --id-bg: {{ payload.id_card_background|default:"#ffffff" }};
+            --id-text: {{ payload.id_text_color|default:"#0f172a" }};
+            --id-muted: {{ payload.id_muted_color|default:"#64748b" }};
+
+            width: 320px;
+            min-height: 480px;
+            border-radius: 28px;
+            overflow: hidden;
+            background: var(--id-bg);
+            color: var(--id-text);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            position: relative;
+        }
+
+        .id-card.horizontal {
+            width: min(560px, 95vw);
+            min-height: 300px;
+            display: grid;
+            grid-template-columns: 160px 1fr;
+        }
+
+        .id-card.compact {
+            width: 280px;
+            min-height: 400px;
+        }
+
+        .id-card.dark {
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .id-card.horizontal {
+                width: 320px;
+                display: block;
+                min-height: 480px;
+            }
+        }
+
+        .id-header {
+            min-height: 120px;
+            padding: 20px 24px;
+            background: linear-gradient(135deg, var(--id-primary), var(--id-secondary));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .id-header.curve {
+            border-bottom-left-radius: 55% 40px;
+            border-bottom-right-radius: 55% 40px;
+        }
+
+        .id-header.corporate {
+            min-height: 100px;
+        }
+
+        .id-header.minimal {
+            min-height: 80px;
+            background: #f8fafc;
+            color: var(--id-text);
+            border-bottom: 4px solid var(--id-primary);
+        }
+
+        .id-logo {
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .id-subtitle {
+            margin-top: 4px;
+            font-weight: 700;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .id-photo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: contain;
+            object-position: center;
+            border: 6px solid white;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+            display: block;
+            margin: -55px auto 8px;
+            position: relative;
+            z-index: 3;
+            background: #e2e8f0;
+        }
+
+        .id-photo-placeholder {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 6px solid white;
+            background: #e2e8f0;
+            color: #94a3b8;
+            display: grid;
+            place-items: center;
+            margin: -55px auto 8px;
+            font-size: 40px;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .id-body {
+            padding: 8px 24px 24px;
+            text-align: center;
+        }
+
+        .id-name {
+            font-size: 26px;
+            font-weight: 900;
+            margin: 4px 0 2px;
+            color: var(--id-text);
+        }
+
+        .id-role {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--id-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 10px;
+        }
+
+        .id-company {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .id-info {
+            display: grid;
+            gap: 8px;
+            text-align: left;
+            margin-top: 12px;
+        }
+
+        .id-info-row {
+            display: grid;
+            grid-template-columns: 20px 1fr;
+            gap: 8px;
+            align-items: start;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .id-info-row i {
+            color: var(--id-primary);
+            margin-top: 2px;
+            width: 18px;
+        }
+
+        .id-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .id-btn {
+            border-radius: 12px;
+            padding: 10px 12px;
+            background: var(--id-primary);
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .id-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .id-back {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.03);
+            text-align: left;
+        }
+
+        .id-terms-title {
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .id-terms {
+            color: var(--id-muted);
+            font-size: 11px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .id-signature {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--id-muted);
+        }
+
+        .id-barcode {
+            margin-top: 10px;
+            font-family: monospace;
+            letter-spacing: 0.12em;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .id-card.horizontal .id-header {
+            min-height: 100%;
+            border-radius: 0;
+        }
+
+        .id-card.horizontal .id-photo,
+        .id-card.horizontal .id-photo-placeholder {
+            margin: 20px auto 8px;
+        }
+
+        .id-card.horizontal .id-body {
+            padding: 20px;
+            text-align: left;
+        }
+
+        .id-card.horizontal .id-actions {
+            max-width: 220px;
+        }
+
+        @media (max-width: 600px) {
+            .id-card.horizontal .id-body {
+                text-align: center;
+            }
+            .id-card.horizontal .id-actions {
+                max-width: none;
+            }
+            .id-card.horizontal .id-photo,
+            .id-card.horizontal .id-photo-placeholder {
+                margin: -55px auto 8px;
+            }
+        }
+
+        /* ========== LANDING PAGE STYLES ========== */
+        .landing-wrap {
+            margin: -28px;
+        }
+
+        @media (max-width: 600px) {
+            .landing-wrap {
+                margin: -20px;
+            }
+        }
+
+        .landing-hero {
+            position: relative;
+            min-height: 380px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 28px;
+        }
+
+        .landing-hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            background: #0f172a;
+        }
+
+        .landing-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.3), rgba(0,0,0,0.1));
+        }
+
+        .landing-hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+
+        .landing-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            object-position: center;
+            background: rgba(255,255,255,0.18);
+            border-radius: 22px;
+            border: 3px solid rgba(255,255,255,0.8);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+            margin-bottom: 14px;
+        }
+
+        .landing-hero-title {
+            color: white;
+            font-size: clamp(12px, {{ qr.landing_overlay_font_size }}px, 9vw);
+            line-height: 1.05;
+            letter-spacing: -1.5px;
+            margin: 0 0 8px;
+            font-weight: 900;
+        }
+
+        .landing-hero-subtitle {
+            color: rgba(255,255,255,0.85);
+            font-weight: 600;
+            font-size: clamp(12px, {{ qr.landing_body_font_size }}px, 9vw);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .landing-section {
+            padding: 24px 28px;
+        }
+
+        @media (max-width: 600px) {
+            .landing-section {
+                padding: 18px 20px;
+            }
+        }
+
+        .landing-badge {
+            display: inline-block;
+            background: rgba(108, 99, 255, 0.1);
+            color: {{ qr.button_color }};
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .landing-headline {
+            font-size: clamp(12px, {{ qr.landing_heading_font_size }}px, 9vw);
+            line-height: 1.1;
+            margin: 0 0 10px;
+            color: {{ qr.heading_color }};
+            letter-spacing: -1px;
+        }
+
+        .landing-description {
+            font-size: clamp(12px, {{ qr.landing_body_font_size }}px, 9vw);
+            line-height: 1.8;
+            color: {{ qr.card_text_color }};
+        }
+
+        .landing-actions {
+            display: grid;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .landing-features {
+            display: grid;
+            gap: 10px;
+            padding: 0 28px 24px;
+        }
+
+        @media (max-width: 600px) {
+            .landing-features {
+                padding: 0 20px 18px;
+            }
+        }
+
+        .landing-feature {
+            padding: 12px 16px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.5);
+            border: 1px solid {{ qr.card_border_color }};
+            font-weight: 700;
+            font-size: clamp(12px, {{ qr.landing_body_font_size }}px, 9vw);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .landing-feature i {
+            color: {{ qr.button_color }};
+        }
+
+        .landing-image-section {
+            padding: 0 28px 24px;
+        }
+
+        @media (max-width: 600px) {
+            .landing-image-section {
+                padding: 0 20px 18px;
+            }
+        }
+
+        .landing-extra-image {
+            width: 100%;
+            border-radius: 22px;
+            object-fit: contain;
+            object-position: center;
+            max-height: 420px;
+            background: rgba(248, 250, 252, 0.78);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .landing-image-caption {
+            color: {{ qr.muted_text_color }};
+            font-weight: 600;
+            line-height: 1.6;
+            margin-top: 10px;
+            font-size: clamp(12px, {{ qr.landing_body_font_size }}px, 9vw);
+        }
+
+
+
+        /* ========== LANDING SECTION CUSTOM STYLES ========== */
+        .landing-custom-text {
+            margin: 0 0 12px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .landing-extra-title {
+            margin: 12px 0 6px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .landing-anim-fade-up, .landing-anim-fadeup { opacity: 0; transform: translateY(30px); }
+        .landing-anim-zoom-in, .landing-anim-zoomin { opacity: 0; transform: scale(.88); }
+        .landing-anim-zoom-out, .landing-anim-zoomout { opacity: 0; transform: scale(1.12); }
+        .landing-anim-slide-left, .landing-anim-slideleft { opacity: 0; transform: translateX(42px); }
+        .landing-anim-slide-right, .landing-anim-slideright { opacity: 0; transform: translateX(-42px); }
+        .landing-anim-slide-down, .landing-anim-slidedown { opacity: 0; transform: translateY(-42px); }
+
+        .landing-anim-fade-up.show, .landing-anim-fadeup.show,
+        .landing-anim-zoom-in.show, .landing-anim-zoomin.show,
+        .landing-anim-zoom-out.show, .landing-anim-zoomout.show,
+        .landing-anim-slide-left.show, .landing-anim-slideleft.show,
+        .landing-anim-slide-right.show, .landing-anim-slideright.show,
+        .landing-anim-slide-down.show, .landing-anim-slidedown.show {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+            transition: opacity .72s ease, transform .72s ease;
+        }
+
+        /* ========== SCROLL ANIMATIONS ========== */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animate.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-animate.show.zoom-in {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .scroll-animate.show.slide-left {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-animate.show.slide-right {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-animate.zoom-in {
+            transform: scale(0.9);
+        }
+
+        .scroll-animate.slide-left {
+            transform: translateX(40px);
+        }
+
+        .scroll-animate.slide-right {
+            transform: translateX(-40px);
+        }
+
+        /* ========== RESPONSIVE USER UPLOADED IMAGE SAFETY ========== */
+        img {
+            max-width: 100%;
+        }
+
+        .user-uploaded-image,
+        .image-full,
+        .image-top,
+        .landing-extra-image,
+        .landing-hero-bg,
+        .loader-image,
+        .id-photo,
+        .landing-logo {
+            max-width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .image-full {
+                max-height: none;
+                height: auto;
+            }
+
+            .landing-extra-image {
+                max-height: none;
+                height: auto;
+            }
+
+            .landing-hero {
+                min-height: 320px;
+            }
+        }
+
+    
+
+        /* ========== PUBLIC LANDING RESPONSIVE FIX ========== */
+        .landing-hero {
+            min-height: clamp(240px, 52vw, 380px) !important;
+            padding: clamp(16px, 5vw, 28px) !important;
+        }
+
+        .landing-hero.hero-no-image {
+            min-height: clamp(200px, 44vw, 310px) !important;
+            background: linear-gradient(135deg, #020617, #111827, #1e1b4b) !important;
+        }
+
+        .landing-hero-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        .landing-hero-bg {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain !important;
+            object-position: center !important;
+            background: #0f172a !important;
+        }
+
+        .landing-custom-text,
+        .landing-hero-title,
+        .landing-hero-subtitle,
+        .landing-headline,
+        .landing-description,
+        .landing-subheadline,
+        .landing-feature,
+        .landing-image-title,
+        .landing-image-caption {
+            max-width: 100% !important;
+            min-width: 0 !important;
+            overflow-wrap: break-word !important;
+            word-break: normal !important;
+            hyphens: auto !important;
+            line-height: 1.22 !important;
+        }
+
+        .landing-extra-image {
+            width: 100% !important;
+            height: auto !important;
+            max-height: min(460px, 75vh) !important;
+            object-fit: contain !important;
+            object-position: center !important;
+        }
+
+        @media (max-width: 600px) {
+            .qr-card {
+                padding: 18px !important;
+            }
+
+            .landing-hero {
+                min-height: 280px !important;
+                padding: 18px !important;
+            }
+
+            .landing-logo {
+                width: 64px !important;
+                height: 64px !important;
+                border-radius: 18px !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ========== LOADER ========== -->
+{% if qr.qr_type == "LANDING" %}
+    <div class="scan-loader">
+        <div class="loader-content 
+            {% if payload.landing_loader_animation == 'ZOOM_IN' %}loader-zoom-in
+            {% elif payload.landing_loader_animation == 'SLIDE_LEFT' %}loader-slide-left
+            {% elif payload.landing_loader_animation == 'SLIDE_DOWN' %}loader-slide-down
+            {% else %}loader-fade-up{% endif %}
+        ">
+            {% if qr.landing_logo %}
+                <img src="{{ qr.landing_logo.url }}" class="loader-image" alt="Loading">
+            {% elif qr.landing_hero_image %}
+                <img src="{{ qr.landing_hero_image.url }}" class="loader-image" alt="Loading">
+            {% else %}
+                <div class="loader-image" style="background: linear-gradient(135deg, #6C63FF, #3F3D9E); display: grid; place-items: center; font-size: 48px; color: white;">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+
+<!-- ========== ID CARD ========== -->
+{% if qr.qr_type == "IDCARD" %}
+    <div class="id-card-page">
+        <div class="id-card
+            {% if payload.id_card_size == 'HORIZONTAL' %}horizontal{% endif %}
+            {% if payload.id_card_size == 'COMPACT' %}compact{% endif %}
+            {% if payload.id_card_template == 'CURVE' %}curve{% endif %}
+            {% if payload.id_card_template == 'CORPORATE' %}corporate{% endif %}
+            {% if payload.id_card_template == 'DARK' %}dark{% endif %}
+            {% if payload.id_card_template == 'MINIMAL' %}minimal{% endif %}
+        ">
+            <div class="id-header 
+                {% if payload.id_card_template == 'CURVE' %}curve{% endif %}
+                {% if payload.id_card_template == 'CORPORATE' %}corporate{% endif %}
+                {% if payload.id_card_template == 'MINIMAL' %}minimal{% endif %}
+            ">
+                <div class="id-logo">{{ payload.id_header_title|default:payload.id_company|default:"LOGO" }}</div>
+                <div class="id-subtitle">{{ payload.id_header_subtitle|default:"Identity Card" }}</div>
+            </div>
+
+            {% if qr.id_photo %}
+                <img src="{{ qr.id_photo.url }}" class="id-photo" alt="Profile">
+            {% else %}
+                <div class="id-photo-placeholder">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            {% endif %}
+
+            <div class="id-body">
+                <div class="id-name">{{ payload.id_name|default:"Full Name" }}</div>
+                <div class="id-role">{{ payload.id_role|default:"Role / Designation" }}</div>
+                <div class="id-company">{{ payload.id_company|default:"Company Name" }}</div>
+
+                <div class="id-info">
+                    <div class="id-info-row">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>{{ payload.id_phone|default:"Phone number" }}</span>
+                    </div>
+                    <div class="id-info-row">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>{{ payload.id_email|default:"Email address" }}</span>
+                    </div>
+                    <div class="id-info-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>{{ payload.id_address|default:"Address" }}</span>
+                    </div>
+                </div>
+
+                <div class="id-actions">
+                    <a href="tel:{{ payload.id_phone|default:'#' }}" class="id-btn">
+                        <i class="fa-solid fa-phone"></i> Call
+                    </a>
+                    <a href="mailto:{{ payload.id_email|default:'#' }}" class="id-btn">
+                        <i class="fa-solid fa-envelope"></i> Email
+                    </a>
+                </div>
+
+                {% if payload.id_show_back == "YES" %}
+                    <div class="id-back">
+                        <div class="id-terms-title">Terms & Conditions</div>
+                        <div class="id-terms">
+                            {{ payload.id_terms|default:"This card is property of the organization." }}
+                        </div>
+                        <div class="id-signature">
+                            {{ payload.id_signature_label|default:"Authorized Signature" }}
+                        </div>
+                        {% if payload.id_barcode_text %}
+                            <div class="id-barcode">{{ payload.id_barcode_text }}</div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+<!-- ========== OTHER QR TYPES ========== -->
+{% else %}
+    <div class="qr-card">
+        <!-- WEBSITE -->
+        {% if qr.qr_type == "WEBSITE" %}
+            <h1>{{ qr.title }}</h1>
+            <p class="text-muted"><i class="fa-regular fa-globe"></i> Website QR Code</p>
+            <a href="{{ payload.website_url }}" class="btn" target="_blank">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Website
+            </a>
+        {% endif %}
+
+        <!-- TEXT -->
+        {% if qr.qr_type == "TEXT" %}
+            <h1>{{ qr.title }}</h1>
+            <div style="background: rgba(0,0,0,0.04); border-radius: 16px; padding: 16px; margin: 8px 0;">
+                <p style="margin: 0;">{{ payload.text_content|linebreaksbr }}</p>
+            </div>
+        {% endif %}
+
+        <!-- IMAGE -->
+        {% if qr.qr_type == "IMAGE" %}
+            <h1>{{ qr.title }}</h1>
+            {% if qr.uploaded_image %}
+                <img src="{{ qr.uploaded_image.url }}" class="image-full" alt="{{ qr.title }}">
+            {% endif %}
+        {% endif %}
+
+        <!-- LINKS -->
+        {% if qr.qr_type == "LINKS" %}
+            <h1>{{ qr.title }}</h1>
+            <p class="text-muted">Choose a link below</p>
+            {% for link in payload.links %}
+                <a href="{{ link.url }}" target="_blank" class="btn">{{ link.title }}</a>
+            {% endfor %}
+        {% endif %}
+
+        <!-- PRODUCT -->
+        {% if qr.qr_type == "PRODUCT" %}
+            <div class="product-section">
+                {% if qr.product_image %}
+                    <div class="product-image-wrap">
+                        <img src="{{ qr.product_image.url }}" class="image-top" alt="{{ payload.product_name }}">
+                    </div>
+                {% endif %}
+
+                {% if payload.product_brand %}
+                    <p class="product-brand">{{ payload.product_brand }}</p>
+                {% endif %}
+
+                <h1>{{ payload.product_name }}</h1>
+
+                {% if payload.product_price %}
+                    <div class="product-price">{{ payload.product_price }}</div>
+                {% endif %}
+
+                {% if payload.product_description %}
+                    <p class="product-description">{{ payload.product_description|linebreaksbr }}</p>
+                {% endif %}
+
+                {% if payload.product_button_link %}
+                    <a href="{{ payload.product_button_link }}" target="_blank" class="btn">
+                        {{ payload.product_button_text|default:"Buy Now" }}
+                    </a>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <!-- EVENT -->
+        {% if qr.qr_type == "EVENT" %}
+            <h1>{{ payload.event_title }}</h1>
+            <p>{{ payload.event_description|linebreaksbr }}</p>
+            {% if payload.event_latitude and payload.event_longitude %}
+                <iframe src="https://maps.google.com/maps?q={{ payload.event_latitude }},{{ payload.event_longitude }}&z=15&output=embed"></iframe>
+            {% endif %}
+            {% if payload.google_map_link %}
+                <a href="{{ payload.google_map_link }}" target="_blank" class="btn">
+                    <i class="fa-solid fa-location-dot"></i> Open Google Map
+                </a>
+            {% endif %}
+        {% endif %}
+
+        <!-- LANDING PAGE -->
+        {% if qr.qr_type == "LANDING" %}
+            <div class="landing-wrap">
+                <!-- Hero Section -->
+                <section class="landing-hero scroll-animate">
+                    {% if qr.landing_hero_image %}
+                        <img src="{{ qr.landing_hero_image.url }}" class="landing-hero-bg" alt="Hero">
+                    {% endif %}
+                    <div class="landing-hero-overlay"></div>
+                    <div class="landing-hero-content">
+                        {% if qr.landing_logo and payload.landing_show_hero_image != "NO" %}
+                            <img src="{{ qr.landing_logo.url }}" class="landing-logo" alt="Logo">
+                        {% endif %}
+                        {% if payload.landing_overlay_text and payload.landing_show_overlay_text != "NO" %}
+                            <h1 class="landing-hero-title landing-custom-text scroll-animate landing-anim-{{ payload.landing_overlay_text_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_overlay_text_style_color|default:'#ffffff' }}; font-size: clamp(12px, {{ payload.landing_overlay_text_style_font_size|default:'42' }}px, 9vw); font-family: '{{ payload.landing_overlay_text_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_overlay_text_style_align|default:'left' }};">{{ payload.landing_overlay_text }}</h1>
+                        {% endif %}
+                        {% if payload.landing_overlay_subtext and payload.landing_show_overlay_subtext != "NO" %}
+                            <p class="landing-hero-subtitle landing-custom-text scroll-animate landing-anim-{{ payload.landing_overlay_subtext_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_overlay_subtext_style_color|default:'#e2e8f0' }}; font-size: clamp(12px, {{ payload.landing_overlay_subtext_style_font_size|default:'16' }}px, 9vw); font-family: '{{ payload.landing_overlay_subtext_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_overlay_subtext_style_align|default:'left' }};">{{ payload.landing_overlay_subtext }}</p>
+                        {% endif %}
+                    </div>
+                </section>
+
+                <!-- Content Section -->
+                <section class="landing-section scroll-animate">
+                    
+                    {% if payload.landing_headline %}
+                        <h1 class="landing-custom-text scroll-animate landing-anim-{{ payload.landing_headline_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_headline_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_headline_style_font_size|default:'38' }}px, 9vw); font-family: '{{ payload.landing_headline_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_headline_style_align|default:'left' }};">{{ payload.landing_headline }}</h1>
+                    {% endif %}
+
+                    {% if payload.landing_subheadline %}
+                        <p class="landing-custom-text scroll-animate landing-anim-{{ payload.landing_subheadline_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_subheadline_style_color|default:'#64748b' }}; font-size: clamp(12px, {{ payload.landing_subheadline_style_font_size|default:'16' }}px, 9vw); font-family: '{{ payload.landing_subheadline_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_subheadline_style_align|default:'left' }};">
+                            {{ payload.landing_subheadline }}
+                        </p>
+                    {% endif %}
+
+                    {% if payload.landing_description %}
+                        <p class="landing-custom-text scroll-animate landing-anim-{{ payload.landing_description_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_description_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_description_style_font_size|default:'16' }}px, 9vw); font-family: '{{ payload.landing_description_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_description_style_align|default:'left' }};">{{ payload.landing_description|linebreaksbr }}</p>
+                    {% endif %}
+
+                    <div class="landing-actions">
+                        {% if payload.landing_cta_link %}
+                            <a href="{{ payload.landing_cta_link }}" target="_blank" class="btn">
+                                {{ payload.landing_cta_text|default:"Get Started" }}
+                            </a>
+                        {% endif %}
+                        {% if payload.landing_second_button_link %}
+                            <a href="{{ payload.landing_second_button_link }}" target="_blank" class="btn btn-outline">
+                                {{ payload.landing_second_button_text|default:"Learn More" }}
+                            </a>
+                        {% endif %}
+                    </div>
+                </section>
+
+                <!-- Features -->
+                {% if payload.landing_feature_1 or payload.landing_feature_2 or payload.landing_feature_3 %}
+                    <div class="landing-features">
+                        {% if payload.landing_feature_1 %}
+                            <div class="landing-feature scroll-animate landing-anim-{{ payload.landing_feature_1_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_feature_1_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_feature_1_style_font_size|default:'16' }}px, 9vw); font-family: '{{ payload.landing_feature_1_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_feature_1_style_align|default:'left' }}; justify-content: {{ payload.landing_feature_1_style_align|default:'left' }};">
+                                <i class="fa-solid fa-circle-check"></i> {{ payload.landing_feature_1 }}
+                            </div>
+                        {% endif %}
+                        {% if payload.landing_feature_2 %}
+                            <div class="landing-feature scroll-animate landing-anim-{{ payload.landing_feature_2_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_feature_2_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_feature_2_style_font_size|default:'16' }}px, 9vw); font-family: '{{ payload.landing_feature_2_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_feature_2_style_align|default:'left' }}; justify-content: {{ payload.landing_feature_2_style_align|default:'left' }};">
+                                <i class="fa-solid fa-circle-check"></i> {{ payload.landing_feature_2 }}
+                            </div>
+                        {% endif %}
+                        {% if payload.landing_feature_3 %}
+                            <div class="landing-feature scroll-animate landing-anim-{{ payload.landing_feature_3_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_feature_3_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_feature_3_style_font_size|default:'16' }}px, 9vw); font-family: '{{ payload.landing_feature_3_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_feature_3_style_align|default:'left' }}; justify-content: {{ payload.landing_feature_3_style_align|default:'left' }};">
+                                <i class="fa-solid fa-circle-check"></i> {{ payload.landing_feature_3 }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <!-- Paragraph 1 -->
+                {% if payload.landing_paragraph_1 %}
+                    <section class="landing-section scroll-animate">
+                        <p class="landing-custom-text scroll-animate landing-anim-{{ payload.landing_paragraph_1_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_paragraph_1_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_paragraph_1_style_font_size|default:'16' }}px, 9vw); font-family: '{{ payload.landing_paragraph_1_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_paragraph_1_style_align|default:'left' }};">{{ payload.landing_paragraph_1|linebreaksbr }}</p>
+                    </section>
+                {% endif %}
+
+                <!-- Extra Image 1 -->
+                {% if qr.landing_extra_image_1 %}
+                    <section class="landing-image-section scroll-animate">
+                        <img src="{{ qr.landing_extra_image_1.url }}" class="landing-extra-image" alt="Image">
+                        {% if payload.landing_extra_title_1 %}
+                            <h2 class="landing-extra-title scroll-animate landing-anim-{{ payload.landing_extra_title_1_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_extra_title_1_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_extra_title_1_style_font_size|default:'22' }}px, 9vw); font-family: '{{ payload.landing_extra_title_1_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_extra_title_1_style_align|default:'center' }};">{{ payload.landing_extra_title_1 }}</h2>
+                        {% endif %}
+                        {% if payload.landing_extra_caption_1 %}
+                            <p class="landing-image-caption scroll-animate landing-anim-{{ payload.landing_extra_caption_1_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_extra_caption_1_style_color|default:'#64748b' }}; font-size: clamp(12px, {{ payload.landing_extra_caption_1_style_font_size|default:'15' }}px, 9vw); font-family: '{{ payload.landing_extra_caption_1_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_extra_caption_1_style_align|default:'center' }};">{{ payload.landing_extra_caption_1 }}</p>
+                        {% endif %}
+                    </section>
+                {% endif %}
+
+                <!-- Paragraph 2 -->
+                {% if payload.landing_paragraph_2 %}
+                    <section class="landing-section scroll-animate">
+                        <p class="landing-custom-text scroll-animate landing-anim-{{ payload.landing_paragraph_2_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_paragraph_2_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_paragraph_2_style_font_size|default:'16' }}px, 9vw); font-family: '{{ payload.landing_paragraph_2_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_paragraph_2_style_align|default:'left' }};">{{ payload.landing_paragraph_2|linebreaksbr }}</p>
+                    </section>
+                {% endif %}
+
+                <!-- Extra Image 2 -->
+                {% if qr.landing_extra_image_2 %}
+                    <section class="landing-image-section scroll-animate">
+                        <img src="{{ qr.landing_extra_image_2.url }}" class="landing-extra-image" alt="Image">
+                        {% if payload.landing_extra_title_2 %}
+                            <h2 class="landing-extra-title scroll-animate landing-anim-{{ payload.landing_extra_title_2_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_extra_title_2_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_extra_title_2_style_font_size|default:'22' }}px, 9vw); font-family: '{{ payload.landing_extra_title_2_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_extra_title_2_style_align|default:'center' }};">{{ payload.landing_extra_title_2 }}</h2>
+                        {% endif %}
+                        {% if payload.landing_extra_caption_2 %}
+                            <p class="landing-image-caption scroll-animate landing-anim-{{ payload.landing_extra_caption_2_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_extra_caption_2_style_color|default:'#64748b' }}; font-size: clamp(12px, {{ payload.landing_extra_caption_2_style_font_size|default:'15' }}px, 9vw); font-family: '{{ payload.landing_extra_caption_2_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_extra_caption_2_style_align|default:'center' }};">{{ payload.landing_extra_caption_2 }}</p>
+                        {% endif %}
+                    </section>
+                {% endif %}
+
+                <!-- Paragraph 3 -->
+                {% if payload.landing_paragraph_3 %}
+                    <section class="landing-section scroll-animate">
+                        <p class="landing-custom-text scroll-animate landing-anim-{{ payload.landing_paragraph_3_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_paragraph_3_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_paragraph_3_style_font_size|default:'16' }}px, 9vw); font-family: '{{ payload.landing_paragraph_3_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_paragraph_3_style_align|default:'left' }};">{{ payload.landing_paragraph_3|linebreaksbr }}</p>
+                    </section>
+                {% endif %}
+
+                <!-- Extra Image 3 -->
+                {% if qr.landing_extra_image_3 %}
+                    <section class="landing-image-section scroll-animate">
+                        <img src="{{ qr.landing_extra_image_3.url }}" class="landing-extra-image" alt="Image">
+                        {% if payload.landing_extra_title_3 %}
+                            <h2 class="landing-extra-title scroll-animate landing-anim-{{ payload.landing_extra_title_3_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_extra_title_3_style_color|default:'#111827' }}; font-size: clamp(12px, {{ payload.landing_extra_title_3_style_font_size|default:'22' }}px, 9vw); font-family: '{{ payload.landing_extra_title_3_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_extra_title_3_style_align|default:'center' }};">{{ payload.landing_extra_title_3 }}</h2>
+                        {% endif %}
+                        {% if payload.landing_extra_caption_3 %}
+                            <p class="landing-image-caption scroll-animate landing-anim-{{ payload.landing_extra_caption_3_style_animation|default:'FADE_UP'|lower|cut:'_' }}" style="color: {{ payload.landing_extra_caption_3_style_color|default:'#64748b' }}; font-size: clamp(12px, {{ payload.landing_extra_caption_3_style_font_size|default:'15' }}px, 9vw); font-family: '{{ payload.landing_extra_caption_3_style_font_family|default:'Inter' }}', Arial, sans-serif; text-align: {{ payload.landing_extra_caption_3_style_align|default:'center' }};">{{ payload.landing_extra_caption_3 }}</p>
+                        {% endif %}
+                    </section>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+{% endif %}
+
+<!-- ========== SCROLL ANIMATIONS ========== -->
+<script>
+    (function() {
+        'use strict';
+
+        const animationType = "{{ payload.landing_scroll_animation|default:'FADE_UP' }}";
+        const animatedItems = document.querySelectorAll('.scroll-animate');
+
+        if (animatedItems.length) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            animatedItems.forEach(item => {
+                observer.observe(item);
+            });
+        }
+
+        console.log('✅ QR Landing Page loaded successfully');
+    })();
+</script>
+
+</body>
+</html>

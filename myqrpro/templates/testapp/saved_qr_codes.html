@@ -1,0 +1,1172 @@
+{% extends "testapp/base.html" %}
+
+{% block content %}
+<style>
+    .saved-wrap {
+        max-width: 1340px;
+        margin: 0 auto;
+    }
+
+    .saved-hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 38px;
+        padding: 40px;
+        margin-bottom: 24px;
+        color: white;
+        background:
+            radial-gradient(circle at 12% 10%, rgba(59,130,246,.42), transparent 28%),
+            radial-gradient(circle at 88% 15%, rgba(168,85,247,.34), transparent 30%),
+            radial-gradient(circle at 78% 90%, rgba(34,197,94,.20), transparent 28%),
+            linear-gradient(135deg, #020617, #0f172a 48%, #1e1b4b);
+        box-shadow: 0 34px 90px rgba(15,23,42,.28);
+        border: 1px solid rgba(255,255,255,.12);
+        animation: heroFadeUp .8s ease both;
+    }
+
+    .saved-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+        background-size: 36px 36px;
+        opacity: .55;
+    }
+
+    .saved-hero::after {
+        content: "";
+        position: absolute;
+        right: -120px;
+        bottom: -135px;
+        width: 330px;
+        height: 330px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.08);
+    }
+
+    .saved-head {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    .saved-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 15px;
+        border-radius: 999px;
+        background: rgba(255,255,255,.13);
+        border: 1px solid rgba(255,255,255,.18);
+        color: #bfdbfe;
+        font-size: 13px;
+        font-weight: 950;
+        backdrop-filter: blur(14px);
+        margin-bottom: 16px;
+    }
+
+    .saved-head h1 {
+        margin: 0;
+        font-size: clamp(34px, 4.5vw, 54px);
+        line-height: .98;
+        letter-spacing: -2px;
+        font-weight: 950;
+    }
+
+    .saved-head p {
+        max-width: 720px;
+        margin: 14px 0 0;
+        color: #dbeafe;
+        font-weight: 750;
+        line-height: 1.75;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border-radius: 18px;
+        color: white;
+        font-weight: 950;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        box-shadow: 0 18px 36px rgba(37,99,235,.28);
+        transition: .24s ease;
+        white-space: nowrap;
+    }
+
+    .hero-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 24px 46px rgba(37,99,235,.36);
+    }
+
+    .hero-btn.soft {
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.20);
+        backdrop-filter: blur(14px);
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .summary-card {
+        position: relative;
+        overflow: hidden;
+        background: rgba(255,255,255,.92);
+        border: 1px solid #e2e8f0;
+        border-radius: 28px;
+        padding: 20px;
+        box-shadow: 0 20px 48px rgba(15,23,42,.08);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: all .35s ease;
+    }
+
+    .summary-card:nth-child(odd) {
+        animation: slideFromLeft .85s ease both;
+    }
+
+    .summary-card:nth-child(even) {
+        animation: slideFromRight .85s ease both;
+    }
+
+    .summary-card:nth-child(1) { animation-delay: .05s; }
+    .summary-card:nth-child(2) { animation-delay: .12s; }
+    .summary-card:nth-child(3) { animation-delay: .19s; }
+    .summary-card:nth-child(4) { animation-delay: .26s; }
+
+    .summary-card::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 4px;
+        background: linear-gradient(90deg, #2563eb, #7c3aed, #22c55e);
+        opacity: .75;
+    }
+
+    .summary-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 30px 60px rgba(37,99,235,.15);
+    }
+
+    .summary-icon {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        border-radius: 21px;
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+    }
+
+    .summary-icon.blue { background: #dbeafe; color: #1d4ed8; }
+    .summary-icon.green { background: #dcfce7; color: #15803d; }
+    .summary-icon.purple { background: #ede9fe; color: #6d28d9; }
+    .summary-icon.orange { background: #ffedd5; color: #c2410c; }
+
+    .summary-card span {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 950;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+    }
+
+    .summary-card h2 {
+        margin: 5px 0 0;
+        color: #0f172a;
+        font-size: 29px;
+        font-weight: 950;
+    }
+
+    .toolbar {
+        background: rgba(255,255,255,.94);
+        border: 1px solid #e2e8f0;
+        border-radius: 28px;
+        padding: 15px;
+        box-shadow: 0 20px 48px rgba(15,23,42,.08);
+        margin-bottom: 22px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        align-items: center;
+        backdrop-filter: blur(18px);
+    }
+
+    .search-box {
+        position: relative;
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 17px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+    }
+
+    .search-box input {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 18px;
+        padding: 15px 16px 15px 46px;
+        outline: none;
+        color: #0f172a;
+        background: #f8fafc;
+        font-weight: 850;
+        transition: .2s ease;
+    }
+
+    .search-box input:focus {
+        background: white;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px #dbeafe;
+    }
+
+    .filter-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 15px;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 950;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: .2s ease;
+    }
+
+    .filter-btn:hover {
+        transform: translateY(-2px);
+        background: #e0f2fe;
+        color: #1d4ed8;
+    }
+
+    .filter-btn.active {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        box-shadow: 0 14px 28px rgba(37,99,235,.23);
+    }
+
+    .qr-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 22px;
+    }
+
+    .qr-card {
+        position: relative;
+        overflow: hidden;
+        background: rgba(255,255,255,.95);
+        border: 1px solid #e2e8f0;
+        border-radius: 34px;
+        padding: 19px;
+        box-shadow: 0 20px 48px rgba(15,23,42,.08);
+        transition: all .35s ease;
+        backdrop-filter: blur(16px);
+    }
+
+    .qr-card:nth-child(odd) {
+        animation: qrSlideFromLeft .9s ease both;
+    }
+
+    .qr-card:nth-child(even) {
+        animation: qrSlideFromRight .9s ease both;
+    }
+
+    .qr-card:nth-child(1) { animation-delay: .08s; }
+    .qr-card:nth-child(2) { animation-delay: .16s; }
+    .qr-card:nth-child(3) { animation-delay: .24s; }
+    .qr-card:nth-child(4) { animation-delay: .32s; }
+    .qr-card:nth-child(5) { animation-delay: .40s; }
+    .qr-card:nth-child(6) { animation-delay: .48s; }
+    .qr-card:nth-child(7) { animation-delay: .56s; }
+    .qr-card:nth-child(8) { animation-delay: .64s; }
+
+    .qr-card:hover {
+        transform: translateY(-8px) scale(1.01);
+        box-shadow: 0 32px 74px rgba(15,23,42,.15);
+    }
+
+    .qr-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 140px;
+        background:
+            radial-gradient(circle at top right, rgba(37,99,235,.16), transparent 42%),
+            linear-gradient(135deg, #eff6ff, #f5f3ff);
+        z-index: 0;
+    }
+
+    .qr-card::after {
+        content: "";
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        right: -58px;
+        top: -58px;
+        border-radius: 50%;
+        background: rgba(124,58,237,.10);
+        z-index: 1;
+    }
+
+    .qr-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+
+    .type-badge,
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 950;
+        white-space: nowrap;
+    }
+
+    .type-badge {
+        background: rgba(255,255,255,.92);
+        color: #1d4ed8;
+        border: 1px solid #dbeafe;
+        box-shadow: 0 10px 22px rgba(37,99,235,.10);
+    }
+
+    .status-badge.active {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+    }
+
+    .status-badge.inactive {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+    }
+
+    .qr-image-outer {
+        position: relative;
+        z-index: 2;
+        margin: 6px auto 17px;
+        padding: 15px;
+        border-radius: 32px;
+        background: linear-gradient(135deg, #ffffff, #f8fafc);
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 20px 44px rgba(15,23,42,.11);
+        min-height: 270px;
+        display: grid;
+        place-items: center;
+    }
+
+    .qr-image-wrap {
+        width: 100%;
+        max-width: 252px;
+        min-height: 232px;
+        display: grid;
+        place-items: center;
+    }
+
+    .qr-image-wrap img {
+        width: 100%;
+        max-height: 255px;
+        object-fit: contain;
+        display: block;
+        border-radius: 20px;
+    }
+
+    .qr-image-placeholder {
+        width: 225px;
+        height: 225px;
+        border-radius: 26px;
+        background: #f8fafc;
+        display: grid;
+        place-items: center;
+        color: #94a3b8;
+        font-size: 42px;
+        border: 1px dashed #cbd5e1;
+    }
+
+    .design-chip-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: -4px 0 17px;
+    }
+
+    .design-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        border-radius: 999px;
+        background: #f8fafc;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+        font-size: 11px;
+        font-weight: 950;
+    }
+
+    .design-chip i {
+        color: #2563eb;
+    }
+
+    .qr-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .qr-card h2 {
+        margin: 0;
+        color: #0f172a;
+        font-size: 22px;
+        font-weight: 950;
+        line-height: 1.25;
+        word-break: break-word;
+    }
+
+    .qr-sub {
+        margin: 8px 0 0;
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 750;
+    }
+
+    .scan-row {
+        margin-top: 15px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .scan-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 13px;
+    }
+
+    .scan-box span {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 950;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        margin-bottom: 5px;
+    }
+
+    .scan-box strong {
+        color: #0f172a;
+        font-size: 23px;
+        font-weight: 950;
+    }
+
+    .actions {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 17px;
+    }
+
+    .actions a,
+    .actions button {
+        text-align: center;
+        border: none;
+        border-radius: 17px;
+        padding: 12px 10px;
+        font-weight: 950;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        transition: .2s ease;
+    }
+
+    .actions a:hover,
+    .actions button:hover {
+        transform: translateY(-2px);
+    }
+
+    .view { background: #eff6ff; color: #1d4ed8; }
+    .edit { background: #ecfdf5; color: #047857; }
+    .download { background: #fef3c7; color: #92400e; }
+    .copy { background: #f5f3ff; color: #6d28d9; }
+    .delete { background: #fee2e2; color: #991b1b; width: 100%; }
+
+    .delete-form {
+        margin: 0;
+    }
+
+    .empty {
+        padding: 64px 28px;
+        text-align: center;
+        border-radius: 36px;
+        background:
+            radial-gradient(circle at top, rgba(37,99,235,.14), transparent 35%),
+            white;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 20px 48px rgba(15,23,42,.08);
+    }
+
+    .empty-icon {
+        width: 92px;
+        height: 92px;
+        margin: 0 auto 20px;
+        border-radius: 32px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        display: grid;
+        place-items: center;
+        font-size: 39px;
+        box-shadow: 0 22px 42px rgba(37,99,235,.26);
+    }
+
+    .empty h2 {
+        margin: 0 0 8px;
+        color: #0f172a;
+        font-size: 30px;
+        font-weight: 950;
+    }
+
+    .empty p {
+        color: #64748b;
+        font-weight: 750;
+        line-height: 1.65;
+        margin-bottom: 22px;
+    }
+
+    .toast-copy {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 9999;
+        background: #020617;
+        color: white;
+        padding: 14px 17px;
+        border-radius: 17px;
+        font-weight: 950;
+        box-shadow: 0 22px 44px rgba(15,23,42,.34);
+        display: none;
+    }
+
+    .toast-copy.show {
+        display: block;
+        animation: toastIn .25s ease both;
+    }
+
+    @keyframes toastIn {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideFromLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-70px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideFromRight {
+        from {
+            opacity: 0;
+            transform: translateX(70px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes qrSlideFromLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-90px) scale(.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+    }
+
+    @keyframes qrSlideFromRight {
+        from {
+            opacity: 0;
+            transform: translateX(90px) scale(.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+    }
+
+    @keyframes heroFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(26px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .no-results {
+        display: none;
+        padding: 36px;
+        text-align: center;
+        border-radius: 30px;
+        background: white;
+        border: 1px dashed #cbd5e1;
+        color: #64748b;
+        font-weight: 950;
+    }
+
+    .no-results.show {
+        display: block;
+    }
+
+    @media(max-width: 1050px) {
+        .summary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .toolbar {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 720px) {
+        .saved-hero {
+            padding: 26px;
+            border-radius: 28px;
+        }
+
+        .saved-head {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .saved-head h1 {
+            font-size: 34px;
+            letter-spacing: -1.3px;
+        }
+
+        .saved-head p {
+            font-size: 14px;
+        }
+
+        .hero-actions {
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .hero-btn {
+            width: 100%;
+        }
+
+        .summary-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .summary-card {
+            padding: 13px;
+            border-radius: 22px;
+            gap: 9px;
+            min-height: 92px;
+            align-items: center;
+        }
+
+        .summary-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 14px;
+            font-size: 18px;
+        }
+
+        .summary-card span {
+            font-size: 9px;
+            letter-spacing: .04em;
+            line-height: 1.25;
+        }
+
+        .summary-card h2 {
+            font-size: 19px;
+            margin-top: 3px;
+        }
+
+        .toolbar {
+            padding: 12px;
+            border-radius: 22px;
+        }
+
+        .filter-tabs {
+            overflow-x: auto;
+            padding-bottom: 4px;
+            flex-wrap: nowrap;
+        }
+
+        .filter-btn {
+            padding: 10px 13px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .qr-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .actions {
+            grid-template-columns: 1fr;
+        }
+
+        .scan-row {
+            grid-template-columns: 1fr;
+        }
+
+        .qr-image-wrap {
+            max-width: 230px;
+        }
+    }
+
+    @media(max-width: 390px) {
+        .summary-card {
+            padding: 11px;
+            gap: 7px;
+        }
+
+        .summary-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            font-size: 16px;
+        }
+
+        .summary-card span {
+            font-size: 8px;
+        }
+
+        .summary-card h2 {
+            font-size: 17px;
+        }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+        }
+    }
+</style>
+
+<div class="saved-wrap">
+
+    <section class="saved-hero">
+        <div class="saved-head">
+            <div>
+                <div class="saved-kicker">
+                    <i class="fa-solid fa-folder-open"></i>
+                    Your QR Collection
+                </div>
+
+                <h1>My Saved QR Codes</h1>
+
+                <p>
+                    View your final designed QR codes with selected frame, shape and logo.
+                    Download, copy, edit and manage everything from one premium dashboard.
+                </p>
+            </div>
+
+            <div class="hero-actions">
+                <a href="{% url 'create_qr' %}" class="hero-btn">
+                    <i class="fa-solid fa-square-plus"></i>
+                    Create New QR
+                </a>
+
+                <a href="{% url 'dashboard' %}" class="hero-btn soft">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <div class="summary-icon blue">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
+            <div>
+                <span>Total Saved QRs</span>
+                <h2>{{ qr_codes|length }}</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon green">
+                <i class="fa-solid fa-eye"></i>
+            </div>
+            <div>
+                <span>Scan Tracking</span>
+                <h2>Live</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon purple">
+                <i class="fa-solid fa-palette"></i>
+            </div>
+            <div>
+                <span>QR Design</span>
+                <h2>Custom</h2>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon orange">
+                <i class="fa-solid fa-rotate"></i>
+            </div>
+            <div>
+                <span>Dynamic Update</span>
+                <h2>Yes</h2>
+            </div>
+        </div>
+    </div>
+
+    {% if qr_codes %}
+        <div class="toolbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="qrSearchInput" placeholder="Search by title, type, frame, shape or logo...">
+            </div>
+
+            <div class="filter-tabs">
+                <button type="button" class="filter-btn active" data-filter="ALL">
+                    <i class="fa-solid fa-layer-group"></i>
+                    All
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="WEBSITE">
+                    <i class="fa-solid fa-globe"></i>
+                    Website
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="PRODUCT">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    Product
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="LANDING">
+                    <i class="fa-solid fa-window-maximize"></i>
+                    Landing
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="LINKS">
+                    <i class="fa-solid fa-link"></i>
+                    Links
+                </button>
+            </div>
+        </div>
+
+        <div class="qr-grid" id="qrGrid">
+            {% for qr in qr_codes %}
+                <div
+                    class="qr-card"
+                    data-title="{{ qr.title|lower }}"
+                    data-type="{{ qr.qr_type }}"
+                    data-type-label="{{ qr.get_qr_type_display|lower }}"
+                    data-frame="{{ qr.qr_frame_style|lower }}"
+                    data-shape="{{ qr.qr_shape_style|lower }}"
+                    data-logo="{{ qr.qr_logo_type|lower }}"
+                >
+                    <div class="qr-top">
+                        <span class="type-badge">
+                            {% if qr.qr_type == "WEBSITE" %}
+                                <i class="fa-solid fa-globe"></i>
+                            {% elif qr.qr_type == "TEXT" %}
+                                <i class="fa-solid fa-align-left"></i>
+                            {% elif qr.qr_type == "IMAGE" %}
+                                <i class="fa-solid fa-image"></i>
+                            {% elif qr.qr_type == "LINKS" %}
+                                <i class="fa-solid fa-link"></i>
+                            {% elif qr.qr_type == "PRODUCT" %}
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            {% elif qr.qr_type == "EVENT" %}
+                                <i class="fa-solid fa-calendar-days"></i>
+                            {% elif qr.qr_type == "IDCARD" %}
+                                <i class="fa-solid fa-id-card"></i>
+                            {% elif qr.qr_type == "LANDING" %}
+                                <i class="fa-solid fa-window-maximize"></i>
+                            {% else %}
+                                <i class="fa-solid fa-qrcode"></i>
+                            {% endif %}
+                            {{ qr.get_qr_type_display }}
+                        </span>
+
+                        {% if qr.is_active %}
+                            <span class="status-badge active">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Active
+                            </span>
+                        {% else %}
+                            <span class="status-badge inactive">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                Inactive
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="qr-image-outer">
+                        <div class="qr-image-wrap">
+                            {% if qr.qr_image %}
+                                <img src="{{ qr.qr_image.url }}?v={{ qr.updated_at|date:'U' }}" alt="{{ qr.title }}">
+                            {% else %}
+                                <div class="qr-image-placeholder">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="design-chip-row">
+                        <span class="design-chip">
+                            <i class="fa-solid fa-border-all"></i>
+                            {{ qr.get_qr_frame_style_display }}
+                        </span>
+
+                        <span class="design-chip">
+                            <i class="fa-solid fa-shapes"></i>
+                            {{ qr.get_qr_shape_style_display }}
+                        </span>
+
+                        <span class="design-chip">
+                            <i class="fa-solid fa-icons"></i>
+                            {{ qr.get_qr_logo_type_display }}
+                        </span>
+                    </div>
+
+                    <div class="qr-content">
+                        <h2>{{ qr.title }}</h2>
+
+                        <p class="qr-sub">
+                            <i class="fa-solid fa-pen-nib"></i>
+                            Text: {{ qr.qr_frame_text|default:"Scan me!" }}
+                        </p>
+
+                        <div class="scan-row">
+                            <div class="scan-box">
+                                <span>Scans</span>
+                                <strong>{{ qr.scans }}</strong>
+                            </div>
+
+                            <div class="scan-box">
+                                <span>Type</span>
+                                <strong style="font-size:15px;">{{ qr.get_qr_type_display }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <a href="{% url 'public_qr_landing' qr.slug %}" target="_blank" class="view qr-public-link">
+                            <i class="fa-solid fa-eye"></i>
+                            View
+                        </a>
+
+                        <a href="{% url 'edit_qr' qr.id %}" class="edit">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Edit Design
+                        </a>
+
+                        {% if qr.qr_image %}
+                            <a href="{{ qr.qr_image.url }}" download class="download">
+                                <i class="fa-solid fa-download"></i>
+                                Download QR
+                            </a>
+                        {% endif %}
+
+                        <button type="button" class="copy" onclick="copyQRLink(this)">
+                            <i class="fa-solid fa-copy"></i>
+                            Copy Link
+                        </button>
+
+                        <form class="delete-form" method="POST" action="{% url 'delete_qr' qr.id %}" onsubmit="return confirm('Delete this QR code?');">
+                            {% csrf_token %}
+                            <button type="submit" class="delete">
+                                <i class="fa-solid fa-trash"></i>
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="no-results" id="noResultsBox">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            No QR codes found for this search/filter.
+        </div>
+    {% else %}
+        <div class="empty">
+            <div class="empty-icon">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
+
+            <h2>No QR codes saved yet.</h2>
+
+            <p>Create your first dynamic QR with frame, shape, logo and scan tracking.</p>
+
+            <a href="{% url 'create_qr' %}" class="btn-primary">
+                <i class="fa-solid fa-square-plus"></i>
+                Create QR Code
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+
+<div class="toast-copy" id="copyToast">
+    <i class="fa-solid fa-circle-check"></i>
+    QR link copied
+</div>
+
+<script>
+    const searchInput = document.getElementById("qrSearchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const qrCards = document.querySelectorAll(".qr-card");
+    const noResultsBox = document.getElementById("noResultsBox");
+
+    let activeFilter = "ALL";
+
+    function filterQRCards() {
+        const searchValue = searchInput ? searchInput.value.toLowerCase().trim() : "";
+        let visibleCount = 0;
+
+        qrCards.forEach(card => {
+            const title = card.dataset.title || "";
+            const type = card.dataset.type || "";
+            const typeLabel = card.dataset.typeLabel || "";
+            const frame = card.dataset.frame || "";
+            const shape = card.dataset.shape || "";
+            const logo = card.dataset.logo || "";
+
+            const searchText = `${title} ${type.toLowerCase()} ${typeLabel} ${frame} ${shape} ${logo}`;
+
+            const matchesSearch = searchText.includes(searchValue);
+            const matchesFilter = activeFilter === "ALL" || type === activeFilter;
+
+            const shouldShow = matchesSearch && matchesFilter;
+
+            card.style.display = shouldShow ? "" : "none";
+
+            if (shouldShow) {
+                visibleCount += 1;
+            }
+        });
+
+        if (noResultsBox) {
+            noResultsBox.classList.toggle("show", visibleCount === 0);
+        }
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener("input", filterQRCards);
+    }
+
+    filterButtons.forEach(button => {
+        button.addEventListener("click", function () {
+            filterButtons.forEach(btn => btn.classList.remove("active"));
+            this.classList.add("active");
+            activeFilter = this.dataset.filter;
+            filterQRCards();
+        });
+    });
+
+    function copyQRLink(button) {
+        const card = button.closest(".qr-card");
+        const publicLink = card ? card.querySelector(".qr-public-link") : null;
+
+        if (!publicLink) return;
+
+        const url = publicLink.href;
+
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(url).then(showCopyToast);
+        } else {
+            const tempInput = document.createElement("input");
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showCopyToast();
+        }
+    }
+
+    function showCopyToast() {
+        const toast = document.getElementById("copyToast");
+
+        if (!toast) return;
+
+        toast.classList.add("show");
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 1800);
+    }
+
+    filterQRCards();
+</script>
+{% endblock %}

@@ -1,0 +1,1097 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- BASIC SEO -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block seo_title %}Hello My QR Codes | Best QR Code Generator for Website, Business & Digital QR Codes in India{% endblock %}</title>
+    <meta name="description" content="{% block seo_description %}Create professional QR codes for websites, business cards, products, menus, WhatsApp, images, PDFs and digital links with Hello My QR Codes. Fast, mobile-friendly QR code generator serving all around India.{% endblock %}">
+    <meta name="keywords" content="QR code generator India, QR codes for website, create QR code, business QR code, dynamic QR code, website QR code, WhatsApp QR code, menu QR code, product QR code, digital QR code India, QR code maker, Hello My QR Codes, hellomyqrcodes.com">
+    <meta name="author" content="Hello My QR Codes">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="geo.region" content="IN">
+    <meta name="geo.placename" content="India">
+    <meta name="distribution" content="global">
+    <meta name="rating" content="general">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- CANONICAL -->
+    <link rel="canonical" href="{% block canonical_url %}https://hellomyqrcodes.com{{ request.path }}{% endblock %}">
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/logo.png' %}">
+
+    <!-- OPEN GRAPH SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hello My QR Codes">
+    <meta property="og:title" content="{% block og_title %}Hello My QR Codes | QR Code Generator for Website & Business in India{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Generate professional QR codes for websites, businesses, products, menus, WhatsApp, PDFs and digital links. Serving users and businesses across India.{% endblock %}">
+    <meta property="og:url" content="https://hellomyqrcodes.com{{ request.path }}">
+    <meta property="og:image" content="https://hellomyqrcodes.com{% static 'images/logo.png' %}">
+    <meta property="og:image:alt" content="Hello My QR Codes - QR Code Generator India">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- TWITTER CARD SEO -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}Hello My QR Codes | Best QR Code Generator in India{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Create QR codes for websites, business cards, products, menus, WhatsApp, PDFs and digital links with Hello My QR Codes.{% endblock %}">
+    <meta name="twitter:image" content="https://hellomyqrcodes.com{% static 'images/logo.png' %}">
+
+    <!-- PERFORMANCE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- STRUCTURED DATA / GOOGLE RICH RESULT SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Hello My QR Codes",
+        "alternateName": "Hello My QR Codes QR Generator",
+        "url": "https://hellomyqrcodes.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "description": "Create professional QR codes for websites, businesses, products, menus, WhatsApp, PDFs, images and digital links across India.",
+        "areaServed": {
+            "@type": "Country",
+            "name": "India"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Hello My QR Codes",
+            "url": "https://hellomyqrcodes.com/",
+            "logo": "https://hellomyqrcodes.com{% static 'images/logo.png' %}"
+        }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Hello My QR Codes",
+        "url": "https://hellomyqrcodes.com/",
+        "logo": "https://hellomyqrcodes.com{% static 'images/logo.png' %}",
+        "description": "QR code generator platform for websites, businesses and digital QR codes in India.",
+        "areaServed": "India"
+    }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 32%),
+                radial-gradient(circle at bottom right, rgba(124,58,237,.08), transparent 34%),
+                #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        /* LOADER */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background:
+                radial-gradient(circle at 30% 20%, rgba(59,130,246,.24), transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(168,85,247,.20), transparent 32%),
+                linear-gradient(135deg, #020617, #0f172a, #111827);
+            display: grid;
+            place-items: center;
+            animation: loaderOut .6s ease forwards;
+            animation-delay: .75s;
+        }
+
+        .loader-card {
+            width: min(430px, 86vw);
+            padding: 28px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.16);
+            backdrop-filter: blur(24px);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 30px 90px rgba(0,0,0,.35);
+            animation: logoIn .65s ease forwards;
+        }
+
+        .loader-logo-img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 22px 40px rgba(0,0,0,.32));
+        }
+
+        @keyframes logoIn {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(.94);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes loaderOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(255,255,255,.78);
+            backdrop-filter: blur(24px) saturate(180%);
+            border-bottom: 1px solid rgba(226,232,240,.75);
+            transition: .3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255,255,255,.96);
+            box-shadow: 0 18px 50px rgba(15,23,42,.10);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: auto;
+            height: 82px;
+            padding: 0 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .brand-logo-img {
+            height: 66px;
+            max-width: 370px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            min-height: 42px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: .25s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+            background: #f8fafc;
+            border-color: #e2e8f0;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(15,23,42,.08);
+        }
+
+        .btn-primary {
+            color: white !important;
+            background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+            box-shadow: 0 14px 30px rgba(37,99,235,.25);
+        }
+
+        .btn-primary:hover {
+            color: white !important;
+            box-shadow: 0 18px 38px rgba(37,99,235,.35) !important;
+        }
+
+        .plan-link {
+            color: #1d4ed8 !important;
+            background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+            border-color: #dbeafe !important;
+        }
+
+        .admin-link {
+            color: #fde68a !important;
+            background: linear-gradient(135deg, #020617, #1e293b) !important;
+            border-color: rgba(250,204,21,.28) !important;
+        }
+
+        .logout-link {
+            color: #b91c1c !important;
+            background: #fef2f2;
+        }
+
+        .plan-days-badge {
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .plan-days-badge.active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .plan-days-badge.expired {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .plan-days-badge.admin {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* MENU BUTTON */
+        .menu-toggle {
+            display: none;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #020617, #1e293b);
+            color: white;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 16px 34px rgba(15,23,42,.22);
+        }
+
+        .hamburger-line {
+            position: absolute;
+            left: 50%;
+            width: 22px;
+            height: 2.5px;
+            border-radius: 999px;
+            background: white;
+            transform: translateX(-50%);
+            transition: .3s ease;
+        }
+
+        .hamburger-line:nth-child(1) {
+            top: 16px;
+        }
+
+        .hamburger-line:nth-child(2) {
+            top: 23px;
+            width: 16px;
+        }
+
+        .hamburger-line:nth-child(3) {
+            top: 30px;
+            width: 19px;
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(1) {
+            top: 23px;
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active .hamburger-line:nth-child(3) {
+            top: 23px;
+            width: 22px;
+            transform: translateX(-50%) rotate(-45deg);
+        }
+
+        /* DRAWER */
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2,6,23,.62);
+            backdrop-filter: blur(14px);
+            z-index: 950;
+            opacity: 0;
+            pointer-events: none;
+            transition: .35s ease;
+        }
+
+        .mobile-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(420px, 90vw);
+            height: 100vh;
+            z-index: 1000;
+            background: #ffffff;
+            transform: translateX(105%);
+            transition: .4s cubic-bezier(.4,0,.2,1);
+            box-shadow: -35px 0 90px rgba(15,23,42,.30);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .mobile-drawer.show {
+            transform: translateX(0);
+        }
+
+        .drawer-head {
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+        }
+
+        .drawer-logo-img {
+            height: 52px;
+            max-width: 220px;
+            object-fit: contain;
+        }
+
+        .drawer-close {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 14px;
+            background: #f1f5f9;
+            color: #334155;
+            cursor: pointer;
+            font-size: 19px;
+            transition: .25s ease;
+        }
+
+        .drawer-close:hover {
+            background: #fee2e2;
+            color: #991b1b;
+            transform: rotate(90deg);
+        }
+
+        .drawer-content {
+            padding: 22px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .drawer-user-card {
+            padding: 22px;
+            border-radius: 26px;
+            color: white;
+            background:
+                radial-gradient(circle at top right, rgba(37,99,235,.35), transparent 32%),
+                linear-gradient(135deg, #020617, #172554, #1e1b4b);
+            box-shadow: 0 24px 55px rgba(15,23,42,.25);
+            margin-bottom: 24px;
+        }
+
+        .user-greeting {
+            color: #bfdbfe;
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 6px;
+        }
+
+        .user-name {
+            display: block;
+            font-size: 22px;
+            font-weight: 950;
+        }
+
+        .user-email {
+            display: block;
+            margin-top: 4px;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .user-badge {
+            margin-top: 14px;
+            display: inline-flex;
+            gap: 7px;
+            align-items: center;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.16);
+            font-size: 11px;
+            font-weight: 900;
+            color: #fde68a;
+        }
+
+        .drawer-section {
+            margin-bottom: 24px;
+        }
+
+        .drawer-section-title {
+            margin-bottom: 10px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .drawer-menu {
+            display: grid;
+            gap: 8px;
+        }
+
+        .drawer-link {
+            min-height: 58px;
+            padding: 12px 14px;
+            border-radius: 20px;
+            background: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid #eef2f7;
+            transition: .25s ease;
+        }
+
+        .drawer-link:hover {
+            background: white;
+            border-color: #bfdbfe;
+            transform: translateX(6px);
+            box-shadow: 0 15px 32px rgba(37,99,235,.10);
+        }
+
+        .drawer-link-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            color: #2563eb;
+            background: white;
+            border: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+
+        .drawer-link-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .link-label {
+            display: block;
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .link-sub {
+            display: block;
+            margin-top: 2px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .primary-drawer {
+            background: linear-gradient(135deg, #2563eb, #7c3aed) !important;
+            border-color: transparent !important;
+            color: white !important;
+            box-shadow: 0 18px 36px rgba(37,99,235,.25);
+        }
+
+        .primary-drawer .drawer-link-icon {
+            background: rgba(255,255,255,.16);
+            border-color: rgba(255,255,255,.20);
+            color: white;
+        }
+
+        .primary-drawer .link-label {
+            color: white;
+        }
+
+        .primary-drawer .link-sub {
+            color: rgba(255,255,255,.78);
+        }
+
+        .danger-drawer {
+            background: #fef2f2;
+            border-color: #fee2e2;
+        }
+
+        .danger-drawer .drawer-link-icon {
+            color: #b91c1c;
+        }
+
+        .admin-drawer {
+            background: linear-gradient(135deg, #fef3c7, #fff7ed);
+            border-color: #fde68a;
+        }
+
+        .drawer-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+            margin: 14px 0;
+        }
+
+        .drawer-footer {
+            padding: 15px;
+            text-align: center;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 800;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-brand {
+            color: #0f172a;
+            font-weight: 950;
+        }
+
+        /* MAIN */
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 28px 26px;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: #ecfdf5;
+            color: #065f46;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid #bbf7d0;
+            box-shadow: 0 12px 28px rgba(15,23,42,.06);
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #fecaca;
+        }
+
+        .message.warning {
+            background: #fffbeb;
+            color: #92400e;
+            border-color: #fde68a;
+        }
+
+        .message.info {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-color: #bfdbfe;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 18px;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .footer-inner {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .footer-logo-img {
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .footer i {
+            color: #2563eb;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+
+        @media(max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .nav-inner {
+                height: 72px;
+                padding: 0 16px;
+            }
+
+            .brand-logo-img {
+                height: 54px;
+                max-width: 260px;
+            }
+
+            .container {
+                padding: 18px 15px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .nav-inner {
+                height: 66px;
+                padding: 0 12px;
+            }
+
+            .brand-logo-img {
+                height: 46px;
+                max-width: 215px;
+            }
+
+            .menu-toggle {
+                width: 42px;
+                height: 42px;
+                border-radius: 13px;
+            }
+
+            .drawer-content {
+                padding: 18px;
+            }
+
+            .drawer-logo-img {
+                height: 44px;
+                max-width: 175px;
+            }
+
+            .container {
+                padding: 14px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="loader">
+    <div class="loader-card">
+        <img src="{% static 'images/logo.png' %}" alt="Hello My QR Codes - QR Code Generator India" class="loader-logo-img">
+    </div>
+</div>
+
+<nav class="navbar" id="mainNavbar">
+    <div class="nav-inner">
+        <a href="{% url 'home' %}" class="brand">
+            <img src="{% static 'images/logo.png' %}" alt="Hello My QR Codes - QR Code Generator India" class="brand-logo-img">
+        </a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+
+                <a href="{% url 'subscription_plans' %}" class="plan-link">
+                    <i class="fa-solid fa-crown"></i> My Plan
+                    {% if subscription_nav_text %}
+                        <span class="plan-days-badge {{ subscription_nav_status }}">{{ subscription_nav_text }}</span>
+                    {% elif subscription_setting and subscription_setting.free_trial_days %}
+                        <span class="plan-days-badge admin">{{ subscription_setting.free_trial_days }} days trial</span>
+                    {% endif %}
+                </a>
+
+                {% if user.is_staff or user.is_superuser %}
+                    <a href="{% url 'admin_analytics_dashboard' %}" class="admin-link">
+                        <i class="fa-solid fa-user-shield"></i> Admin
+                    </a>
+
+                    <a href="{% url 'admin_login_analytics' %}" class="admin-link">
+                        <i class="fa-solid fa-user-clock"></i> User Analytics
+                    </a>
+
+                    <a href="{% url 'admin_subscription_management' %}" class="admin-link">
+                        <i class="fa-solid fa-user-gear"></i> User Plans
+                    </a>
+                {% endif %}
+
+                <a href="{% url 'create_qr' %}">
+                    <i class="fa-solid fa-square-plus"></i> Create QR
+                </a>
+
+                <a href="{% url 'saved_qr_codes' %}">
+                    <i class="fa-solid fa-qrcode"></i> Saved QR Codes
+                </a>
+
+                <a href="{% url 'logout_view' %}" class="logout-link">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login
+                </a>
+
+                <a href="{% url 'signup' %}" class="btn-primary">
+                    <i class="fa-solid fa-user-plus"></i> Signup
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-head">
+        <a href="{% url 'home' %}" class="drawer-brand">
+            <img src="{% static 'images/logo.png' %}" alt="Hello My QR Codes - QR Code Generator India" class="drawer-logo-img">
+        </a>
+
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="drawer-content">
+        {% if user.is_authenticated %}
+            <div class="drawer-user-card">
+                <div class="user-greeting">
+                    <i class="fa-solid fa-circle-check"></i> Welcome back
+                </div>
+
+                <span class="user-name">
+                    {% if user.get_full_name %}
+                        {{ user.get_full_name }}
+                    {% else %}
+                        {{ user.username }}
+                    {% endif %}
+                </span>
+
+                <span class="user-email">{{ user.email }}</span>
+
+                <span class="user-badge">
+                    <i class="fa-solid fa-crown"></i>
+                    {% if subscription_nav_text %}
+                        {{ subscription_nav_text }}
+                    {% elif subscription_setting and subscription_setting.free_trial_days %}
+                        {{ subscription_setting.free_trial_days }} days trial
+                    {% else %}
+                        Free Plan
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="drawer-section">
+                <div class="drawer-section-title">Navigation</div>
+
+                <div class="drawer-menu">
+                    <a href="{% url 'dashboard' %}" class="drawer-link">
+                        <span class="drawer-link-icon"><i class="fa-solid fa-chart-pie"></i></span>
+                        <span class="drawer-link-text">
+                            <span class="link-label">Dashboard</span>
+                            <span class="link-sub">Overview and analytics</span>
+                        </span>
+                    </a>
+
+                    <a href="{% url 'create_qr' %}" class="drawer-link primary-drawer">
+                        <span class="drawer-link-icon"><i class="fa-solid fa-square-plus"></i></span>
+                        <span class="drawer-link-text">
+                            <span class="link-label">Create QR Code</span>
+                            <span class="link-sub">Generate new QR instantly</span>
+                        </span>
+                    </a>
+
+                    <a href="{% url 'saved_qr_codes' %}" class="drawer-link">
+                        <span class="drawer-link-icon"><i class="fa-solid fa-qrcode"></i></span>
+                        <span class="drawer-link-text">
+                            <span class="link-label">Saved QR Codes</span>
+                            <span class="link-sub">View and manage your QRs</span>
+                        </span>
+                    </a>
+
+                    <a href="{% url 'subscription_plans' %}" class="drawer-link">
+                        <span class="drawer-link-icon"><i class="fa-solid fa-crown"></i></span>
+                        <span class="drawer-link-text">
+                            <span class="link-label">My Plan</span>
+                            <span class="link-sub">
+                                {% if subscription_nav_text %}
+                                    {{ subscription_nav_text }}
+                                {% elif subscription_setting and subscription_setting.free_trial_days %}
+                                    {{ subscription_setting.free_trial_days }} days trial
+                                {% else %}
+                                    Subscription details
+                                {% endif %}
+                            </span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            {% if user.is_staff or user.is_superuser %}
+                <div class="drawer-divider"></div>
+
+                <div class="drawer-section">
+                    <div class="drawer-section-title">Administration</div>
+
+                    <div class="drawer-menu">
+                        <a href="{% url 'admin_analytics_dashboard' %}" class="drawer-link admin-drawer">
+                            <span class="drawer-link-icon"><i class="fa-solid fa-chart-simple"></i></span>
+                            <span class="drawer-link-text">
+                                <span class="link-label">Admin Dashboard</span>
+                                <span class="link-sub">Platform analytics</span>
+                            </span>
+                        </a>
+
+                        <a href="{% url 'admin_login_analytics' %}" class="drawer-link admin-drawer">
+                            <span class="drawer-link-icon"><i class="fa-solid fa-user-clock"></i></span>
+                            <span class="drawer-link-text">
+                                <span class="link-label">User Analytics</span>
+                                <span class="link-sub">Login and usage tracking</span>
+                            </span>
+                        </a>
+
+                        <a href="{% url 'admin_subscription_management' %}" class="drawer-link admin-drawer">
+                            <span class="drawer-link-icon"><i class="fa-solid fa-user-gear"></i></span>
+                            <span class="drawer-link-text">
+                                <span class="link-label">User Plans</span>
+                                <span class="link-sub">Manage subscriptions</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="drawer-divider"></div>
+
+            <div class="drawer-section">
+                <div class="drawer-section-title">Account</div>
+
+                <div class="drawer-menu">
+                    <a href="{% url 'logout_view' %}" class="drawer-link danger-drawer">
+                        <span class="drawer-link-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+                        <span class="drawer-link-text">
+                            <span class="link-label">Logout</span>
+                            <span class="link-sub">Sign out from your account</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+        {% else %}
+            <div class="drawer-section">
+                <div class="drawer-section-title">Get Started</div>
+
+                <div class="drawer-menu">
+                    <a href="{% url 'login' %}" class="drawer-link">
+                        <span class="drawer-link-icon"><i class="fa-solid fa-right-to-bracket"></i></span>
+                        <span class="drawer-link-text">
+                            <span class="link-label">Login</span>
+                            <span class="link-sub">Access your dashboard</span>
+                        </span>
+                    </a>
+
+                    <a href="{% url 'signup' %}" class="drawer-link primary-drawer">
+                        <span class="drawer-link-icon"><i class="fa-solid fa-user-plus"></i></span>
+                        <span class="drawer-link-text">
+                            <span class="link-label">Create Account</span>
+                            <span class="link-sub">Join SMYVISION QR Codes</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="drawer-footer">
+        <span class="footer-brand">Hello My QR Codes</span> • QR Code Generator India • © {% now "Y" %}
+    </div>
+</aside>
+
+<div class="container">
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {% if message.tags == "success" %}
+                        <i class="fa-solid fa-circle-check"></i>
+                    {% elif message.tags == "error" %}
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    {% elif message.tags == "warning" %}
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    {% else %}
+                        <i class="fa-solid fa-circle-info"></i>
+                    {% endif %}
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<div class="footer">
+    <div class="footer-inner">
+        <i class="fa-solid fa-code"></i>
+        <img src="{% static 'images/logo.png' %}" alt="Hello My QR Codes logo" class="footer-logo-img">
+    </div>
+</div>
+
+<script>
+(function () {
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    const mobileOverlay = document.getElementById("mobileOverlay");
+    const drawerClose = document.getElementById("drawerClose");
+    const navbar = document.getElementById("mainNavbar");
+
+    let isOpen = false;
+
+    function openMenu() {
+        isOpen = true;
+        mobileDrawer.classList.add("show");
+        mobileOverlay.classList.add("show");
+        menuToggle.classList.add("active");
+        document.body.classList.add("menu-open");
+        menuToggle.setAttribute("aria-expanded", "true");
+        mobileDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeMenu() {
+        isOpen = false;
+        mobileDrawer.classList.remove("show");
+        mobileOverlay.classList.remove("show");
+        menuToggle.classList.remove("active");
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        mobileDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    if (menuToggle) {
+        menuToggle.addEventListener("click", function () {
+            isOpen ? closeMenu() : openMenu();
+        });
+    }
+
+    if (drawerClose) {
+        drawerClose.addEventListener("click", closeMenu);
+    }
+
+    if (mobileOverlay) {
+        mobileOverlay.addEventListener("click", closeMenu);
+    }
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen) {
+            closeMenu();
+        }
+    });
+
+    if (mobileDrawer) {
+        mobileDrawer.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                setTimeout(closeMenu, 120);
+            });
+        });
+    }
+
+    window.addEventListener("scroll", function () {
+        if (!navbar) return;
+
+        if (window.scrollY > 45) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 1024 && isOpen) {
+            closeMenu();
+        }
+    });
+})();
+</script>
+
+</body>
+</html>

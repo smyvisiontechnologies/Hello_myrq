@@ -1,0 +1,573 @@
+{% extends "testapp/base.html" %}
+{% load static socialaccount %}
+{% block title %}Login | HelloMyQRCodes - QR Code Generator & Scan Analytics India{% endblock %}
+{% block meta_description %}Login to HelloMyQRCodes dashboard to create custom QR codes, manage product QR codes, website QR codes, digital landing pages, ID cards and scan analytics across India.{% endblock %}
+{% block meta_keywords %}QR code login, QR code generator India, custom QR codes, website QR code, product QR code, digital QR code dashboard, scan analytics India, HelloMyQRCodes{% endblock %}
+{% block canonical_url %}https://hellomyqrcodes.com/login/{% endblock %}
+{% block og_title %}Login to HelloMyQRCodes QR Code Dashboard{% endblock %}
+{% block og_description %}Access your QR dashboard to create, manage and track custom QR codes for websites, products, landing pages and digital business use in India.{% endblock %}
+{% block og_url %}https://hellomyqrcodes.com/login/{% endblock %}
+{% block twitter_title %}Login to HelloMyQRCodes QR Dashboard{% endblock %}
+{% block twitter_description %}Create, manage and track QR codes with HelloMyQRCodes India.{% endblock %}
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Login - HelloMyQRCodes",
+  "url": "https://hellomyqrcodes.com/login/",
+  "description": "Login to HelloMyQRCodes dashboard to create custom QR codes, manage website QR codes, product QR codes and scan analytics across India.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "HelloMyQRCodes",
+    "url": "https://hellomyqrcodes.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "HelloMyQRCodes",
+    "url": "https://hellomyqrcodes.com/",
+    "logo": "https://hellomyqrcodes.com/static/images/logo.png",
+    "areaServed": "India"
+  }
+}
+</script>
+{% endblock %}
+
+
+{% block content %}
+<style>
+.auth-page {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 16px;
+    background:
+        radial-gradient(circle at top left, rgba(37,99,235,.18), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(124,58,237,.18), transparent 35%),
+        linear-gradient(135deg, #f8fafc, #eef2ff);
+    overflow: hidden;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    border-radius: 34px;
+    overflow: hidden;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 35px 90px rgba(15,23,42,.20);
+    border: 1px solid rgba(255,255,255,.65);
+}
+
+.auth-left {
+    position: relative;
+    padding: 42px;
+    color: white;
+    background:
+        linear-gradient(135deg, rgba(2,6,23,.96), rgba(30,27,75,.95)),
+        url("{% static 'images/logo.png' %}");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.auth-left::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 34px 34px;
+}
+
+.auth-left-content {
+    position: relative;
+    z-index: 2;
+}
+
+.logo-box {
+    width: 220px;
+    padding: 12px 18px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 20px 45px rgba(0,0,0,.25);
+}
+
+.logo-box img {
+    width: 100%;
+    display: block;
+}
+
+.badge {
+    margin-top: 38px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.18);
+    font-weight: 900;
+    color: #bfdbfe;
+}
+
+.auth-left h1 {
+    margin: 22px 0 0;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: .95;
+    letter-spacing: -2px;
+    font-weight: 950;
+}
+
+.auth-left h1 span {
+    background: linear-gradient(90deg, #60a5fa, #c084fc, #4ade80);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.auth-left p {
+    margin-top: 20px;
+    max-width: 560px;
+    color: #dbeafe;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.feature-grid {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.feature {
+    padding: 18px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(16px);
+}
+
+.feature i {
+    font-size: 22px;
+    color: #93c5fd;
+    margin-bottom: 12px;
+}
+
+.feature strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.auth-right {
+    padding: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(255,255,255,.95);
+}
+
+.login-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 18px;
+    border-radius: 28px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 18px 40px rgba(37,99,235,.28);
+}
+
+.login-head {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.login-head h2 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 950;
+    color: #0f172a;
+    letter-spacing: -1px;
+}
+
+.login-head p {
+    margin-top: 10px;
+    color: #64748b;
+    font-weight: 750;
+}
+
+.google-login-btn {
+    width: 100%;
+    min-height: 56px;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-weight: 950;
+    text-decoration: none;
+    box-shadow: 0 12px 28px rgba(15,23,42,.07);
+    transition: .25s ease;
+}
+
+.google-login-btn:hover {
+    transform: translateY(-2px);
+    border-color: #2563eb;
+    box-shadow: 0 18px 38px rgba(37,99,235,.16);
+}
+
+.google-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: #f8fafc;
+    color: #ea4335;
+}
+
+.divider {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.divider span {
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.divider small {
+    color: #64748b;
+    font-weight: 900;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    color: #334155;
+    font-weight: 950;
+}
+
+.field label i {
+    color: #2563eb;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+}
+
+.auth-right input {
+    width: 100%;
+    height: 56px;
+    border: 1px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 0 18px 0 48px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 800;
+    outline: none;
+    transition: .2s ease;
+}
+
+.auth-right input:focus {
+    background: white;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px #dbeafe;
+}
+
+.password-wrap input {
+    padding-right: 58px;
+}
+
+.password-eye {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 15px;
+    background: #e0f2fe;
+    color: #2563eb;
+    cursor: pointer;
+}
+
+.login-btn {
+    width: 100%;
+    height: 58px;
+    border: none;
+    border-radius: 18px;
+    margin-top: 6px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    font-size: 16px;
+    font-weight: 950;
+    cursor: pointer;
+    box-shadow: 0 18px 34px rgba(37,99,235,.26);
+    transition: .25s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+}
+
+.secure-line {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    color: #1d4ed8;
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 1.5;
+    display: flex;
+    gap: 10px;
+}
+
+.auth-bottom {
+    text-align: center;
+    margin-top: 20px;
+    color: #64748b;
+    font-weight: 800;
+}
+
+.auth-bottom a {
+    color: #2563eb;
+    font-weight: 950;
+    text-decoration: none;
+}
+
+.message.error {
+    margin-bottom: 16px;
+    padding: 13px;
+    border-radius: 16px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 850;
+}
+
+ul.errorlist {
+    color: #991b1b;
+    font-weight: 850;
+    margin-top: 8px;
+}
+
+@media(max-width: 950px) {
+    .auth-card {
+        grid-template-columns: 1fr;
+        max-width: 620px;
+    }
+
+    .auth-left {
+        display: none;
+    }
+}
+
+@media(max-width: 520px) {
+    .auth-page {
+        padding: 18px 12px;
+    }
+
+    .auth-card {
+        border-radius: 26px;
+    }
+
+    .auth-right {
+        padding: 26px 20px;
+    }
+
+    .login-head h2 {
+        font-size: 30px;
+    }
+}
+</style>
+
+<div class="auth-page">
+    <div class="auth-card">
+
+        <section class="auth-left">
+            <div class="auth-left-content">
+                <div class="logo-box">
+                    <img src="{% static 'images/logo.png' %}" alt="SMYVISION QR Codes">
+                </div>
+
+                <div class="badge">
+                    <i class="fa-solid fa-sparkles"></i>
+                    Smart QR Dashboard
+                </div>
+
+                <h1>
+                    Create & manage <span>QR codes</span> beautifully.
+                </h1>
+
+                <p>
+                    Create website QR codes, product QR codes, digital landing pages, ID cards and track scans
+                    from one powerful QR dashboard serving businesses across India.
+                </p>
+
+                <div class="feature-grid">
+                    <div class="feature">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <strong>Custom QR codes</strong>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <strong>Mobile friendly pages</strong>
+                    </div>
+
+                    <div class="feature">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <strong>Scan analytics</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-right">
+            <div class="login-head">
+                <div class="login-icon">
+                    <i class="fa-solid fa-fingerprint"></i>
+                </div>
+
+                <h2>Welcome Back</h2>
+                <p>Login to create, manage and track your QR codes.</p>
+            </div>
+
+            <a href="{% provider_login_url 'google' %}" class="google-login-btn">
+                <span class="google-icon">
+                    <i class="fa-brands fa-google"></i>
+                </span>
+                Continue with Google
+            </a>
+
+            <div class="divider">
+                <span></span>
+                <small>or login with email</small>
+                <span></span>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="message error">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="field">
+                    <label>
+                        <i class="fa-solid fa-envelope"></i>
+                        Email Address
+                    </label>
+
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        {{ form.username }}
+                    </div>
+
+                    {{ form.username.errors }}
+                </div>
+
+                <div class="field">
+                    <label>
+                        <i class="fa-solid fa-lock"></i>
+                        Password
+                    </label>
+
+                    <div class="input-wrap password-wrap">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        {{ form.password }}
+
+                        <button type="button" class="password-eye" id="togglePassword">
+                            <i class="fa-solid fa-eye" id="passwordEyeIcon"></i>
+                        </button>
+                    </div>
+
+                    {{ form.password.errors }}
+                </div>
+
+                <button class="login-btn" type="submit">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Login to Dashboard
+                </button>
+            </form>
+
+            <div class="secure-line">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Your QR dashboard and scan data are protected securely.</span>
+            </div>
+
+            <p class="auth-bottom">
+                New user?
+                <a href="{% url 'signup' %}">Create free QR account</a>
+            </p>
+        </section>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const emailInput = document.getElementById("id_username");
+    const passwordInput = document.getElementById("id_password");
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordEyeIcon = document.getElementById("passwordEyeIcon");
+
+    if (emailInput) {
+        emailInput.setAttribute("type", "email");
+        emailInput.setAttribute("placeholder", "Enter your email address");
+        emailInput.setAttribute("autocomplete", "email");
+        emailInput.setAttribute("inputmode", "email");
+    }
+
+    if (passwordInput) {
+        passwordInput.setAttribute("placeholder", "Enter your password");
+        passwordInput.setAttribute("autocomplete", "current-password");
+    }
+
+    if (passwordInput && togglePassword && passwordEyeIcon) {
+        togglePassword.addEventListener("click", function () {
+            const isPassword = passwordInput.getAttribute("type") === "password";
+            passwordInput.setAttribute("type", isPassword ? "text" : "password");
+
+            passwordEyeIcon.classList.toggle("fa-eye");
+            passwordEyeIcon.classList.toggle("fa-eye-slash");
+        });
+    }
+});
+</script>
+{% endblock %}

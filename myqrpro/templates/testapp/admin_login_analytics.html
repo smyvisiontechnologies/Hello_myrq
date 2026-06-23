@@ -1,0 +1,519 @@
+{% extends "testapp/base.html" %}
+{% load tz %}
+{% block content %}
+<style>
+    .analytics-page {
+        padding: 20px 0 40px;
+    }
+
+    .analytics-hero {
+        border-radius: 34px;
+        padding: 30px;
+        background:
+            radial-gradient(circle at 20% 15%, rgba(34,197,94,.20), transparent 28%),
+            radial-gradient(circle at 85% 20%, rgba(124,58,237,.18), transparent 30%),
+            linear-gradient(135deg, #020617, #0f172a 55%, #172554);
+        color: white;
+        box-shadow: 0 28px 70px rgba(15,23,42,.24);
+        margin-bottom: 22px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .analytics-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+        background-size: 34px 34px;
+        opacity: .7;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-title h1 {
+        margin: 0;
+        font-size: 34px;
+        letter-spacing: -1.4px;
+        font-weight: 950;
+    }
+
+    .hero-title p {
+        margin: 10px 0 0;
+        color: #dbeafe;
+        font-weight: 750;
+        line-height: 1.6;
+    }
+
+    .filter-tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .filter-tabs a {
+        color: white;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.16);
+        font-weight: 900;
+        transition: .2s ease;
+    }
+
+    .filter-tabs a:hover,
+    .filter-tabs a.active {
+        background: white;
+        color: #1d4ed8;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+
+    .stat-card {
+        padding: 18px;
+        border-radius: 24px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 16px 34px rgba(15,23,42,.07);
+    }
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        color: white;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        margin-bottom: 14px;
+        font-size: 18px;
+    }
+
+    .stat-card small {
+        color: #64748b;
+        font-weight: 900;
+    }
+
+    .stat-card h2 {
+        margin: 7px 0 0;
+        color: #0f172a;
+        font-size: 28px;
+        font-weight: 950;
+    }
+
+    .panel-grid {
+        display: grid;
+        grid-template-columns: 1.1fr .9fr;
+        gap: 18px;
+        margin-bottom: 22px;
+    }
+
+    .panel {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 28px;
+        padding: 22px;
+        box-shadow: 0 16px 34px rgba(15,23,42,.07);
+    }
+
+    .panel h3 {
+        margin: 0 0 18px;
+        color: #0f172a;
+        font-size: 22px;
+        font-weight: 950;
+        letter-spacing: -.5px;
+    }
+
+    .hour-row {
+        display: grid;
+        grid-template-columns: 72px 1fr 48px;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .hour-label,
+    .hour-count {
+        font-weight: 900;
+        color: #334155;
+        font-size: 13px;
+    }
+
+    .bar-track {
+        height: 12px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+    }
+
+    .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #2563eb, #7c3aed, #22c55e);
+    }
+
+    .top-user {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px;
+        border-radius: 18px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 10px;
+    }
+
+    .user-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+        color: #2563eb;
+        font-weight: 950;
+        flex-shrink: 0;
+    }
+
+    .user-info strong {
+        display: block;
+        color: #0f172a;
+        font-weight: 950;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-info small {
+        color: #64748b;
+        font-weight: 800;
+    }
+
+    .count-badge {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #dcfce7;
+        color: #15803d;
+        font-weight: 950;
+        white-space: nowrap;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+        border-radius: 22px;
+        border: 1px solid #e2e8f0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 980px;
+        background: white;
+    }
+
+    th {
+        background: #f8fafc;
+        color: #334155;
+        text-align: left;
+        padding: 14px;
+        font-size: 13px;
+        font-weight: 950;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #334155;
+        font-weight: 750;
+        vertical-align: top;
+    }
+
+    tr:hover td {
+        background: #f8fafc;
+    }
+
+    .method-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 950;
+    }
+
+    .method-google {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .method-email {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .device-badge {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 12px;
+        font-weight: 950;
+        display: inline-block;
+    }
+
+    .empty-box {
+        padding: 20px;
+        text-align: center;
+        color: #64748b;
+        font-weight: 850;
+        background: #f8fafc;
+        border-radius: 18px;
+    }
+
+    @media(max-width: 1100px) {
+        .stats-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .panel-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 650px) {
+        .analytics-hero {
+            padding: 22px;
+            border-radius: 26px;
+        }
+
+        .hero-title h1 {
+            font-size: 28px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .stat-card {
+            padding: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 24px;
+        }
+
+        .panel {
+            padding: 18px;
+            border-radius: 24px;
+        }
+    }
+</style>
+
+<div class="analytics-page">
+
+    <div class="analytics-hero">
+        <div class="hero-content">
+            <div class="hero-title">
+                <h1><i class="fa-solid fa-user-clock"></i> User Login Analytics</h1>
+                <p>Track user login activity, Google/email login usage, devices, IP address and peak login timings.</p>
+            </div>
+
+            <div class="filter-tabs">
+                <a href="?days=7" class="{% if selected_days == '7' %}active{% endif %}">7 Days</a>
+                <a href="?days=30" class="{% if selected_days == '30' %}active{% endif %}">30 Days</a>
+                <a href="?days=90" class="{% if selected_days == '90' %}active{% endif %}">90 Days</a>
+                <a href="?days=all" class="{% if selected_days == 'all' %}active{% endif %}">All</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+            <small>Total Logins</small>
+            <h2>{{ total_logins }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <small>Unique Users</small>
+            <h2>{{ unique_users }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-calendar-day"></i></div>
+            <small>Today</small>
+            <h2>{{ today_logins }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-brands fa-google"></i></div>
+            <small>Google Logins</small>
+            <h2>{{ google_logins }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-envelope"></i></div>
+            <small>Email Logins</small>
+            <h2>{{ email_logins }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+            <small>Peak Time</small>
+            <h2>{{ peak_hour }}</h2>
+            <small>{{ peak_hour_count }} logins</small>
+        </div>
+    </div>
+
+    <div class="panel-grid">
+        <div class="panel">
+            <h3><i class="fa-solid fa-chart-column"></i> Peak Login Hours</h3>
+
+            {% if hourly_stats %}
+                {% for stat in hourly_stats %}
+                    <div class="hour-row">
+                        <div class="hour-label">{{ stat.hour_label }}</div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: {{ stat.percent }}%;"></div>
+                        </div>
+                        <div class="hour-count">{{ stat.total }}</div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-box">No login data yet.</div>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h3><i class="fa-solid fa-ranking-star"></i> Most Active Users</h3>
+
+            {% if top_users %}
+                {% for user in top_users %}
+                    <div class="top-user">
+                        <div class="user-left">
+                            <div class="avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div class="user-info">
+                                <strong>
+                                    {% if user.full_name %}
+                                        {{ user.full_name }}
+                                    {% elif user.username %}
+                                        {{ user.username }}
+                                    {% else %}
+                                        User
+                                    {% endif %}
+                                </strong>
+                                <small>{{ user.email|default:"No email" }}</small>
+                            </div>
+                        </div>
+
+                        <div class="count-badge">{{ user.total }} logins</div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-box">No user data yet.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3><i class="fa-solid fa-list-check"></i> Recent User Login Data</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Login Method</th>
+                        <th>Login Time</th>
+                        <th>IP Address</th>
+                        <th>Device</th>
+                        <th>Browser</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for login in recent_logins %}
+                        <tr>
+                            <td>
+                                <strong>
+                                    {% if login.full_name %}
+                                        {{ login.full_name }}
+                                    {% else %}
+                                        {{ login.username }}
+                                    {% endif %}
+                                </strong>
+                            </td>
+
+                            <td>{{ login.email|default:"-" }}</td>
+
+                            <td>
+                                {% if login.login_method == "GOOGLE" %}
+                                    <span class="method-badge method-google">
+                                        <i class="fa-brands fa-google"></i>
+                                        Google
+                                    </span>
+                                {% else %}
+                                    <span class="method-badge method-email">
+                                        <i class="fa-solid fa-envelope"></i>
+                                        Email
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ login.login_at|localtime|date:"d M Y, h:i A" }}</td>
+                            <td>{{ login.ip_address|default:"-" }}</td>
+
+                            <td>
+                                <span class="device-badge">
+                                    {{ login.get_device_type_display }}
+                                </span>
+                            </td>
+
+                            <td>{{ login.browser_name|default:"Unknown" }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-box">
+                                    No login data yet. Login once with email or Google, then refresh this page.
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
