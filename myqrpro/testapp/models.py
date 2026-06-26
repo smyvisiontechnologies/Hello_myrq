@@ -92,6 +92,7 @@ def default_allowed_qr_types():
         "EVENT",
         "IDCARD",
         "LANDING",
+        "COUPON",
     ]
 
 
@@ -105,6 +106,7 @@ class QRCode(models.Model):
         ("EVENT", "Event"),
         ("IDCARD", "ID Card"),
         ("LANDING", "Landing Page"),
+        ("COUPON", "Coupon QR"),
     )
 
     QR_STYLE_CHOICES = (
@@ -209,12 +211,15 @@ class QRCode(models.Model):
     uploaded_image = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
     product_image = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
     id_photo = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
+    id_signature = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
 
     landing_logo = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
     landing_hero_image = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
     landing_extra_image_1 = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
     landing_extra_image_2 = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
     landing_extra_image_3 = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
+
+    coupon_image = models.ImageField(upload_to=content_upload_path, blank=True, null=True)
 
     qr_image = models.ImageField(upload_to=qr_upload_path, blank=True, null=True)
 

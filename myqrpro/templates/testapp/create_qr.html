@@ -972,12 +972,27 @@
     }
 
     .real-id-signature {
-        margin-top: 16px;
-        padding-top: 12px;
+        margin-top: 10px;
+        padding-top: 10px;
         border-top: 1px dashed #cbd5e1;
         font-size: 11px;
         font-weight: 900;
         color: var(--id-muted);
+        text-align: center;
+    }
+
+    .real-id-signature-img {
+        width: 100%;
+        max-width: 130px;
+        height: 48px;
+        object-fit: contain;
+        object-position: center;
+        display: none;
+        margin: 10px auto 6px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        background: rgba(255,255,255,.78);
+        border: 1px solid rgba(203,213,225,.9);
     }
 
     .real-id-barcode {
@@ -2593,6 +2608,293 @@
             min-height: 310px !important;
         }
     }
+
+
+    /* =========================================================
+       PERFECT HORIZONTAL ID CARD LIVE PREVIEW FIX
+       Matches the public ID card and removes empty white space.
+    ========================================================= */
+    .real-id-card.horizontal {
+        width: min(720px, 100%) !important;
+        min-height: 350px !important;
+        display: grid !important;
+        grid-template-columns: 220px minmax(0, 1fr) !important;
+        grid-template-rows: 1fr !important;
+        border-radius: 28px !important;
+        overflow: hidden !important;
+        position: relative !important;
+        background: var(--id-bg) !important;
+    }
+
+    .real-id-card.horizontal .real-id-header {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        min-height: 100% !important;
+        height: 100% !important;
+        padding: 26px 22px !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        background: linear-gradient(160deg, var(--id-primary), var(--id-secondary)) !important;
+        color: #ffffff !important;
+    }
+
+    .real-id-card.horizontal .real-id-logo-text {
+        font-size: 22px !important;
+        line-height: 1.08 !important;
+        color: #ffffff !important;
+        word-break: break-word !important;
+    }
+
+    .real-id-card.horizontal .real-id-subtitle {
+        font-size: 13px !important;
+        color: rgba(255,255,255,.92) !important;
+    }
+
+    .real-id-card.horizontal .real-id-photo,
+    .real-id-card.horizontal .real-id-photo-placeholder {
+        position: absolute !important;
+        right: 28px !important;
+        top: 26px !important;
+        width: 112px !important;
+        height: 112px !important;
+        margin: 0 !important;
+        border-radius: 50% !important;
+        border: 7px solid #ffffff !important;
+        box-shadow: 0 18px 42px rgba(15,23,42,.18) !important;
+        z-index: 4 !important;
+        background: #ffffff !important;
+    }
+
+    .real-id-card.horizontal .real-id-body {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        padding: 30px 30px 26px !important;
+        padding-right: 160px !important;
+        text-align: left !important;
+        min-width: 0 !important;
+        display: block !important;
+    }
+
+    .real-id-card.horizontal .real-id-name {
+        font-size: clamp(22px, 3.2vw, 32px) !important;
+        line-height: 1.05 !important;
+        margin: 0 0 6px !important;
+        word-break: break-word !important;
+    }
+
+    .real-id-card.horizontal .real-id-role {
+        color: var(--id-secondary) !important;
+        font-size: 13px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .real-id-card.horizontal .real-id-company {
+        font-size: 17px !important;
+        margin-bottom: 14px !important;
+        word-break: break-word !important;
+    }
+
+    .real-id-card.horizontal .real-id-info {
+        gap: 9px !important;
+        margin-top: 12px !important;
+    }
+
+    .real-id-card.horizontal .real-id-info-row {
+        grid-template-columns: 24px minmax(0, 1fr) !important;
+        font-size: 13px !important;
+        line-height: 1.35 !important;
+    }
+
+    .real-id-card.horizontal .real-id-info-row span {
+        word-break: break-word !important;
+    }
+
+    .real-id-card.horizontal .real-id-button-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        margin-top: 18px !important;
+    }
+
+    .real-id-card.horizontal .real-id-mini-btn {
+        min-width: 105px !important;
+        padding: 12px 14px !important;
+        border-radius: 14px !important;
+        font-size: 13px !important;
+    }
+
+    .real-id-card.horizontal .real-id-back {
+        margin-top: 18px !important;
+        padding: 16px !important;
+        border-radius: 18px !important;
+        background: rgba(15,23,42,.045) !important;
+        max-width: 100% !important;
+    }
+
+    .real-id-card.horizontal .real-id-terms {
+        font-size: 12px !important;
+        line-height: 1.55 !important;
+    }
+
+    @media(max-width:760px) {
+        .real-id-card.horizontal {
+            width: min(360px, 100%) !important;
+            min-height: 480px !important;
+            display: block !important;
+            border-radius: 28px !important;
+        }
+
+        .real-id-card.horizontal .real-id-header {
+            min-height: 135px !important;
+            height: auto !important;
+            padding: 22px 24px !important;
+            border-bottom-left-radius: 55% 40px !important;
+            border-bottom-right-radius: 55% 40px !important;
+        }
+
+        .real-id-card.horizontal .real-id-photo,
+        .real-id-card.horizontal .real-id-photo-placeholder {
+            position: relative !important;
+            right: auto !important;
+            top: auto !important;
+            width: 110px !important;
+            height: 110px !important;
+            margin: -55px auto 10px !important;
+        }
+
+        .real-id-card.horizontal .real-id-body {
+            padding: 8px 24px 24px !important;
+            text-align: center !important;
+        }
+
+        .real-id-card.horizontal .real-id-info {
+            text-align: left !important;
+        }
+
+        .real-id-card.horizontal .real-id-button-row {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+        }
+
+        .real-id-card.horizontal .real-id-mini-btn {
+            min-width: 0 !important;
+        }
+    }
+
+    /* ================= SEPARATE LANDING BUTTONS & FEATURES FIX ================= */
+    .landing-standalone-section {
+        margin: 22px 0;
+        padding: 18px;
+        border-radius: 24px;
+        border: 1px solid #dbeafe;
+        background: linear-gradient(135deg, #ffffff, #f8fafc);
+        box-shadow: 0 14px 34px rgba(15,23,42,.06);
+        clear: both;
+    }
+
+    .landing-action-section {
+        border-color: #bfdbfe;
+        background:
+            radial-gradient(circle at top right, rgba(37,99,235,.10), transparent 35%),
+            linear-gradient(135deg, #eff6ff, #ffffff);
+    }
+
+    .landing-feature-section {
+        border-color: #bbf7d0;
+        background:
+            radial-gradient(circle at top right, rgba(34,197,94,.10), transparent 35%),
+            linear-gradient(135deg, #f0fdf4, #ffffff);
+    }
+
+    .landing-panel-head {
+        margin-bottom: 16px;
+    }
+
+    .landing-panel-head h3 {
+        margin: 0 0 6px;
+        color: #0f172a;
+        font-size: 20px;
+        font-weight: 950;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .landing-panel-head h3 i {
+        width: 38px;
+        height: 38px;
+        border-radius: 14px;
+        display: inline-grid;
+        place-items: center;
+        color: #ffffff;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        font-size: 15px;
+    }
+
+    .landing-feature-section .landing-panel-head h3 i {
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .landing-panel-head p {
+        margin: 0;
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.6;
+    }
+
+    .landing-section-divider {
+        margin: 24px 0 14px;
+        padding: 14px 16px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #f8fafc, #eef2ff);
+        border: 1px dashed #cbd5e1;
+    }
+
+    .landing-section-divider h3 {
+        margin: 0;
+        color: #0f172a;
+        font-size: 20px;
+        font-weight: 950;
+    }
+
+
+
+    /* ================= COUPON QR PREMIUM LIVE PREVIEW ================= */
+    .coupon-editor-section{background:linear-gradient(135deg,#fff,#f5f3ff)!important;border:1px solid #ddd6fe!important;}
+    .coupon-builder-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:18px;}
+    .coupon-builder-head h2{margin:0;color:#1e1b4b;font-size:24px;font-weight:950;display:flex;gap:10px;align-items:center;}
+    .coupon-builder-head h2 i{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,#7c3aed,#db2777);}
+    .coupon-builder-head p{margin:8px 0 0;color:#64748b;font-weight:800;line-height:1.6;}
+    .coupon-badge{background:#ede9fe;color:#6d28d9;border-radius:999px;padding:8px 12px;font-weight:950;font-size:12px;white-space:nowrap;}
+    .coupon-live-wrap{min-height:100%;display:grid;place-items:center;padding:10px;}
+    .coupon-live-card{width:100%;max-width:330px;margin:auto;perspective:1200px;}
+    .coupon-live-inner{position:relative;width:100%;min-height:510px;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;}
+    .coupon-live-card.revealed.flip .coupon-live-inner{transform:rotateY(180deg);}
+    .coupon-live-front,.coupon-live-back{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:linear-gradient(135deg,#fff7ed,#fff 48%,#f5f3ff);box-shadow:0 24px 70px rgba(15,23,42,.18);border:1px solid rgba(124,58,237,.18);backface-visibility:hidden;display:flex;flex-direction:column;}
+    .coupon-live-back{transform:rotateY(180deg);background:radial-gradient(circle at 15% 10%,rgba(255,255,255,.3),transparent 28%),linear-gradient(135deg,#b91c1c,#ef4444 55%,#7f1d1d);color:white;}
+    .coupon-live-card.revealed.inline .coupon-live-back{transform:none;position:relative;margin-top:14px;min-height:390px;}
+    .coupon-live-card.revealed.inline .coupon-live-inner{min-height:auto;}
+    .coupon-live-card.revealed.inline .coupon-live-front{position:relative;min-height:420px;}
+    .coupon-live-card:not(.revealed).inline .coupon-live-back{display:none;}
+    .coupon-live-image{width:100%;height:210px;background:#f1f5f9;display:grid;place-items:center;overflow:hidden;}
+    .coupon-live-image img{width:100%;height:100%;object-fit:cover;display:none;}
+    .coupon-live-placeholder{color:#94a3b8;font-weight:950;text-align:center;padding:18px;}
+    .coupon-live-content{padding:24px;text-align:center;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center;}
+    .coupon-live-title{margin:0;color:var(--heading-color,#111827);font-size:30px;line-height:1.08;font-weight:950;word-break:break-word;}
+    .coupon-live-desc{margin:0;color:var(--card-text,#334155);font-size:15px;line-height:1.7;font-weight:700;word-break:break-word;}
+    .coupon-live-btn{width:100%;border:none;border-radius:18px;padding:15px 18px;background:linear-gradient(135deg,var(--btn-color,#7c3aed),#db2777);color:var(--btn-text-color,#fff);font-weight:950;font-size:15px;cursor:pointer;box-shadow:0 18px 34px rgba(124,58,237,.28);}
+    .coupon-live-btn.green{background:#16a34a;box-shadow:0 18px 34px rgba(22,163,74,.22);}
+    .coupon-live-back-content{padding:26px 22px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:100%;}
+    .coupon-small-label{font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.85);font-size:12px;}
+    .coupon-ticket-code{background:#fff;color:#111827;border-radius:22px;padding:24px 12px;border:2px dashed #fecaca;box-shadow:0 16px 36px rgba(0,0,0,.20);font-size:34px;font-weight:950;letter-spacing:1px;word-break:break-word;}
+    .coupon-valid-date{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:900;}
+    .coupon-copy-msg{display:none;background:#dcfce7;color:#166534;border-radius:14px;padding:11px 12px;font-weight:950;}
+    .coupon-copy-msg.show{display:block;animation:fadeUp .25s ease both;}
+    @media(max-width:650px){.coupon-builder-head{flex-direction:column}.coupon-live-card{max-width:100%}.coupon-live-inner{min-height:500px}.coupon-live-title{font-size:26px}.coupon-ticket-code{font-size:28px}}
+
 </style>
 
 <div class="form-layout">
@@ -2655,6 +2957,85 @@
             <div class="field">
                 <label>Text</label>
                 {{ form.text_content }}
+            </div>
+        </div>
+        <div class="section-box coupon-editor-section" data-section="COUPON" id="coupon-section">
+            <div class="coupon-builder-head">
+                <div>
+                    <h2><i class="fa-solid fa-ticket"></i> Coupon QR Builder</h2>
+                    <p>Upload product/offer image, add coupon details, and choose how coupon should reveal after clicking Get Coupon.</p>
+                </div>
+                <span class="coupon-badge">Offer Page</span>
+            </div>
+
+            <div class="field">
+                <label>Product / Offer Image</label>
+                <div class="clean-upload-wrap">
+                    <input type="file" name="coupon_image" id="id_coupon_image" accept="image/*" class="clean-upload-input">
+                    <label for="id_coupon_image" class="clean-upload-card" data-clean-upload="id_coupon_image">
+                        <span class="clean-upload-thumb">
+                            {% if qr and qr.coupon_image %}
+                                <img src="{{ qr.coupon_image.url }}" alt="Coupon image" data-clean-preview="id_coupon_image">
+                            {% else %}
+                                <i class="fa-solid fa-gift" data-clean-icon="id_coupon_image"></i>
+                            {% endif %}
+                        </span>
+                        <span class="clean-upload-meta">
+                            <strong>Coupon image</strong>
+                            <span data-file-name="id_coupon_image">Tap here to upload or replace coupon image.</span>
+                            {% if qr and qr.coupon_image %}
+                                <small><i class="fa-solid fa-circle-check"></i> Current image ready</small>
+                            {% endif %}
+                        </span>
+                        <span class="clean-upload-action"><i class="fa-solid fa-cloud-arrow-up"></i> Choose File</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="two-grid">
+                <div class="field">
+                    <label>Product / Offer Name</label>
+                    {{ form.coupon_product_name }}
+                </div>
+
+                <div class="field">
+                    <label>Coupon Code</label>
+                    {{ form.coupon_code }}
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Short Description</label>
+                {{ form.coupon_description }}
+            </div>
+
+            <div class="two-grid">
+                <div class="field">
+                    <label>Valid Until</label>
+                    {{ form.coupon_valid_until }}
+                </div>
+
+                <div class="field">
+                    <label>Reveal Animation</label>
+                    {{ form.coupon_display_style }}
+                </div>
+            </div>
+
+            <div class="two-grid">
+                <div class="field">
+                    <label>Get Coupon Button Text</label>
+                    {{ form.coupon_button_text }}
+                </div>
+
+                <div class="field">
+                    <label>Redeem Button Text</label>
+                    {{ form.coupon_redeem_text }}
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Redeem Button Link</label>
+                {{ form.coupon_redeem_link }}
             </div>
         </div>
 
@@ -2974,6 +3355,40 @@
             <div class="field">
                 <label>Terms / Back Side Text</label>
                 <textarea name="id_terms" id="id_terms" class="form-control">{% if qr and qr.data.id_terms %}{{ qr.data.id_terms }}{% else %}This card is property of the company. If found, please return to the office.{% endif %}</textarea>
+            </div>
+
+            <div class="field">
+                <label>Upload Signature Image</label>
+                <div class="clean-upload-wrap">
+                    <input type="file" name="id_signature" id="id_id_signature" accept="image/*" class="clean-upload-input">
+
+                    <label for="id_id_signature" class="clean-upload-card" data-clean-upload="id_id_signature">
+                        <span class="clean-upload-thumb">
+                            {% if qr and qr.id_signature %}
+                                <img src="{{ qr.id_signature.url }}" alt="Signature" data-clean-preview="id_id_signature">
+                            {% else %}
+                                <i class="fa-solid fa-signature" data-clean-icon="id_id_signature"></i>
+                            {% endif %}
+                        </span>
+
+                        <span class="clean-upload-meta">
+                            <strong>Authorized signature image</strong>
+                            <span data-file-name="id_id_signature">Tap here to upload or replace signature.</span>
+                            {% if qr and qr.id_signature %}
+                                <small><i class="fa-solid fa-circle-check"></i> Current signature ready</small>
+                            {% endif %}
+                        </span>
+
+                        <span class="clean-upload-action">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            Choose File
+                        </span>
+                    </label>
+
+                    <div class="clean-upload-hint">
+                        This signature appears above the Authorized Signature label on the ID card back side.
+                    </div>
+                </div>
             </div>
 
             <div class="field">
@@ -3459,7 +3874,16 @@
             </div>
 
 
-            <div class="two-grid">
+
+            </div>
+
+            <div class="landing-action-section landing-standalone-section">
+                <div class="landing-panel-head">
+                    <h3><i class="fa-solid fa-link"></i> Buttons / Links Section</h3>
+                    <p>Main button and second button are separate from paragraph sections.</p>
+                </div>
+
+<div class="two-grid">
                 <div class="field">
                     <label>Main Button Text</label>
                     {{ form.landing_cta_text }}
@@ -3482,8 +3906,13 @@
                     {{ form.landing_second_button_link }}
                 </div>
             </div>
+            </div>
 
-            <h3>Feature Points</h3>
+            <div class="landing-feature-section landing-standalone-section">
+<div class="landing-panel-head">
+                <h3><i class="fa-solid fa-list-check"></i> Feature Points Section</h3>
+                <p>Add your landing page feature points here. This section is separate from paragraphs.</p>
+            </div>
 
             <div class="field">
                 <label>Feature 1</label>
@@ -3627,10 +4056,12 @@
                     </div>
                 </div>
             </div>
-
-
-            <h3>Extra Images - Maximum 3</h3>
             </div>
+
+            <div class="landing-section-divider">
+                <h3>Extra Images - Maximum 3</h3>
+            </div>
+
 
 
             <div class="landing-add-builder landing-add-builder-image" id="landingImageAddBuilder">
@@ -4520,6 +4951,43 @@
                     <a href="javascript:void(0)" class="preview-btn" id="previewProductButton">Contact / Buy Now</a>
                 </div>
 
+                <div class="preview-section" data-preview="COUPON">
+                    <div class="coupon-live-wrap">
+                        <div class="coupon-live-card flip" id="previewCouponCard">
+                            <div class="coupon-live-inner">
+                                <div class="coupon-live-front">
+                                    <div class="coupon-live-image">
+                                        {% if qr and qr.coupon_image %}
+                                            <img id="previewCouponImage" src="{{ qr.coupon_image.url }}" style="display:block;">
+                                            <div id="previewCouponImagePlaceholder" class="coupon-live-placeholder" style="display:none;">Coupon Image</div>
+                                        {% else %}
+                                            <img id="previewCouponImage" src="">
+                                            <div id="previewCouponImagePlaceholder" class="coupon-live-placeholder"><i class="fa-solid fa-gift"></i><br>Upload coupon image</div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="coupon-live-content">
+                                        <h2 class="coupon-live-title" id="previewCouponName">Summer Special Offer</h2>
+                                        <p class="coupon-live-desc" id="previewCouponDescription">Grab the best deal of the season. Limited time offer for our amazing customers!</p>
+                                        <button type="button" class="coupon-live-btn" id="previewCouponGetBtn"><i class="fa-solid fa-ticket"></i> Get Coupon</button>
+                                    </div>
+                                </div>
+
+                                <div class="coupon-live-back">
+                                    <div class="coupon-live-back-content">
+                                        <div class="coupon-small-label">Your Coupon Code</div>
+                                        <div class="coupon-ticket-code" id="previewCouponCode">SALE25OFF</div>
+                                        <div class="coupon-valid-date"><i class="fa-solid fa-calendar-check"></i> <span id="previewCouponValid">Valid until 24 Jun 2026</span></div>
+                                        <p class="coupon-live-desc" style="color:rgba(255,255,255,.9);" id="previewCouponBackDesc">Use this code at checkout to get your discount.</p>
+                                        <button type="button" class="coupon-live-btn" id="previewCouponCopyBtn"><i class="fa-regular fa-copy"></i> Copy Code</button>
+                                        <a href="javascript:void(0)" class="coupon-live-btn green" id="previewCouponRedeemBtn" style="text-decoration:none;"><i class="fa-solid fa-bag-shopping"></i> Redeem Now</a>
+                                        <div class="coupon-copy-msg" id="previewCouponCopyMsg"><i class="fa-solid fa-circle-check"></i> Coupon copied!</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="preview-section" data-preview="EVENT">
                     <p class="preview-small">Event QR Preview</p>
                     <h2 class="preview-title" id="previewEventTitle">Event Title</h2>
@@ -4587,6 +5055,12 @@
                                     <div class="real-id-terms" id="previewIdTerms">
                                         This card is property of the company.
                                     </div>
+
+                                    {% if qr and qr.id_signature %}
+                                        <img id="previewIdSignatureImage" class="real-id-signature-img" src="{{ qr.id_signature.url }}" alt="Signature" style="display:block;">
+                                    {% else %}
+                                        <img id="previewIdSignatureImage" class="real-id-signature-img" src="" alt="Signature">
+                                    {% endif %}
 
                                     <div class="real-id-signature" id="previewIdSignature">
                                         Authorized Signature
@@ -5236,6 +5710,16 @@
     const productButtonTextInput = getEl("id_product_button_text");
     const productImageInput = getEl("id_product_image");
 
+    const couponImageInput = getEl("id_coupon_image");
+    const couponProductNameInput = getEl("id_coupon_product_name");
+    const couponDescriptionInput = getEl("id_coupon_description");
+    const couponCodeInput = getEl("id_coupon_code");
+    const couponValidUntilInput = getEl("id_coupon_valid_until");
+    const couponButtonTextInput = getEl("id_coupon_button_text");
+    const couponRedeemTextInput = getEl("id_coupon_redeem_text");
+    const couponRedeemLinkInput = getEl("id_coupon_redeem_link");
+    const couponDisplayStyleInput = getEl("id_coupon_display_style");
+
     const eventTitleInput = getEl("id_event_title");
     const eventDescriptionInput = getEl("id_event_description");
     const eventLatitudeInput = getEl("id_event_latitude");
@@ -5249,6 +5733,7 @@
     const idEmailInput = getEl("id_id_email");
     const idAddressInput = getEl("id_id_address");
     const idPhotoInput = getEl("id_id_photo");
+    const idSignatureInput = getEl("id_id_signature");
     const idCardSizeInput = getEl("id_card_size");
     const idCardTemplateInput = getEl("id_card_template");
     const idHeaderTitleInput = getEl("id_header_title");
@@ -5332,7 +5817,7 @@
         updateDesignPanelText(selectedType);
         renderThemeCards(selectedType);
         toggleBackgroundFields();
-        updateAllPreview();
+        try { updateAllPreview(); } catch (error) { console.warn("Preview update skipped", error); }
         updateSubscriptionRequiredBox();
     }
 
@@ -5463,6 +5948,65 @@
         getEl("previewProductPrice").textContent = valueOrDefault(productPriceInput, "₹999");
         getEl("previewProductDescription").textContent = valueOrDefault(productDescriptionInput, "Product description will appear here.");
         getEl("previewProductButton").textContent = valueOrDefault(productButtonTextInput, "Contact / Buy Now");
+    }
+
+    function formatCouponDate(value) {
+        if (!value) return "Valid until 24 Jun 2026";
+        const parts = value.split("-");
+        if (parts.length === 3) {
+            const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            if (!Number.isNaN(date.getTime())) {
+                return "Valid until " + date.toLocaleDateString("en-GB", { day:"2-digit", month:"short", year:"numeric" });
+            }
+        }
+        return "Valid until " + value;
+    }
+
+    function updateCouponPreview() {
+        const card = getEl("previewCouponCard");
+        const style = valueOrDefault(couponDisplayStyleInput, "FLIP");
+        if (card) {
+            card.classList.toggle("inline", style === "INLINE");
+            card.classList.toggle("flip", style !== "INLINE");
+        }
+
+        const name = valueOrDefault(couponProductNameInput, "Summer Special Offer");
+        const desc = valueOrDefault(couponDescriptionInput, "Grab the best deal of the season. Limited time offer for our amazing customers!");
+        const code = valueOrDefault(couponCodeInput, "SALE25OFF").toUpperCase();
+        const btn = valueOrDefault(couponButtonTextInput, "Get Coupon");
+        const redeem = valueOrDefault(couponRedeemTextInput, "Redeem Now");
+        const redeemLink = valueOrDefault(couponRedeemLinkInput, "javascript:void(0)");
+
+        if (getEl("previewCouponName")) getEl("previewCouponName").textContent = name;
+        if (getEl("previewCouponDescription")) getEl("previewCouponDescription").textContent = desc;
+        if (getEl("previewCouponBackDesc")) getEl("previewCouponBackDesc").textContent = desc;
+        if (getEl("previewCouponCode")) getEl("previewCouponCode").textContent = code;
+        if (getEl("previewCouponValid")) getEl("previewCouponValid").textContent = formatCouponDate(couponValidUntilInput ? couponValidUntilInput.value : "");
+        if (getEl("previewCouponGetBtn")) getEl("previewCouponGetBtn").innerHTML = `<i class="fa-solid fa-ticket"></i> ${btn}`;
+        if (getEl("previewCouponRedeemBtn")) {
+            getEl("previewCouponRedeemBtn").innerHTML = `<i class="fa-solid fa-bag-shopping"></i> ${redeem}`;
+            getEl("previewCouponRedeemBtn").href = redeemLink;
+        }
+    }
+
+    function revealCouponPreview() {
+        const card = getEl("previewCouponCard");
+        if (card) card.classList.add("revealed");
+    }
+
+    function copyCouponPreview() {
+        const code = valueOrDefault(couponCodeInput, "SALE25OFF").toUpperCase();
+        if (navigator.clipboard) navigator.clipboard.writeText(code);
+        const msg = getEl("previewCouponCopyMsg");
+        if (msg) {
+            msg.classList.add("show");
+            setTimeout(() => msg.classList.remove("show"), 1800);
+        }
+    }
+
+    function resetCouponRevealOnEdit() {
+        const card = getEl("previewCouponCard");
+        if (card) card.classList.remove("revealed");
     }
 
     function updateEventPreview() {
@@ -5677,7 +6221,12 @@
 
 
     /* ================= LANDING + ADD SOMETHING BUILDER ================= */
-    const landingOptionalState = { paragraph: [false, false, false], image: [false, false, false] };
+    const landingOptionalState = {
+        paragraph: [false, false, false],
+        image: [false, false, false],
+        feature: [false, false, false],
+        button: [false, false, false]
+    };
 
     function landingInputHasValue(id) {
         const input = getEl(id);
@@ -5690,7 +6239,10 @@
         const block = document.querySelector(`[data-landing-optional="${type}"][data-landing-index="${index}"]`);
         if (!block) return;
         block.classList.add("show");
-        landingOptionalState[type][index - 1] = true;
+        block.style.display = "block";
+        if (landingOptionalState[type]) {
+            landingOptionalState[type][index - 1] = true;
+        }
         updateLandingOptionalButtons();
         updateLandingPreview();
     }
@@ -5699,7 +6251,10 @@
         const block = document.querySelector(`[data-landing-optional="${type}"][data-landing-index="${index}"]`);
         if (!block) return;
         block.classList.remove("show");
-        landingOptionalState[type][index - 1] = false;
+        block.style.display = "none";
+        if (landingOptionalState[type]) {
+            landingOptionalState[type][index - 1] = false;
+        }
         if (type === "paragraph") {
             const pInput = getEl(`id_landing_paragraph_${index}`);
             if (pInput) pInput.value = "";
@@ -5741,14 +6296,54 @@
         }
     }
 
+
+    function revealLandingFieldEditor(inputId) {
+        const input = getEl(inputId);
+        if (!input) return;
+        let node = input.closest(".landing-optional-block") || input.closest(".field") || input.parentElement;
+        while (node && node !== document.body) {
+            if (node.classList && (node.classList.contains("landing-optional-block") || node.classList.contains("field") || node.classList.contains("two-grid") || node.classList.contains("landing-custom-box"))) {
+                node.style.display = "";
+                node.classList.add("show", "active");
+            }
+            node = node.parentElement;
+        }
+    }
+
     function initLandingOptionalBuilder() {
         for (let i = 1; i <= 3; i++) {
-            if (landingInputHasValue(`id_landing_paragraph_${i}`)) showLandingOptionalBlock("paragraph", i);
+            if (landingInputHasValue(`id_landing_paragraph_${i}`)) {
+                showLandingOptionalBlock("paragraph", i);
+            }
+
+            if (landingInputHasValue(`id_landing_feature_${i}`)) {
+                showLandingOptionalBlock("feature", i);
+                revealLandingFieldEditor(`id_landing_feature_${i}`);
+            }
+
             const imageBlock = document.querySelector(`[data-landing-optional="image"][data-landing-index="${i}"]`);
-            if (landingInputHasValue(`id_landing_extra_image_${i}`) || landingInputHasValue(`id_landing_extra_title_${i}`) || landingInputHasValue(`id_landing_extra_caption_${i}`) || (imageBlock && imageBlock.dataset.existingFile === "1")) {
+            if (
+                landingInputHasValue(`id_landing_extra_image_${i}`) ||
+                landingInputHasValue(`id_landing_extra_title_${i}`) ||
+                landingInputHasValue(`id_landing_extra_caption_${i}`) ||
+                (imageBlock && imageBlock.dataset.existingFile === "1")
+            ) {
                 showLandingOptionalBlock("image", i);
             }
         }
+
+        if (landingInputHasValue("id_landing_cta_text") || landingInputHasValue("id_landing_cta_link")) {
+            showLandingOptionalBlock("button", 1);
+            revealLandingFieldEditor("id_landing_cta_text");
+            revealLandingFieldEditor("id_landing_cta_link");
+        }
+
+        if (landingInputHasValue("id_landing_second_button_text") || landingInputHasValue("id_landing_second_button_link")) {
+            showLandingOptionalBlock("button", 2);
+            revealLandingFieldEditor("id_landing_second_button_text");
+            revealLandingFieldEditor("id_landing_second_button_link");
+        }
+
         const addParagraphBtn = getEl("addLandingParagraphBtn");
         const addImageBtn = getEl("addLandingImageBtn");
         if (addParagraphBtn) addParagraphBtn.addEventListener("click", () => addNextLandingBlock("paragraph"));
@@ -6106,18 +6701,80 @@
         updateQRDesignerPreview();
     }
 
+    function updateLandingLinksAndFeaturesFallback() {
+        const safeValue = (input, fallback = "") => {
+            if (!input) return fallback;
+            const value = (input.value || "").trim();
+            return value || fallback;
+        };
+
+        const setText = (id, value) => {
+            const el = getEl(id);
+            if (el) el.textContent = value;
+        };
+
+        const setHref = (id, value) => {
+            const el = getEl(id);
+            if (el) el.setAttribute("href", value || "javascript:void(0)");
+        };
+
+        setText("previewLandingButton", safeValue(landingCtaTextInput, "Get Started"));
+        setHref("previewLandingButton", safeValue(landingCtaLinkInput, "javascript:void(0)"));
+
+        setText("previewLandingSecondButton", safeValue(landingSecondButtonTextInput, "Learn More"));
+        setHref("previewLandingSecondButton", safeValue(landingSecondButtonLinkInput, "javascript:void(0)"));
+
+        const featureInputs = [landingFeature1Input, landingFeature2Input, landingFeature3Input];
+        let hasFeature = false;
+
+        featureInputs.forEach((input, index) => {
+            const feature = getEl(`previewLandingFeature${index + 1}`);
+            if (!feature) return;
+
+            let span = feature.querySelector("span");
+            if (!span) {
+                feature.innerHTML = '<i class="fa-solid fa-circle-check"></i><span></span>';
+                span = feature.querySelector("span");
+            }
+
+            const value = input ? (input.value || "").trim() : "";
+
+            if (value) {
+                span.textContent = value;
+                feature.style.display = "flex";
+                hasFeature = true;
+            } else {
+                span.textContent = `Feature ${index + 1}`;
+                feature.style.display = "none";
+            }
+        });
+
+        const wrap = getEl("previewLandingFeaturesWrap");
+        if (wrap) wrap.style.display = hasFeature ? "grid" : "none";
+    }
+
     function updateAllPreview() {
-        updateDesignPreview();
-        updateWebsitePreview();
-        updateTextPreview();
-        updateUploadedImagePreview();
-        updateLinksPreview();
-        updateProductPreview();
-        updateEventPreview();
-        updateIdCardPreview();
-        updateLandingPreview();
-        toggleBackgroundFields();
-        updateQRDesignerPreview();
+        [
+            updateDesignPreview,
+            updateWebsitePreview,
+            updateTextPreview,
+            updateUploadedImagePreview,
+            updateLinksPreview,
+            updateProductPreview,
+            updateCouponPreview,
+            updateEventPreview,
+            updateIdCardPreview,
+            updateLandingPreview,
+            toggleBackgroundFields,
+            updateQRDesignerPreview,
+            updateLandingLinksAndFeaturesFallback
+        ].forEach(fn => {
+            try {
+                if (typeof fn === "function") fn();
+            } catch (error) {
+                console.warn("Preview update skipped:", fn && fn.name ? fn.name : "unknown", error);
+            }
+        });
     }
 
     [
@@ -6130,6 +6787,14 @@
         productPriceInput,
         productDescriptionInput,
         productButtonTextInput,
+        couponProductNameInput,
+        couponDescriptionInput,
+        couponCodeInput,
+        couponValidUntilInput,
+        couponButtonTextInput,
+        couponRedeemTextInput,
+        couponRedeemLinkInput,
+        couponDisplayStyleInput,
 
         eventTitleInput,
         eventDescriptionInput,
@@ -6236,9 +6901,36 @@
         });
     }
 
+    if (couponImageInput) {
+        couponImageInput.addEventListener("change", function () {
+            previewFile(couponImageInput, "previewCouponImage", "previewCouponImagePlaceholder");
+            resetCouponRevealOnEdit();
+            updateCouponPreview();
+        });
+    }
+
+    const couponGetBtn = getEl("previewCouponGetBtn");
+    const couponCopyBtn = getEl("previewCouponCopyBtn");
+
+    if (couponGetBtn) couponGetBtn.addEventListener("click", revealCouponPreview);
+    if (couponCopyBtn) couponCopyBtn.addEventListener("click", copyCouponPreview);
+
+    [couponProductNameInput, couponDescriptionInput, couponCodeInput, couponValidUntilInput, couponButtonTextInput, couponRedeemTextInput, couponRedeemLinkInput, couponDisplayStyleInput].forEach(input => {
+        if (input) {
+            input.addEventListener("input", function(){ resetCouponRevealOnEdit(); updateAllPreview(); });
+            input.addEventListener("change", function(){ resetCouponRevealOnEdit(); updateAllPreview(); });
+        }
+    });
+
     if (idPhotoInput) {
         idPhotoInput.addEventListener("change", function () {
             previewFile(idPhotoInput, "previewIdPhoto", "previewIdPhotoPlaceholder");
+        });
+    }
+
+    if (idSignatureInput) {
+        idSignatureInput.addEventListener("change", function () {
+            previewFile(idSignatureInput, "previewIdSignatureImage", null);
         });
     }
 
@@ -6327,8 +7019,8 @@
 
     initQRDesigner();
     toggleBackgroundFields();
-    showCorrectSection();
     initLandingOptionalBuilder();
+    showCorrectSection();
     updateAllPreview();
     updateQRDesignerPreview();
     updateSubscriptionRequiredBox();
@@ -6360,5 +7052,112 @@
         });
     });
 
+</script>
+
+
+<script>
+/* =========================================================
+   LANDING EDIT FIELD VISIBILITY FIX
+   - Keeps SEO clean
+   - Shows saved Feature fields while editing
+   - Shows Main / Second button fields while editing
+   - Opens optional paragraph/image blocks when saved data exists
+========================================================= */
+document.addEventListener("DOMContentLoaded", function () {
+    const qrType = document.querySelector('[name="qr_type"]');
+    if (!qrType || qrType.value !== "LANDING") return;
+
+    function getEl(id) {
+        return document.getElementById(id);
+    }
+
+    function hasValue(id) {
+        const el = getEl(id);
+        if (!el || el.type === "file") return false;
+        return String(el.value || "").trim() !== "";
+    }
+
+    function showOptionalBlock(type, index) {
+        const block = document.querySelector(`[data-landing-optional="${type}"][data-landing-index="${index}"]`);
+        if (block) {
+            block.style.display = "block";
+            block.classList.add("show", "active");
+        }
+    }
+
+    function showFieldAndParents(id) {
+        const el = getEl(id);
+        if (!el) return;
+
+        const field = el.closest(".field");
+        if (field) {
+            field.style.display = "block";
+            field.classList.add("show", "active");
+        }
+
+        const grid = el.closest(".two-grid");
+        if (grid) {
+            grid.style.display = "grid";
+            grid.classList.add("show", "active");
+        }
+
+        const optional = el.closest(".landing-optional-block");
+        if (optional) {
+            optional.style.display = "block";
+            optional.classList.add("show", "active");
+        }
+
+        const customBox = el.closest(".landing-custom-box");
+        if (customBox) {
+            customBox.style.display = "block";
+            customBox.classList.add("show", "active");
+        }
+    }
+
+    // Always show button/link editing controls for LANDING QR.
+    [
+        "id_landing_cta_text",
+        "id_landing_cta_link",
+        "id_landing_second_button_text",
+        "id_landing_second_button_link"
+    ].forEach(showFieldAndParents);
+
+    // Always show feature editing controls for LANDING QR.
+    for (let i = 1; i <= 3; i++) {
+        showFieldAndParents(`id_landing_feature_${i}`);
+        showFieldAndParents(`id_landing_feature_${i}_style_color`);
+        showFieldAndParents(`id_landing_feature_${i}_style_font_size`);
+        showFieldAndParents(`id_landing_feature_${i}_style_font_family`);
+        showFieldAndParents(`id_landing_feature_${i}_style_align`);
+        showFieldAndParents(`id_landing_feature_${i}_style_animation`);
+    }
+
+    // Open saved optional paragraph / image blocks in edit mode.
+    for (let i = 1; i <= 3; i++) {
+        if (hasValue(`id_landing_paragraph_${i}`)) {
+            showOptionalBlock("paragraph", i);
+            showFieldAndParents(`id_landing_paragraph_${i}`);
+        }
+
+        const imageBlock = document.querySelector(`[data-landing-optional="image"][data-landing-index="${i}"]`);
+        if (
+            hasValue(`id_landing_extra_title_${i}`) ||
+            hasValue(`id_landing_extra_caption_${i}`) ||
+            (imageBlock && imageBlock.dataset.existingFile === "1")
+        ) {
+            showOptionalBlock("image", i);
+            showFieldAndParents(`id_landing_extra_title_${i}`);
+            showFieldAndParents(`id_landing_extra_caption_${i}`);
+        }
+    }
+
+    // Trigger preview refresh after fields are made visible.
+    setTimeout(function () {
+        document.querySelectorAll('[data-landing-control], input, textarea, select').forEach(function (el) {
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+    }, 150);
+});
 </script>
 {% endblock %}

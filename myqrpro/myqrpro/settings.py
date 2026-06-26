@@ -178,10 +178,10 @@ SOCIALACCOUNT_PROVIDERS = {
 
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://78a4-2409-4091-8055-de08-d4d0-4412-dc6-53f9.ngrok-free.app",
+    "https://4233-2409-4091-8055-de08-c127-e2b0-afb4-a1e7.ngrok-free.app",
 ]
 
-SITE_URL = "https://78a4-2409-4091-8055-de08-d4d0-4412-dc6-53f9.ngrok-free.app"
+SITE_URL = "https://4233-2409-4091-8055-de08-c127-e2b0-afb4-a1e7.ngrok-free.app"
 
 USE_X_FORWARDED_HOST = True
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

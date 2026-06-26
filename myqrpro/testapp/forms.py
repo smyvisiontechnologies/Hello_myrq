@@ -172,6 +172,28 @@ class QRCodeForm(forms.ModelForm):
     landing_extra_caption_2 = forms.CharField(required=False)
     landing_extra_caption_3 = forms.CharField(required=False)
 
+    coupon_product_name = forms.CharField(required=False)
+    coupon_description = forms.CharField(
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 4}),
+    )
+    coupon_code = forms.CharField(required=False)
+    coupon_valid_until = forms.DateField(
+        required=False,
+        widget=forms.DateInput(attrs={"type": "date"}),
+    )
+    coupon_button_text = forms.CharField(required=False, initial="Get Coupon")
+    coupon_redeem_text = forms.CharField(required=False, initial="Redeem Now")
+    coupon_redeem_link = forms.URLField(required=False)
+    coupon_display_style = forms.ChoiceField(
+        required=False,
+        choices=(
+            ("FLIP", "Flip Entire Card"),
+            ("INLINE", "Show Coupon Inside Same Card"),
+        ),
+        initial="FLIP",
+    )
+
     landing_loader_animation = forms.ChoiceField(
         required=False,
         choices=(
@@ -202,7 +224,9 @@ class QRCodeForm(forms.ModelForm):
 
             "uploaded_image",
             "product_image",
+            "coupon_image",
             "id_photo",
+            "id_signature",
 
             "landing_logo",
             "landing_hero_image",
@@ -374,6 +398,15 @@ class QRCodeForm(forms.ModelForm):
             "product_description": data.get("product_description", ""),
             "product_button_text": data.get("product_button_text", "Contact / Buy Now"),
             "product_button_link": data.get("product_button_link", ""),
+
+            "coupon_product_name": data.get("coupon_product_name", ""),
+            "coupon_description": data.get("coupon_description", ""),
+            "coupon_code": data.get("coupon_code", "SALE25OFF"),
+            "coupon_valid_until": data.get("coupon_valid_until", ""),
+            "coupon_button_text": data.get("coupon_button_text", "Get Coupon"),
+            "coupon_redeem_text": data.get("coupon_redeem_text", "Redeem Now"),
+            "coupon_redeem_link": data.get("coupon_redeem_link", ""),
+            "coupon_display_style": data.get("coupon_display_style", "FLIP"),
 
             "event_title": data.get("event_title", ""),
             "event_description": data.get("event_description", ""),

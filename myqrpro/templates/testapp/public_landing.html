@@ -569,12 +569,28 @@
         }
 
         .id-signature {
-            margin-top: 12px;
+            margin-top: 10px;
             padding-top: 10px;
             border-top: 1px dashed #cbd5e1;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--id-muted);
+            text-align: center;
+        }
+
+        .id-signature-img {
+            width: 100%;
+            max-width: 145px;
+            height: 54px;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            margin: 12px auto 6px;
+            padding: 6px 10px;
+            border-radius: 12px;
+            background: rgba(255,255,255,.82);
+            border: 1px solid rgba(203,213,225,.9);
+            box-shadow: 0 8px 18px rgba(15,23,42,.08);
         }
 
         .id-barcode {
@@ -960,7 +976,216 @@
             }
         }
 
-    </style>
+    
+
+        /* =========================================================
+           PERFECT HORIZONTAL ID CARD FIX
+           Added to remove empty space and make horizontal card balanced.
+        ========================================================= */
+        .id-card.horizontal {
+            width: min(780px, 96vw) !important;
+            min-height: 360px !important;
+            display: grid !important;
+            grid-template-columns: 235px minmax(0, 1fr) !important;
+            grid-template-rows: 1fr !important;
+            border-radius: 30px !important;
+            overflow: hidden !important;
+            position: relative !important;
+            background: var(--id-bg) !important;
+        }
+
+        .id-card.horizontal .id-header {
+            grid-column: 1 !important;
+            grid-row: 1 !important;
+            min-height: 100% !important;
+            height: 100% !important;
+            padding: 28px 24px !important;
+            border-radius: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            background: linear-gradient(160deg, var(--id-primary), var(--id-secondary)) !important;
+        }
+
+        .id-card.horizontal .id-logo {
+            font-size: 24px !important;
+            line-height: 1.08 !important;
+            word-break: break-word !important;
+            color: #ffffff !important;
+        }
+
+        .id-card.horizontal .id-subtitle {
+            margin-top: 10px !important;
+            font-size: 14px !important;
+            color: rgba(255,255,255,.92) !important;
+        }
+
+        .id-card.horizontal .id-photo,
+        .id-card.horizontal .id-photo-placeholder {
+            position: absolute !important;
+            right: 34px !important;
+            top: 28px !important;
+            width: 118px !important;
+            height: 118px !important;
+            margin: 0 !important;
+            border-radius: 50% !important;
+            border: 7px solid #ffffff !important;
+            box-shadow: 0 18px 42px rgba(15,23,42,.18) !important;
+            z-index: 4 !important;
+            background: #ffffff !important;
+        }
+
+        .id-card.horizontal .id-body {
+            grid-column: 2 !important;
+            grid-row: 1 !important;
+            padding: 34px 34px 30px !important;
+            padding-right: 178px !important;
+            text-align: left !important;
+            min-width: 0 !important;
+            display: block !important;
+        }
+
+        .id-card.horizontal .id-name {
+            font-size: clamp(24px, 3.6vw, 34px) !important;
+            line-height: 1.05 !important;
+            margin: 0 0 6px !important;
+            max-width: 100% !important;
+            word-break: break-word !important;
+        }
+
+        .id-card.horizontal .id-role {
+            color: var(--id-secondary) !important;
+            font-size: 14px !important;
+            margin-bottom: 12px !important;
+        }
+
+        .id-card.horizontal .id-company {
+            font-size: 18px !important;
+            line-height: 1.25 !important;
+            margin-bottom: 14px !important;
+            word-break: break-word !important;
+        }
+
+        .id-card.horizontal .id-info {
+            gap: 9px !important;
+            margin-top: 12px !important;
+        }
+
+        .id-card.horizontal .id-info-row {
+            grid-template-columns: 24px minmax(0, 1fr) !important;
+            font-size: 13px !important;
+            line-height: 1.35 !important;
+        }
+
+        .id-card.horizontal .id-info-row span {
+            word-break: break-word !important;
+        }
+
+        .id-card.horizontal .id-actions {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+            max-width: none !important;
+            margin-top: 18px !important;
+        }
+
+        .id-card.horizontal .id-btn {
+            min-width: 110px !important;
+            padding: 12px 14px !important;
+            border-radius: 14px !important;
+            font-size: 13px !important;
+        }
+
+        .id-card.horizontal .id-back {
+            margin-top: 18px !important;
+            padding: 16px !important;
+            border-radius: 18px !important;
+            background: rgba(15,23,42,.045) !important;
+            max-width: 100% !important;
+        }
+
+        .id-card.horizontal .id-terms-title {
+            font-size: 12px !important;
+        }
+
+        .id-card.horizontal .id-terms {
+            font-size: 12px !important;
+            line-height: 1.55 !important;
+        }
+
+        @media (max-width: 760px) {
+            .id-card.horizontal {
+                width: min(360px, 94vw) !important;
+                min-height: 480px !important;
+                display: block !important;
+                border-radius: 28px !important;
+            }
+
+            .id-card.horizontal .id-header {
+                min-height: 135px !important;
+                height: auto !important;
+                padding: 22px 24px !important;
+                border-bottom-left-radius: 55% 40px !important;
+                border-bottom-right-radius: 55% 40px !important;
+            }
+
+            .id-card.horizontal .id-photo,
+            .id-card.horizontal .id-photo-placeholder {
+                position: relative !important;
+                right: auto !important;
+                top: auto !important;
+                width: 110px !important;
+                height: 110px !important;
+                margin: -55px auto 10px !important;
+            }
+
+            .id-card.horizontal .id-body {
+                padding: 8px 24px 24px !important;
+                text-align: center !important;
+            }
+
+            .id-card.horizontal .id-info {
+                text-align: left !important;
+            }
+
+            .id-card.horizontal .id-actions {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+            }
+
+            .id-card.horizontal .id-btn {
+                min-width: 0 !important;
+            }
+        }
+
+
+        /* ========== COUPON QR PUBLIC PAGE ========== */
+        .coupon-public-page{min-height:calc(100vh - 56px);display:grid;place-items:center;padding:6px 0;}
+        .coupon-public-card{width:100%;max-width:430px;perspective:1200px;}
+        .coupon-public-inner{position:relative;width:100%;min-height:620px;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;}
+        .coupon-public-card.revealed.flip .coupon-public-inner{transform:rotateY(180deg);}
+        .coupon-public-front,.coupon-public-back{position:absolute;inset:0;border-radius:32px;overflow:hidden;backface-visibility:hidden;background:linear-gradient(135deg,#fff7ed,#fff 48%,#f5f3ff);box-shadow:0 26px 80px rgba(15,23,42,.16);border:1px solid rgba(124,58,237,.20);display:flex;flex-direction:column;}
+        .coupon-public-back{transform:rotateY(180deg);background:radial-gradient(circle at 15% 10%,rgba(255,255,255,.3),transparent 28%),linear-gradient(135deg,#b91c1c,#ef4444 55%,#7f1d1d);color:white;}
+        .coupon-public-card.inline.revealed .coupon-public-inner{min-height:auto;}
+        .coupon-public-card.inline.revealed .coupon-public-front,.coupon-public-card.inline.revealed .coupon-public-back{position:relative;transform:none;min-height:auto;margin-bottom:16px;}
+        .coupon-public-card.inline:not(.revealed) .coupon-public-back{display:none;}
+        .coupon-public-image{width:100%;height:260px;background:#f1f5f9;display:grid;place-items:center;overflow:hidden;}
+        .coupon-public-image img{width:100%;height:100%;object-fit:cover;display:block;}
+        .coupon-public-content{padding:28px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:14px;flex:1;}
+        .coupon-public-title{font-size:clamp(30px,7vw,44px);font-weight:950;line-height:1.06;color:{{ qr.heading_color }};margin:0;word-break:break-word;}
+        .coupon-public-desc{font-size:clamp(14px,4vw,17px);line-height:1.75;color:{{ qr.card_text_color }};font-weight:650;margin:0;word-break:break-word;}
+        .coupon-public-btn{width:100%;border:none;border-radius:18px;padding:16px 20px;background:linear-gradient(135deg,{{ qr.button_color }},#db2777);color:{{ qr.button_text_color }};font-weight:950;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;box-shadow:0 18px 38px rgba(124,58,237,.28);}
+        .coupon-public-btn.green{background:#16a34a;color:white;box-shadow:0 18px 38px rgba(22,163,74,.22);}
+        .coupon-public-back-content{padding:32px 26px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:100%;}
+        .coupon-public-label{font-weight:950;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.86);font-size:13px;}
+        .coupon-public-code{background:#fff;color:#111827;border-radius:24px;padding:28px 14px;border:2px dashed #fecaca;box-shadow:0 18px 40px rgba(0,0,0,.22);font-size:clamp(32px,9vw,48px);font-weight:950;letter-spacing:1px;word-break:break-word;}
+        .coupon-public-valid{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:900;color:white;}
+        .coupon-public-back .coupon-public-desc{color:rgba(255,255,255,.92);}
+        .coupon-public-copy-msg{display:none;background:#dcfce7;color:#166534;border-radius:14px;padding:12px;font-weight:950;}
+        .coupon-public-copy-msg.show{display:block;animation:fadeUp .25s ease both;}
+        @media(max-width:600px){.coupon-public-page{min-height:100vh;padding:0}.coupon-public-card{max-width:100%}.coupon-public-inner{min-height:100vh}.coupon-public-front,.coupon-public-back{border-radius:0;border:none}.coupon-public-image{height:300px}.coupon-public-content{padding:24px 20px}.coupon-public-back-content{padding:28px 20px}}
+
+</style>
 </head>
 
 <body>
@@ -1050,6 +1275,10 @@
                         <div class="id-terms">
                             {{ payload.id_terms|default:"This card is property of the organization." }}
                         </div>
+                        {% if qr.id_signature %}
+                            <img src="{{ qr.id_signature.url }}" class="id-signature-img" alt="Authorized Signature">
+                        {% endif %}
+
                         <div class="id-signature">
                             {{ payload.id_signature_label|default:"Authorized Signature" }}
                         </div>
@@ -1131,6 +1360,55 @@
         {% endif %}
 
         <!-- EVENT -->
+        {% if qr.qr_type == "COUPON" %}
+            <section class="coupon-public-page">
+                <div class="coupon-public-card {% if payload.coupon_display_style == 'INLINE' %}inline{% else %}flip{% endif %}" id="couponPublicCard">
+                    <div class="coupon-public-inner">
+                        <div class="coupon-public-front">
+                            <div class="coupon-public-image">
+                                {% if qr.coupon_image %}
+                                    <img src="{{ qr.coupon_image.url }}" alt="{{ payload.coupon_product_name }}">
+                                {% else %}
+                                    <div style="color:#94a3b8;font-weight:950;text-align:center;"><i class="fa-solid fa-gift"></i><br>Special Offer</div>
+                                {% endif %}
+                            </div>
+                            <div class="coupon-public-content">
+                                <h1 class="coupon-public-title">{{ payload.coupon_product_name|default:"Special Coupon Offer" }}</h1>
+                                <p class="coupon-public-desc">{{ payload.coupon_description|default:"Grab this limited time offer before it expires." }}</p>
+                                <button type="button" class="coupon-public-btn" onclick="revealCouponPublic()">
+                                    <i class="fa-solid fa-ticket"></i> {{ payload.coupon_button_text|default:"Get Coupon" }}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="coupon-public-back">
+                            <div class="coupon-public-back-content">
+                                <div class="coupon-public-label">Your Coupon Code</div>
+                                <div class="coupon-public-code" id="couponPublicCode">{{ payload.coupon_code|default:"SALE25OFF" }}</div>
+                                {% if payload.coupon_valid_until %}
+                                    <div class="coupon-public-valid"><i class="fa-solid fa-calendar-check"></i> Valid until {{ payload.coupon_valid_until }}</div>
+                                {% endif %}
+                                <p class="coupon-public-desc">{{ payload.coupon_description|default:"Use this code at checkout to get your discount." }}</p>
+                                <button type="button" class="coupon-public-btn" onclick="copyCouponPublic()">
+                                    <i class="fa-regular fa-copy"></i> Copy Code
+                                </button>
+                                {% if payload.coupon_redeem_link %}
+                                    <a href="{{ payload.coupon_redeem_link }}" class="coupon-public-btn green">
+                                        <i class="fa-solid fa-bag-shopping"></i> {{ payload.coupon_redeem_text|default:"Redeem Now" }}
+                                    </a>
+                                {% else %}
+                                    <button type="button" class="coupon-public-btn green">
+                                        <i class="fa-solid fa-bag-shopping"></i> {{ payload.coupon_redeem_text|default:"Redeem Now" }}
+                                    </button>
+                                {% endif %}
+                                <div class="coupon-public-copy-msg" id="couponPublicCopyMsg"><i class="fa-solid fa-circle-check"></i> Coupon copied!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
         {% if qr.qr_type == "EVENT" %}
             <h1>{{ payload.event_title }}</h1>
             <p>{{ payload.event_description|linebreaksbr }}</p>
@@ -1309,6 +1587,21 @@
 
         console.log('✅ QR Landing Page loaded successfully');
     })();
+</script>
+
+
+<script>
+function revealCouponPublic(){
+    const card = document.getElementById("couponPublicCard");
+    if(card) card.classList.add("revealed");
+}
+function copyCouponPublic(){
+    const codeEl = document.getElementById("couponPublicCode");
+    const code = codeEl ? codeEl.textContent.trim() : "";
+    if(navigator.clipboard && code){ navigator.clipboard.writeText(code); }
+    const msg = document.getElementById("couponPublicCopyMsg");
+    if(msg){ msg.classList.add("show"); setTimeout(()=>msg.classList.remove("show"),1800); }
+}
 </script>
 
 </body>

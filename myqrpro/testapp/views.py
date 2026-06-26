@@ -94,12 +94,13 @@ def logout_view(request):
     logout(request)
     return redirect("home")
 
-
 def get_current_public_url(request, qr):
-    return request.build_absolute_uri(
-        reverse("public_qr_landing", kwargs={"slug": qr.slug})
+    path = reverse(
+        "public_qr_landing",
+        kwargs={"slug": qr.slug}
     )
 
+    return f"{settings.SITE_URL}{path}"
 
 def refresh_qr_image_with_current_domain(request, qr):
     public_url = get_current_public_url(request, qr)
@@ -317,12 +318,12 @@ def dashboard(request):
 def saved_qr_codes(request):
     qr_codes = QRCode.objects.filter(user=request.user)
 
-    if request.GET.get("refresh") == "1":
-        for qr in qr_codes:
-            refresh_qr_image_with_current_domain(request, qr)
-
-        messages.success(request, "All QR images refreshed with current domain.")
-        return redirect("saved_qr_codes")
+    for qr in qr_codes:
+        if not qr.qr_image:
+            try:
+                refresh_qr_image_with_current_domain(request, qr)
+            except Exception as e:
+                print("QR refresh failed:", qr.id, e)
 
     return render(
         request,
@@ -377,6 +378,21 @@ def build_payload(form, request):
             "product_description": c.get("product_description", ""),
             "product_button_text": c.get("product_button_text", "Contact / Buy Now"),
             "product_button_link": c.get("product_button_link", ""),
+        }
+
+
+
+    if qr_type == "COUPON":
+        valid_until = c.get("coupon_valid_until")
+        return {
+            "coupon_product_name": c.get("coupon_product_name", ""),
+            "coupon_description": c.get("coupon_description", ""),
+            "coupon_code": c.get("coupon_code", "SALE25OFF"),
+            "coupon_valid_until": valid_until.strftime("%Y-%m-%d") if valid_until else "",
+            "coupon_button_text": c.get("coupon_button_text", "Get Coupon"),
+            "coupon_redeem_text": c.get("coupon_redeem_text", "Redeem Now"),
+            "coupon_redeem_link": c.get("coupon_redeem_link", ""),
+            "coupon_display_style": c.get("coupon_display_style", "FLIP"),
         }
 
     if qr_type == "EVENT":
@@ -505,6 +521,19 @@ def validate_payload(qr_type, payload, form):
     if qr_type == "PRODUCT":
         if not payload.get("product_name"):
             return "Please enter product name."
+
+
+
+    if qr_type == "COUPON":
+
+        if not payload.get("coupon_product_name"):
+            return "Please enter product name."
+
+        if not payload.get("coupon_code"):
+            return "Please enter coupon code."
+
+        return None
+        
 
     if qr_type == "EVENT":
         if not payload.get("event_title"):
