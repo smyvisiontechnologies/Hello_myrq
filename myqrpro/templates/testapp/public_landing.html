@@ -1212,8 +1212,51 @@
     </div>
 {% endif %}
 
+{% if qr.qr_type == "FEEDBACK" %}
+<style>
+.feedback-public-card{width:100%;max-width:560px;margin:auto;background:linear-gradient(135deg,#ffffff,#f0f9ff);border:1px solid #bae6fd;border-radius:32px;padding:28px;box-shadow:0 24px 70px rgba(15,23,42,.14)}
+.feedback-public-icon{width:74px;height:74px;margin:0 auto 16px;border-radius:26px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,#0891b2,#2563eb);font-size:30px;box-shadow:0 16px 34px rgba(37,99,235,.24)}
+.feedback-public-card h1{text-align:center;margin:0 0 10px;color:{{ qr.heading_color }};font-weight:950;line-height:1.1}
+.feedback-public-card p{text-align:center;color:{{ qr.card_text_color }};font-weight:750;line-height:1.7}
+.feedback-field{margin:16px 0;padding:15px;border-radius:18px;background:white;border:1px solid #e2e8f0}
+.feedback-field label{display:block;font-weight:950;color:#0f172a;margin-bottom:9px}.feedback-field input,.feedback-field textarea,.feedback-field select{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:13px;background:#f8fafc;font-weight:800}.feedback-stars-input{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px}.feedback-stars-input input{display:none}.feedback-stars-input label{font-size:30px;color:#cbd5e1;cursor:pointer}.feedback-stars-input input:checked~label,.feedback-stars-input label:hover,.feedback-stars-input label:hover~label{color:#f59e0b}.feedback-submit-btn{width:100%;border:none;border-radius:18px;padding:15px 18px;background:{{ qr.button_color }};color:{{ qr.button_text_color }};font-weight:950;font-size:16px;margin-top:16px}</style>
+<div class="feedback-public-card">
+    <div class="feedback-public-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+    <h1>{{ payload.feedback_title|default:"Customer Feedback" }}</h1>
+    <p>{{ payload.feedback_description|default:"Please share your feedback." }}</p>
+
+    <form method="POST" action="{% url 'submit_feedback_response' qr.slug %}">
+        {% csrf_token %}
+        {% for question in payload.feedback_questions %}
+            <div class="feedback-field">
+                <label>{{ question.text }}{% if question.required != "NO" %} *{% endif %}</label>
+                {% if question.type == "RATING" %}
+                    <div class="feedback-stars-input">
+                        {% for value in "54321" %}
+                            <input type="radio" id="{{ question.id }}_{{ value }}" name="{{ question.id }}" value="{{ value }}" {% if question.required != "NO" %}required{% endif %}>
+                            <label for="{{ question.id }}_{{ value }}">★</label>
+                        {% endfor %}
+                    </div>
+                {% elif question.type == "EMAIL" %}
+                    <input type="email" name="{{ question.id }}" placeholder="smyvisiontechnologies@gmail.com" {% if question.required != "NO" %}required{% endif %}>
+                {% elif question.type == "INDIAN_MOBILE" %}
+                    <input type="tel" name="{{ question.id }}" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="8500352005" {% if question.required != "NO" %}required{% endif %}>
+                {% elif question.type == "NAME" %}
+                    <input type="text" name="{{ question.id }}" pattern="[A-Za-z ]{2,80}" placeholder="Enter name" {% if question.required != "NO" %}required{% endif %}>
+                {% elif question.type == "NUMBER" %}
+                    <input type="number" name="{{ question.id }}" placeholder="Enter number" {% if question.required != "NO" %}required{% endif %}>
+                {% else %}
+                    <textarea name="{{ question.id }}" rows="3" placeholder="Type your answer" {% if question.required != "NO" %}required{% endif %}></textarea>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="feedback-submit-btn">{{ payload.feedback_submit_text|default:"Submit Feedback" }}</button>
+    </form>
+</div>
+
+
 <!-- ========== ID CARD ========== -->
-{% if qr.qr_type == "IDCARD" %}
+{% elif qr.qr_type == "IDCARD" %}
     <div class="id-card-page">
         <div class="id-card
             {% if payload.id_card_size == 'HORIZONTAL' %}horizontal{% endif %}

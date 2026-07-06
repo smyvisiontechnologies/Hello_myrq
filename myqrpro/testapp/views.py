@@ -395,6 +395,15 @@ def build_payload(form, request):
             "coupon_display_style": c.get("coupon_display_style", "FLIP"),
         }
 
+    if qr_type == "FEEDBACK":
+        return {
+            "feedback_title": c.get("feedback_title", "We value your feedback"),
+            "feedback_description": c.get("feedback_description", ""),
+            "feedback_submit_text": c.get("feedback_submit_text", "Submit Feedback"),
+            "feedback_success_message": c.get("feedback_success_message", "Thank you! Your feedback has been submitted successfully."),
+            "feedback_questions": build_feedback_questions_from_post(request),
+        }
+
     if qr_type == "EVENT":
         return {
             "event_title": c.get("event_title", ""),
@@ -522,6 +531,16 @@ def validate_payload(qr_type, payload, form):
         if not payload.get("product_name"):
             return "Please enter product name."
 
+    if qr_type == "FEEDBACK":
+        if not payload.get("feedback_title"):
+            return "Please enter feedback title."
+
+        questions = payload.get("feedback_questions", [])
+
+        if not questions:
+            return "Please add at least one feedback question."
+
+        return None
 
 
     if qr_type == "COUPON":
@@ -1785,3 +1804,269 @@ def admin_user_detail(request, user_id):
             "queries_count": queries_count,
         },
     )
+
+
+
+
+
+
+
+
+import csv
+import re
+from django.http import HttpResponse
+from django.views.decorators.csrf import csrf_protect
+
+
+def build_feedback_questions_from_post(request):
+    questions = []
+
+    question_texts = (
+        request.POST.getlist("feedback_question_text[]")
+        or request.POST.getlist("feedback_question_text")
+        or request.POST.getlist("question_text[]")
+        or request.POST.getlist("question_text")
+    )
+
+    # Your create_qr.html uses feedback_answer_type[]
+    # Older versions used feedback_question_type[]. Support both.
+    question_types = (
+        request.POST.getlist("feedback_answer_type[]")
+        or request.POST.getlist("feedback_answer_type")
+        or request.POST.getlist("feedback_question_type[]")
+        or request.POST.getlist("feedback_question_type")
+        or request.POST.getlist("question_type[]")
+        or request.POST.getlist("question_type")
+    )
+
+    # Your create_qr.html uses feedback_required[] with YES/NO values.
+    # Older versions used checkbox style feedback_question_required[]. Support both.
+    required_values = (
+        request.POST.getlist("feedback_required[]")
+        or request.POST.getlist("feedback_required")
+        or request.POST.getlist("feedback_question_required[]")
+        or request.POST.getlist("feedback_question_required")
+        or request.POST.getlist("question_required[]")
+        or request.POST.getlist("question_required")
+    )
+
+    validation_values = (
+        request.POST.getlist("feedback_validation_type[]")
+        or request.POST.getlist("feedback_validation_type")
+    )
+
+    allowed_types = {"TEXT", "NAME", "EMAIL", "INDIAN_MOBILE", "NUMBER", "RATING"}
+
+    for index, text in enumerate(question_texts):
+        text = (text or "").strip()
+
+        if not text:
+            continue
+
+        q_type = question_types[index] if index < len(question_types) else "TEXT"
+        q_type = (q_type or "TEXT").upper().strip()
+
+        # If a template sends answer type as TEXT and separate validation type, use validation.
+        if q_type in ["ANSWER", "ANY", "TEXT"] and index < len(validation_values):
+            validation_type = (validation_values[index] or "TEXT").upper().strip()
+            if validation_type in allowed_types:
+                q_type = validation_type
+
+        if q_type not in allowed_types:
+            q_type = "TEXT"
+
+        # Select dropdown mode: feedback_required[] = YES/NO for each row.
+        if index < len(required_values) and str(required_values[index]).upper() in ["YES", "NO"]:
+            is_required = str(required_values[index]).upper() == "YES"
+        else:
+            # Checkbox fallback mode.
+            normalized_required = [str(v).upper() for v in required_values]
+            is_required = (
+                str(index) in required_values
+                or f"q{index}" in required_values
+                or f"q{index + 1}" in required_values
+                or "ON" in normalized_required
+                or "YES" in normalized_required
+            )
+
+        questions.append({
+            "id": f"q{len(questions) + 1}",
+            "text": text,
+            "type": q_type,
+            "answer_type": q_type,
+            "required": "YES" if is_required else "NO",
+        })
+
+    return questions
+
+def validate_feedback_answer(question, value):
+    value = (value or "").strip()
+    q_type = (question.get("type") or question.get("answer_type") or "TEXT").upper()
+    required_value = question.get("required", "YES")
+    is_required = str(required_value).upper() not in ["NO", "FALSE", "0", "NONE", ""]
+
+    if is_required and not value:
+        return "This field is required."
+
+    if not value:
+        return None
+
+    if q_type == "NAME":
+        if not re.match(r"^[A-Za-z .]{2,80}$", value):
+            return "Please enter a valid name. Numbers are not allowed."
+
+    if q_type == "EMAIL":
+        if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", value):
+            return "Please enter a valid email address."
+
+    if q_type == "INDIAN_MOBILE":
+        if not re.match(r"^[6-9]\d{9}$", value):
+            return "Please enter a valid 10-digit Indian mobile number."
+
+    if q_type == "NUMBER":
+        if not re.match(r"^\d+(\.\d+)?$", value):
+            return "Only numbers are allowed."
+
+    if q_type == "RATING":
+        if value not in ["1", "2", "3", "4", "5"]:
+            return "Please select rating between 1 and 5."
+
+    return None
+
+
+@csrf_protect
+def submit_feedback_response(request, slug):
+    qr = get_object_or_404(QRCode, slug=slug, is_active=True, qr_type="FEEDBACK")
+    payload = qr.data or {}
+    questions = payload.get("feedback_questions", [])
+
+    errors = {}
+    submitted_data = {}
+    rating_values = []
+
+    if request.method == "POST":
+        for question in questions:
+            qid = question.get("id")
+            value = request.POST.get(qid, "").strip()
+            error = validate_feedback_answer(question, value)
+
+            if error:
+                errors[qid] = error
+            else:
+                q_type = (question.get("type") or question.get("answer_type") or "TEXT").upper()
+                submitted_data[qid] = {
+                    "question": question.get("text", ""),
+                    "type": q_type,
+                    "answer_type": q_type,
+                    "answer": value,
+                }
+                if q_type == "RATING" and value:
+                    rating_values.append(int(value))
+
+        if not errors:
+            average_rating = None
+            if rating_values:
+                average_rating = round(sum(rating_values) / len(rating_values), 2)
+
+            FeedbackResponse.objects.create(
+                qr=qr,
+                submitted_data=submitted_data,
+                average_rating=average_rating,
+                ip_address=get_client_ip(request),
+                user_agent=request.META.get("HTTP_USER_AGENT", "")[:1000],
+            )
+
+            return render(request, "testapp/feedback_success.html", {
+                "qr": qr,
+                "message": payload.get("feedback_success_message", "Thank you! Your feedback has been submitted successfully."),
+            })
+
+    return render(request, "testapp/public_feedback_form.html", {
+        "qr": qr,
+        "payload": payload,
+        "questions": questions,
+        "errors": errors,
+        "posted": request.POST,
+    })
+
+
+@login_required
+@subscription_required
+def feedback_responses(request, qr_id):
+    qr = get_object_or_404(QRCode, id=qr_id, user=request.user, qr_type="FEEDBACK")
+    responses = qr.feedback_responses.all()
+
+    search_query = request.GET.get("q", "").strip()
+    start_date = request.GET.get("start_date", "").strip()
+    end_date = request.GET.get("end_date", "").strip()
+    rating_filter = request.GET.get("rating", "").strip()
+
+    if search_query:
+        responses = responses.filter(submitted_data__icontains=search_query)
+
+    if start_date:
+        responses = responses.filter(created_at__date__gte=start_date)
+
+    if end_date:
+        responses = responses.filter(created_at__date__lte=end_date)
+
+    if rating_filter:
+        try:
+            rating_number = int(rating_filter)
+            responses = responses.filter(average_rating__gte=rating_number, average_rating__lt=rating_number + 1)
+        except ValueError:
+            pass
+
+    return render(request, "testapp/feedback_responses.html", {
+        "qr": qr,
+        "responses": responses,
+        "search_query": search_query,
+        "start_date": start_date,
+        "end_date": end_date,
+        "rating_filter": rating_filter,
+        "total_responses": responses.count(),
+    })
+
+
+@login_required
+@subscription_required
+def feedback_response_detail(request, response_id):
+    response = get_object_or_404(
+        FeedbackResponse,
+        id=response_id,
+        qr__user=request.user,
+    )
+
+    return render(request, "testapp/feedback_response_detail.html", {
+        "response": response,
+        "qr": response.qr,
+    })
+
+
+@login_required
+@subscription_required
+def export_feedback_responses_excel(request, qr_id):
+    qr = get_object_or_404(QRCode, id=qr_id, user=request.user, qr_type="FEEDBACK")
+    questions = (qr.data or {}).get("feedback_questions", [])
+    responses = qr.feedback_responses.all()
+
+    response = HttpResponse(content_type="text/csv")
+    response["Content-Disposition"] = f'attachment; filename="feedback_{qr.id}.csv"'
+
+    writer = csv.writer(response)
+    header = ["Submitted At", "Average Rating"] + [q.get("text", "Question") for q in questions]
+    writer.writerow(header)
+
+    for item in responses:
+        row = [
+            item.created_at.strftime("%d-%m-%Y %I:%M %p"),
+            item.average_rating or "",
+        ]
+        data = item.submitted_data or {}
+        for q in questions:
+            qid = q.get("id")
+            row.append(data.get(qid, {}).get("answer", ""))
+        writer.writerow(row)
+
+    return response
+

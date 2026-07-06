@@ -100,4 +100,11 @@ path(
         ),
         name="password_reset_complete",
     ),
+    # ================= FEEDBACK QR URLS - ADD TO testapp/urls.py urlpatterns =================
+
+path("feedback/<uuid:slug>/", views.submit_feedback_response, name="submit_feedback_response"),
+path("feedback-responses/<int:qr_id>/", views.feedback_responses, name="feedback_responses"),
+path("feedback-response/<int:response_id>/", views.feedback_response_detail, name="feedback_response_detail"),
+path("feedback-responses/<int:qr_id>/export/", views.export_feedback_responses_excel, name="export_feedback_responses_excel"),
+
 ]

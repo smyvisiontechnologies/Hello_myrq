@@ -93,6 +93,7 @@ def default_allowed_qr_types():
         "IDCARD",
         "LANDING",
         "COUPON",
+        "FEEDBACK"
     ]
 
 
@@ -107,6 +108,7 @@ class QRCode(models.Model):
         ("IDCARD", "ID Card"),
         ("LANDING", "Landing Page"),
         ("COUPON", "Coupon QR"),
+        ("FEEDBACK", "Feedback Form")
     )
 
     QR_STYLE_CHOICES = (
@@ -1058,3 +1060,25 @@ class ContactQuery(models.Model):
 
     def __str__(self):
         return f"{self.account_label()} - {self.name} - {self.country_code} {self.mobile_number}"
+
+
+
+class FeedbackResponse(models.Model):
+    qr = models.ForeignKey(
+        QRCode,
+        on_delete=models.CASCADE,
+        related_name="feedback_responses"
+    )
+    submitted_data = models.JSONField(default=dict, blank=True)
+    average_rating = models.FloatField(null=True, blank=True)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Feedback Response"
+        verbose_name_plural = "Feedback Responses"
+
+    def __str__(self):
+        return f"Feedback for {self.qr.title} - {self.created_at.strftime('%d %b %Y %I:%M %p')}"

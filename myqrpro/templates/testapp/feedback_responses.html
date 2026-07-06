@@ -1,0 +1,67 @@
+{% extends "testapp/base.html" %}
+{% block content %}
+<style>
+.fb-wrap{max-width:1380px;margin:0 auto}.fb-hero{position:relative;overflow:hidden;border-radius:34px;padding:32px;color:white;background:radial-gradient(circle at 12% 15%,rgba(59,130,246,.45),transparent 30%),radial-gradient(circle at 85% 25%,rgba(168,85,247,.35),transparent 32%),linear-gradient(135deg,#020617,#111827 48%,#312e81);box-shadow:0 30px 85px rgba(15,23,42,.25);margin-bottom:18px}.fb-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:34px 34px}.fb-hero-inner{position:relative;z-index:2;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.fb-kicker{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);font-size:12px;font-weight:950;color:#bfdbfe;margin-bottom:12px}.fb-hero h1{margin:0;font-size:clamp(32px,4vw,52px);line-height:1;font-weight:950;letter-spacing:-1.5px}.fb-hero p{margin:10px 0 0;color:#dbeafe;font-weight:750;line-height:1.6}.export-btn{display:inline-flex;align-items:center;gap:9px;padding:14px 18px;border-radius:17px;background:linear-gradient(135deg,#22c55e,#16a34a);color:white;text-decoration:none;font-weight:950;box-shadow:0 18px 38px rgba(34,197,94,.25)}.fb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.fb-stat{background:white;border:1px solid #e2e8f0;border-radius:24px;padding:18px;box-shadow:0 16px 42px rgba(15,23,42,.07);display:flex;gap:14px;align-items:center}.fb-stat-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:18px;font-size:21px}.fb-stat-icon.blue{background:#dbeafe;color:#1d4ed8}.fb-stat-icon.green{background:#dcfce7;color:#15803d}.fb-stat-icon.orange{background:#ffedd5;color:#c2410c}.fb-stat span{display:block;color:#64748b;font-size:12px;font-weight:950;text-transform:uppercase;letter-spacing:.06em}.fb-stat h2{margin:4px 0 0;color:#0f172a;font-size:28px;font-weight:950}.fb-toolbar{background:white;border:1px solid #e2e8f0;border-radius:26px;padding:14px;margin-bottom:18px;display:grid;grid-template-columns:1fr 170px 170px 145px auto;gap:11px;box-shadow:0 18px 45px rgba(15,23,42,.07)}.fb-control{width:100%;border:1px solid #cbd5e1;border-radius:15px;padding:13px;background:#f8fafc;color:#0f172a;font-weight:850;outline:none}.fb-control:focus{background:white;border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}.filter-btn{border:none;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;font-weight:950;cursor:pointer}.table-card{background:white;border:1px solid #e2e8f0;border-radius:28px;overflow:hidden;box-shadow:0 20px 55px rgba(15,23,42,.08)}table{width:100%;border-collapse:collapse}th,td{padding:13px 14px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:middle}th{background:#f8fafc;color:#334155;font-size:12px;text-transform:uppercase;font-weight:950;letter-spacing:.05em}td{color:#0f172a;font-weight:800}.one-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}.rating-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;font-size:12px;font-weight:950}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-size:12px;font-weight:950}.answers-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;font-size:12px;font-weight:950}.view-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:13px;background:#eff6ff;color:#1d4ed8;text-decoration:none;font-weight:950}.empty{padding:34px;text-align:center;color:#64748b;font-weight:900}.mobile-cards{display:none}.m-card{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:16px;box-shadow:0 14px 35px rgba(15,23,42,.07);margin-bottom:12px}.m-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.m-card h3{margin:0;color:#0f172a;font-size:17px;font-weight:950}.m-card p{margin:6px 0 12px;color:#64748b;font-weight:800}.m-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}@media(max-width:980px){.fb-stats{grid-template-columns:1fr}.fb-toolbar{grid-template-columns:1fr 1fr}.filter-btn{grid-column:1/-1}.table-card{display:none}.mobile-cards{display:block}}@media(max-width:560px){.fb-hero{padding:24px;border-radius:26px}.fb-toolbar{grid-template-columns:1fr}.fb-stat h2{font-size:24px}}
+</style>
+<div class="fb-wrap">
+    <section class="fb-hero">
+        <div class="fb-hero-inner">
+            <div>
+                <div class="fb-kicker"><i class="fa-solid fa-comments"></i> Feedback Manager</div>
+                <h1>Feedback Responses</h1>
+                <p>{{ qr.title }} • View, filter and export customer feedback responses.</p>
+            </div>
+            <a class="export-btn" href="{% url 'export_feedback_responses_excel' qr.id %}"><i class="fa-solid fa-file-export"></i> Export Excel</a>
+        </div>
+    </section>
+
+    <div class="fb-stats">
+        <div class="fb-stat"><div class="fb-stat-icon blue"><i class="fa-solid fa-inbox"></i></div><div><span>Total Responses</span><h2>{{ total_responses }}</h2></div></div>
+        <div class="fb-stat"><div class="fb-stat-icon orange"><i class="fa-solid fa-star"></i></div><div><span>Rating Filter</span><h2>{% if rating_filter %}{{ rating_filter }}★{% else %}All{% endif %}</h2></div></div>
+        <div class="fb-stat"><div class="fb-stat-icon green"><i class="fa-solid fa-calendar-check"></i></div><div><span>Date Range</span><h2>{% if start_date or end_date %}Custom{% else %}All Time{% endif %}</h2></div></div>
+    </div>
+
+    <form method="get" class="fb-toolbar">
+        <input class="fb-control" name="q" value="{{ search_query }}" placeholder="Search name, mobile, email, answer...">
+        <input class="fb-control" type="date" name="start_date" value="{{ start_date }}">
+        <input class="fb-control" type="date" name="end_date" value="{{ end_date }}">
+        <select class="fb-control" name="rating">
+            <option value="">All Ratings</option>
+            {% for i in "12345" %}<option value="{{ i }}" {% if rating_filter == i %}selected{% endif %}>{{ i }} Star</option>{% endfor %}
+        </select>
+        <button class="fb-control filter-btn" type="submit"><i class="fa-solid fa-filter"></i> Filter</button>
+    </form>
+
+    <div class="table-card">
+        <table>
+            <thead><tr><th>Date</th><th>Rating</th><th>Answers</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+            {% for response in responses %}
+                <tr>
+                    <td class="one-line"><i class="fa-regular fa-clock"></i> {{ response.created_at|date:"d M Y, h:i A" }}</td>
+                    <td>{% if response.average_rating %}<span class="rating-pill">⭐ {{ response.average_rating }}/5</span>{% else %}<span class="rating-pill">No rating</span>{% endif %}</td>
+                    <td><span class="answers-pill"><i class="fa-solid fa-list-check"></i> {{ response.submitted_data|length }} Answers</span></td>
+                    <td><span class="status-pill"><i class="fa-solid fa-circle-check"></i> Submitted</span></td>
+                    <td><a class="view-btn" href="{% url 'feedback_response_detail' response.id %}"><i class="fa-regular fa-eye"></i> View Details</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5" class="empty">No responses found.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mobile-cards">
+        {% for response in responses %}
+            <div class="m-card">
+                <div class="m-card-top">
+                    <div><h3>Response #{{ forloop.counter }}</h3><p>{{ response.created_at|date:"d M Y, h:i A" }}</p></div>
+                    {% if response.average_rating %}<span class="rating-pill">⭐ {{ response.average_rating }}/5</span>{% endif %}
+                </div>
+                <div class="m-tags"><span class="answers-pill">{{ response.submitted_data|length }} Answers</span><span class="status-pill">Submitted</span></div>
+                <a class="view-btn" href="{% url 'feedback_response_detail' response.id %}">View Details</a>
+            </div>
+        {% empty %}<div class="empty">No responses found.</div>{% endfor %}
+    </div>
+</div>
+{% endblock %}

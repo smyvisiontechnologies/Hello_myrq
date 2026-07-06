@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ qr.title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#eef2ff,#f8fafc);font-family:Inter,Arial,sans-serif;padding:18px;color:#0f172a}.wrap{max-width:620px;margin:0 auto}.card{background:white;border-radius:30px;padding:26px;border:1px solid #e2e8f0;box-shadow:0 24px 70px rgba(15,23,42,.12)}h1{margin:0 0 8px;font-size:clamp(30px,6vw,46px);line-height:1;color:#1d4ed8}p{color:#64748b;font-weight:700;line-height:1.7}.q{margin:16px 0;padding:16px;border-radius:20px;background:#f8fafc;border:1px solid #e2e8f0}.q label{display:block;font-weight:950;margin-bottom:9px}.control{width:100%;border:1px solid #cbd5e1;border-radius:15px;padding:14px;font-size:15px;outline:none}.control:focus{border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}.err{color:#dc2626;font-weight:850;font-size:13px;margin-top:7px}.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:5px}.stars input{display:none}.stars label{font-size:34px;color:#cbd5e1;cursor:pointer}.stars input:checked ~ label,.stars label:hover,.stars label:hover ~ label{color:#f59e0b}.submit{width:100%;border:none;border-radius:18px;padding:16px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;font-weight:950;font-size:16px;cursor:pointer;margin-top:16px}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <form method="post" class="card">
+        {% csrf_token %}
+        <h1>{{ payload.feedback_title }}</h1>
+        <p>{{ payload.feedback_description }}</p>
+
+        {% for question in questions %}
+            <div class="q">
+                <label>{{ question.text }} {% if question.required %}<span style="color:red">*</span>{% endif %}</label>
+
+                {% if question.type == "RATING" %}
+                    <div class="stars">
+                        {% for i in "54321" %}
+                            <input type="radio" id="{{ question.id }}_{{ i }}" name="{{ question.id }}" value="{{ i }}" {% if posted|get_item:question.id == i %}checked{% endif %}>
+                            <label for="{{ question.id }}_{{ i }}">★</label>
+                        {% endfor %}
+                    </div>
+                {% elif question.type == "TEXT" %}
+                    <textarea name="{{ question.id }}" class="control" rows="4">{{ posted|get_item:question.id }}</textarea>
+                {% elif question.type == "EMAIL" %}
+                    <input type="email" name="{{ question.id }}" class="control" value="{{ posted|get_item:question.id }}" placeholder="example@gmail.com">
+                {% elif question.type == "INDIAN_MOBILE" %}
+                    <input type="tel" name="{{ question.id }}" class="control" value="{{ posted|get_item:question.id }}" placeholder="10 digit Indian mobile number" maxlength="10">
+                {% elif question.type == "NUMBER" %}
+                    <input type="number" name="{{ question.id }}" class="control" value="{{ posted|get_item:question.id }}">
+                {% else %}
+                    <input type="text" name="{{ question.id }}" class="control" value="{{ posted|get_item:question.id }}" placeholder="Your answer">
+                {% endif %}
+
+                {% if errors|get_item:question.id %}
+                    <div class="err">{{ errors|get_item:question.id }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="submit"><i class="fa-solid fa-paper-plane"></i> {{ payload.feedback_submit_text }}</button>
+    </form>
+</div>
+</body>
+</html>

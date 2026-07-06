@@ -2895,6 +2895,34 @@
     .coupon-copy-msg.show{display:block;animation:fadeUp .25s ease both;}
     @media(max-width:650px){.coupon-builder-head{flex-direction:column}.coupon-live-card{max-width:100%}.coupon-live-inner{min-height:500px}.coupon-live-title{font-size:26px}.coupon-ticket-code{font-size:28px}}
 
+
+    /* ================= FEEDBACK QR BUILDER + LIVE PREVIEW ================= */
+    .feedback-editor-section{background:linear-gradient(135deg,#ffffff,#ecfeff)!important;border:1px solid #a5f3fc!important;}
+    .feedback-builder-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:18px;}
+    .feedback-builder-head h2{margin:0;color:#0f172a;font-size:24px;font-weight:950;display:flex;gap:10px;align-items:center;}
+    .feedback-builder-head h2 i{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,#0891b2,#2563eb);}
+    .feedback-builder-head p{margin:8px 0 0;color:#64748b;font-weight:800;line-height:1.6;}
+    .feedback-badge{background:#cffafe;color:#0e7490;border-radius:999px;padding:8px 12px;font-weight:950;font-size:12px;white-space:nowrap;}
+    .feedback-question-builder{display:grid;gap:14px;margin-top:14px;}
+    .feedback-question-item{background:#fff;border:1px solid #dbeafe;border-radius:22px;padding:16px;box-shadow:0 12px 28px rgba(15,23,42,.06);}
+    .feedback-question-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;}
+    .feedback-question-head strong{color:#0f172a;font-weight:950;}
+    .feedback-remove-btn{border:none;border-radius:12px;background:#fee2e2;color:#991b1b;font-weight:950;padding:9px 12px;cursor:pointer;}
+    .feedback-add-btn{border:none;border-radius:18px;background:linear-gradient(135deg,#0891b2,#2563eb);color:#fff;font-weight:950;padding:14px 18px;cursor:pointer;box-shadow:0 16px 32px rgba(8,145,178,.22);}
+    .feedback-help-box{background:#ecfeff;border:1px dashed #67e8f9;border-radius:18px;color:#155e75;padding:13px 15px;font-weight:850;line-height:1.6;margin-bottom:14px;}
+    .feedback-live-wrap{padding:10px;display:grid;place-items:center;}
+    .feedback-live-card{width:100%;max-width:330px;background:linear-gradient(135deg,#ffffff,#f0f9ff);border:1px solid #bae6fd;border-radius:30px;padding:22px;box-shadow:0 24px 70px rgba(15,23,42,.16);}
+    .feedback-live-icon{width:64px;height:64px;border-radius:22px;margin:0 auto 14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0891b2,#2563eb);font-size:26px;box-shadow:0 16px 34px rgba(37,99,235,.22);}
+    .feedback-live-title{margin:0;color:var(--heading-color,#0f172a);text-align:center;font-size:28px;line-height:1.1;font-weight:950;word-break:break-word;}
+    .feedback-live-desc{margin:10px 0 18px;color:var(--card-text,#475569);text-align:center;font-weight:750;line-height:1.6;word-break:break-word;}
+    .feedback-live-list{display:grid;gap:13px;}
+    .feedback-live-q{padding:14px;border-radius:18px;background:#fff;border:1px solid #e2e8f0;}
+    .feedback-live-q label{font-size:13px;font-weight:950;color:#0f172a;margin-bottom:9px;}
+    .feedback-live-q input,.feedback-live-q textarea,.feedback-live-q select{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:11px 12px;background:#f8fafc;font-weight:800;}
+    .feedback-stars{display:flex;gap:4px;color:#f59e0b;font-size:22px;}
+    .feedback-submit-preview{width:100%;border:none;border-radius:18px;padding:14px 18px;background:linear-gradient(135deg,var(--btn-color,#0891b2),#2563eb);color:var(--btn-text-color,#fff);font-weight:950;margin-top:18px;}
+    @media(max-width:650px){.feedback-builder-head{flex-direction:column}.feedback-live-card{max-width:100%;}.feedback-question-item .two-grid{grid-template-columns:1fr!important;}}
+
 </style>
 
 <div class="form-layout">
@@ -3037,6 +3065,113 @@
                 <label>Redeem Button Link</label>
                 {{ form.coupon_redeem_link }}
             </div>
+        </div>
+
+
+        <div class="section-box feedback-editor-section" data-section="FEEDBACK" id="feedback-section">
+            <div class="feedback-builder-head">
+                <div>
+                    <h2><i class="fa-solid fa-clipboard-question"></i> Feedback Form QR Builder</h2>
+                    <p>Create a feedback form by adding custom questions. Each question can be answer text, email, Indian mobile number, name, number, or 1 to 5 star rating.</p>
+                </div>
+                <span class="feedback-badge">Form + Responses</span>
+            </div>
+
+            <div class="feedback-help-box">
+                After scanning this QR, users will submit feedback. You can see all responses from Saved QR Codes and export Excel.
+            </div>
+
+            <div class="two-grid">
+                <div class="field">
+                    <label>Feedback Form Title</label>
+                    <input type="text" name="feedback_title" id="id_feedback_title" class="form-control"
+                           value="{% if qr and qr.data.feedback_title %}{{ qr.data.feedback_title }}{% else %}Customer Feedback{% endif %}"
+                           placeholder="Example: Customer Feedback">
+                </div>
+                <div class="field">
+                    <label>Submit Button Text</label>
+                    <input type="text" name="feedback_submit_text" id="id_feedback_submit_text" class="form-control"
+                           value="{% if qr and qr.data.feedback_submit_text %}{{ qr.data.feedback_submit_text }}{% else %}Submit Feedback{% endif %}"
+                           placeholder="Submit Feedback">
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Description</label>
+                <textarea name="feedback_description" id="id_feedback_description" class="form-control" rows="3" placeholder="Tell users what feedback you need">{% if qr and qr.data.feedback_description %}{{ qr.data.feedback_description }}{% else %}Please share your feedback. It helps us improve our service.{% endif %}</textarea>
+            </div>
+
+            <div id="feedbackQuestionsBuilder" class="feedback-question-builder">
+                {% if qr and qr.data.feedback_questions %}
+                    {% for question in qr.data.feedback_questions %}
+                        <div class="feedback-question-item" data-feedback-question-item>
+                            <div class="feedback-question-head">
+                                <strong>Question</strong>
+                                <button type="button" class="feedback-remove-btn" onclick="removeFeedbackQuestion(this)"><i class="fa-solid fa-trash"></i> Remove</button>
+                            </div>
+                            <div class="field">
+                                <label>Question Text</label>
+                                <input type="text" name="feedback_question_text[]" class="form-control feedback-question-text" value="{{ question.text }}" placeholder="Example: Your name">
+                            </div>
+                            <div class="two-grid">
+                                <div class="field">
+                                    <label>Answer Type</label>
+                                    <select name="feedback_answer_type[]" class="form-control feedback-answer-type">
+                                        <option value="TEXT" {% if question.answer_type == 'TEXT' %}selected{% endif %}>Text / Any Answer</option>
+                                        <option value="NAME" {% if question.answer_type == 'NAME' %}selected{% endif %}>Name Only</option>
+                                        <option value="EMAIL" {% if question.answer_type == 'EMAIL' %}selected{% endif %}>Email Only</option>
+                                        <option value="INDIAN_MOBILE" {% if question.answer_type == 'INDIAN_MOBILE' %}selected{% endif %}>Indian Mobile Number</option>
+                                        <option value="NUMBER" {% if question.answer_type == 'NUMBER' %}selected{% endif %}>Number Only</option>
+                                        <option value="RATING" {% if question.answer_type == 'RATING' %}selected{% endif %}>1 to 5 Star Rating</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Required?</label>
+                                    <select name="feedback_required[]" class="form-control feedback-required">
+                                        <option value="YES" {% if question.required != 'NO' %}selected{% endif %}>Required</option>
+                                        <option value="NO" {% if question.required == 'NO' %}selected{% endif %}>Optional</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="feedback-question-item" data-feedback-question-item>
+                        <div class="feedback-question-head">
+                            <strong>Question</strong>
+                            <button type="button" class="feedback-remove-btn" onclick="removeFeedbackQuestion(this)"><i class="fa-solid fa-trash"></i> Remove</button>
+                        </div>
+                        <div class="field">
+                            <label>Question Text</label>
+                            <input type="text" name="feedback_question_text[]" class="form-control feedback-question-text" value="Your Name" placeholder="Example: Your name">
+                        </div>
+                        <div class="two-grid">
+                            <div class="field">
+                                <label>Answer Type</label>
+                                <select name="feedback_answer_type[]" class="form-control feedback-answer-type">
+                                    <option value="TEXT">Text / Any Answer</option>
+                                    <option value="NAME" selected>Name Only</option>
+                                    <option value="EMAIL">Email Only</option>
+                                    <option value="INDIAN_MOBILE">Indian Mobile Number</option>
+                                    <option value="NUMBER">Number Only</option>
+                                    <option value="RATING">1 to 5 Star Rating</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Required?</label>
+                                <select name="feedback_required[]" class="form-control feedback-required">
+                                    <option value="YES" selected>Required</option>
+                                    <option value="NO">Optional</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <button type="button" class="feedback-add-btn" id="addFeedbackQuestionBtn">
+                <i class="fa-solid fa-plus"></i> Add Question
+            </button>
         </div>
 
         <div class="section-box" data-section="IMAGE">
@@ -4988,6 +5123,19 @@
                     </div>
                 </div>
 
+
+                <div class="preview-section" data-preview="FEEDBACK">
+                    <div class="feedback-live-wrap">
+                        <div class="feedback-live-card">
+                            <div class="feedback-live-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+                            <h2 class="feedback-live-title" id="previewFeedbackTitle">Customer Feedback</h2>
+                            <p class="feedback-live-desc" id="previewFeedbackDescription">Please share your feedback. It helps us improve our service.</p>
+                            <div class="feedback-live-list" id="previewFeedbackQuestions"></div>
+                            <button type="button" class="feedback-submit-preview" id="previewFeedbackSubmit">Submit Feedback</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="preview-section" data-preview="EVENT">
                     <p class="preview-small">Event QR Preview</p>
                     <h2 class="preview-title" id="previewEventTitle">Event Title</h2>
@@ -5720,6 +5868,12 @@
     const couponRedeemLinkInput = getEl("id_coupon_redeem_link");
     const couponDisplayStyleInput = getEl("id_coupon_display_style");
 
+    const feedbackTitleInput = getEl("id_feedback_title");
+    const feedbackDescriptionInput = getEl("id_feedback_description");
+    const feedbackSubmitTextInput = getEl("id_feedback_submit_text");
+    const feedbackQuestionsBuilder = getEl("feedbackQuestionsBuilder");
+    const addFeedbackQuestionBtn = getEl("addFeedbackQuestionBtn");
+
     const eventTitleInput = getEl("id_event_title");
     const eventDescriptionInput = getEl("id_event_description");
     const eventLatitudeInput = getEl("id_event_latitude");
@@ -6008,6 +6162,103 @@
         const card = getEl("previewCouponCard");
         if (card) card.classList.remove("revealed");
     }
+
+
+    function getFeedbackQuestionRows() {
+        return Array.from(document.querySelectorAll("[data-feedback-question-item]"));
+    }
+
+    function feedbackSampleInput(type) {
+        if (type === "RATING") return `<div class="feedback-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i></div>`;
+        if (type === "EMAIL") return `<input type="email" placeholder="example@gmail.com" disabled>`;
+        if (type === "INDIAN_MOBILE") return `<input type="text" placeholder="9876543210" disabled>`;
+        if (type === "NAME") return `<input type="text" placeholder="Only alphabets" disabled>`;
+        if (type === "NUMBER") return `<input type="number" placeholder="Only numbers" disabled>`;
+        return `<textarea rows="2" placeholder="Your answer" disabled></textarea>`;
+    }
+
+    function updateFeedbackPreview() {
+        const title = valueOrDefault(feedbackTitleInput, "Customer Feedback");
+        const desc = valueOrDefault(feedbackDescriptionInput, "Please share your feedback. It helps us improve our service.");
+        const submitText = valueOrDefault(feedbackSubmitTextInput, "Submit Feedback");
+        if (getEl("previewFeedbackTitle")) getEl("previewFeedbackTitle").textContent = title;
+        if (getEl("previewFeedbackDescription")) getEl("previewFeedbackDescription").textContent = desc;
+        if (getEl("previewFeedbackSubmit")) getEl("previewFeedbackSubmit").textContent = submitText;
+
+        const list = getEl("previewFeedbackQuestions");
+        if (!list) return;
+        list.innerHTML = "";
+        const rows = getFeedbackQuestionRows();
+        if (!rows.length) {
+            list.innerHTML = `<div class="feedback-live-q"><label>How was your experience?</label><div class="feedback-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div>`;
+            return;
+        }
+        rows.slice(0, 8).forEach((row, index) => {
+            const q = row.querySelector(".feedback-question-text");
+            const t = row.querySelector(".feedback-answer-type");
+            const r = row.querySelector(".feedback-required");
+            const text = (q && q.value.trim()) ? q.value.trim() : `Question ${index + 1}`;
+            const type = t ? t.value : "TEXT";
+            const required = r && r.value === "YES" ? " *" : "";
+            const item = document.createElement("div");
+            item.className = "feedback-live-q";
+            item.innerHTML = `<label>${text}${required}</label>${feedbackSampleInput(type)}`;
+            list.appendChild(item);
+        });
+    }
+
+    function bindFeedbackBuilderEvents(row) {
+        row.querySelectorAll("input, select, textarea").forEach(input => {
+            input.addEventListener("input", updateAllPreview);
+            input.addEventListener("change", updateAllPreview);
+        });
+    }
+
+    function addFeedbackQuestion() {
+        if (!feedbackQuestionsBuilder) return;
+        const item = document.createElement("div");
+        item.className = "feedback-question-item";
+        item.setAttribute("data-feedback-question-item", "");
+        item.innerHTML = `
+            <div class="feedback-question-head">
+                <strong>Question</strong>
+                <button type="button" class="feedback-remove-btn" onclick="removeFeedbackQuestion(this)"><i class="fa-solid fa-trash"></i> Remove</button>
+            </div>
+            <div class="field">
+                <label>Question Text</label>
+                <input type="text" name="feedback_question_text[]" class="form-control feedback-question-text" placeholder="Example: How was our service?">
+            </div>
+            <div class="two-grid">
+                <div class="field">
+                    <label>Answer Type</label>
+                    <select name="feedback_answer_type[]" class="form-control feedback-answer-type">
+                        <option value="TEXT">Text / Any Answer</option>
+                        <option value="NAME">Name Only</option>
+                        <option value="EMAIL">Email Only</option>
+                        <option value="INDIAN_MOBILE">Indian Mobile Number</option>
+                        <option value="NUMBER">Number Only</option>
+                        <option value="RATING">1 to 5 Star Rating</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Required?</label>
+                    <select name="feedback_required[]" class="form-control feedback-required">
+                        <option value="YES" selected>Required</option>
+                        <option value="NO">Optional</option>
+                    </select>
+                </div>
+            </div>`;
+        feedbackQuestionsBuilder.appendChild(item);
+        bindFeedbackBuilderEvents(item);
+        updateAllPreview();
+    }
+
+    window.removeFeedbackQuestion = function(button) {
+        const item = button.closest("[data-feedback-question-item]");
+        if (item) item.remove();
+        updateAllPreview();
+    };
+
 
     function updateEventPreview() {
         getEl("previewEventTitle").textContent = valueOrDefault(eventTitleInput, "Event Title");
@@ -6762,6 +7013,7 @@
             updateLinksPreview,
             updateProductPreview,
             updateCouponPreview,
+            updateFeedbackPreview,
             updateEventPreview,
             updateIdCardPreview,
             updateLandingPreview,
@@ -6795,6 +7047,9 @@
         couponRedeemTextInput,
         couponRedeemLinkInput,
         couponDisplayStyleInput,
+        feedbackTitleInput,
+        feedbackDescriptionInput,
+        feedbackSubmitTextInput,
 
         eventTitleInput,
         eventDescriptionInput,
@@ -6921,6 +7176,21 @@
             input.addEventListener("change", function(){ resetCouponRevealOnEdit(); updateAllPreview(); });
         }
     });
+
+
+    if (addFeedbackQuestionBtn) {
+        addFeedbackQuestionBtn.addEventListener("click", addFeedbackQuestion);
+    }
+
+    getFeedbackQuestionRows().forEach(bindFeedbackBuilderEvents);
+
+    [feedbackTitleInput, feedbackDescriptionInput, feedbackSubmitTextInput].forEach(input => {
+        if (input) {
+            input.addEventListener("input", updateAllPreview);
+            input.addEventListener("change", updateAllPreview);
+        }
+    });
+
 
     if (idPhotoInput) {
         idPhotoInput.addEventListener("change", function () {

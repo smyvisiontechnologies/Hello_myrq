@@ -215,6 +215,17 @@ class QRCodeForm(forms.ModelForm):
         ),
         initial="FADE_UP",
     )
+    feedback_title = forms.CharField(required=False, initial="We value your feedback")
+    feedback_description = forms.CharField(
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 3}),
+        initial="Please share your experience with us."
+    )
+    feedback_submit_text = forms.CharField(required=False, initial="Submit Feedback")
+    feedback_success_message = forms.CharField(
+        required=False,
+        initial="Thank you! Your feedback has been submitted successfully."
+    )
 
     class Meta:
         model = QRCode

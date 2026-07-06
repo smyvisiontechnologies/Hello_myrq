@@ -950,6 +950,8 @@
                                 <i class="fa-solid fa-id-card"></i>
                             {% elif qr.qr_type == "LANDING" %}
                                 <i class="fa-solid fa-window-maximize"></i>
+                            {% elif qr.qr_type == "FEEDBACK" %}
+                                <i class="fa-solid fa-clipboard-question"></i>
                             {% else %}
                                 <i class="fa-solid fa-qrcode"></i>
                             {% endif %}
@@ -1029,6 +1031,17 @@
                             <i class="fa-solid fa-pen-to-square"></i>
                             Edit Design
                         </a>
+
+                        {% if qr.qr_type == "FEEDBACK" %}
+                            <a href="{% url 'feedback_responses' qr.id %}" class="view">
+                                <i class="fa-solid fa-table-list"></i>
+                                Responses
+                            </a>
+                            <a href="{% url 'export_feedback_responses_excel' qr.id %}" class="download">
+                                <i class="fa-solid fa-file-excel"></i>
+                                Excel
+                            </a>
+                        {% endif %}
 
                         {% if qr.qr_image %}
                             <a href="{{ qr.qr_image.url }}" download class="download">
